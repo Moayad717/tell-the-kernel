@@ -1,5 +1,7 @@
 # Tell the Kernel, Don't Bypass It
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25504175.svg)](https://doi.org/10.5281/zenodo.25504175)
+
 Code and data for the paper *Tell the Kernel, Don't Bypass It: The Memory Cliff of Memory-Mapped LLM Inference* (Moayad K. Salloum, Yousef R. Younis, Abdel-Mehsen Ahmad; Lebanese International University; submitted to the Journal of Systems Architecture).
 
 When a memory-mapped model is larger than the memory it may use, Linux evicts the page used longest ago. Decoding reads every weight in the same order for every token, so that is the page needed next, and speed falls off a cliff instead of a slope. This repository contains the measurements, the tools and the kernel module used to study the problem and to test fixes on real hardware.
@@ -101,4 +103,4 @@ Code is under the MIT License (`LICENSE`), except the Linux kernel module `contr
 
 ## Citation
 
-If you use this code or data, please cite the paper. `CITATION.cff` has the details; the archived version has a DOI on Zenodo.
+If you use this code or data, please cite the paper. `CITATION.cff` has the details. Version 1.0 is archived on Zenodo: https://doi.org/10.5281/zenodo.25504175
