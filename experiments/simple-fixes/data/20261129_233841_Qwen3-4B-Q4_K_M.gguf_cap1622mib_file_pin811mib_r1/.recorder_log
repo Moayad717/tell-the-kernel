@@ -1,0 +1,8 @@
+model file /home/moayad/models/Qwen3-4B-Q4_K_M.gguf: ino=11312040 dev=271581190
+found libllama at /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/libllama.so.0.6.0
+writing /home/moayad/Documents/VSCode-Projects/pinwheel-llm/phases/phase-3/data/20261129_233841_Qwen3-4B-Q4_K_M.gguf_cap1622mib_file_pin811mib_r1/per_token.csv, run_id=20261129_233841_Qwen3-4B-Q4_K_M.gguf_cap1622mib_file_pin811mib_r1
+Recording tgid 260774. Waiting for Ctrl-C (exits on its own once that process exits)...
+tgid 260774 has exited, finishing up
+dropped_events: 0
+wrote /home/moayad/Documents/VSCode-Projects/pinwheel-llm/phases/phase-3/data/20261129_233841_Qwen3-4B-Q4_K_M.gguf_cap1622mib_file_pin811mib_r1/run_card.txt
+Exiting...

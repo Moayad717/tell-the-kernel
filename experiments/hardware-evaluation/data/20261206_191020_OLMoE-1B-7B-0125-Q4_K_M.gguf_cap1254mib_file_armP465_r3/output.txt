@@ -1,0 +1,37 @@
+0.00.003.237 I llama_completion: llama backend init
+0.00.004.984 I llama_completion: load the model and apply lora adapter, if any
+0.03.603.754 W cmn  common_pin_f: pin: locked 329 ranges, 463.2 MiB (requested 465.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_olmoe_heldout465.csv
+0.03.604.321 W cmn  common_exper: expert log: writing router choices to /home/moayad/Documents/VSCode-Projects/pinwheel-llm/phases/phase-5/data/20261206_191020_OLMoE-1B-7B-0125-Q4_K_M.gguf_cap1254mib_file_armP465_r3/experts.csv
+0.03.679.185 I cmn          init: llama threadpool init, n_threads = 6
+0.04.305.900 I 
+0.04.307.357 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.04.307.359 I 
+0.04.308.243 I sampler seed: 4294967295
+0.04.308.376 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.04.308.383 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.04.308.384 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 120, n_keep = 0
+0.04.308.384 I 
+Write a detailed history of the printing press and its effects on European society.
+
+Essay by johnny_boyHigh School, 10th gradeA+, January 2004
+
+download word file, 3 pages 4.0
+
+Downloaded 47 times
+
+The printing press was invented by Johannes Gutenberg in 1440. It was a revolutionary invention that changed the way people thought and acted. It was the first time that people could mass produce books and other written material. The printing press was a major factor in the Renaissance and the Reformation.
+
+The printing press was a major factor in the Renaissance. The printing press allowed people to read and write
+
+0.44.694.685 I common_perf_print:    sampling time =      25.59 ms
+0.44.694.723 I common_perf_print:    samplers time =      10.59 ms /   135 tokens
+0.44.695.565 I common_perf_print:        load time =    4207.95 ms
+0.44.695.597 I common_perf_print: prompt eval time =    2629.50 ms /    15 tokens (  175.30 ms per token,     5.70 tokens per second)
+0.44.695.623 I common_perf_print:        eval time =   37716.22 ms /   119 runs   (  316.94 ms per token,     3.16 tokens per second)
+0.44.695.647 I common_perf_print:       total time =   40389.82 ms /   134 tokens
+0.44.695.672 I common_perf_print: unaccounted time =      18.52 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.44.695.696 I common_perf_print:    graphs reused =        118

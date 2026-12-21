@@ -1,0 +1,12 @@
+user
+Write a detailed history of the printing press and its effects on European society.
+model
+<|channel>thought
+<channel|>The invention of the printing press with movable type is often cited as the most important event in human history. While it not being the first "invention" (woodblock printing existed in China and Korea centuries earlier), Johannes Gutenberg’s innovation in mid-fifteenth-century Germany provided the technological "spark" that ignited a global revolution.
+
+The following history explores the evolution of the technology and its profound transformation of European society.
+
+---### I. The Technological Genesis: The Gutenberg Revolution
+
+Before the 1450s, books in Europe were a luxury commodity. They were handwritten by monks (scribes) on expensive parchment (
+

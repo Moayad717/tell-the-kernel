@@ -1,0 +1,11 @@
+0.00.424.540 I cmn          init: llama threadpool init, n_threads = 6
+0.00.444.607 I 
+0.00.444.711 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.445.994 I perplexity: saving all logits to /home/moayad/.cache/pinwheel-lock-logits/base_tinyllama.kld
+0.00.446.027 I perplexity: tokenizing the input ..
+0.00.459.402 I perplexity: tokenization took 13.372 ms
+0.00.459.414 I perplexity: calculating perplexity over 32 chunks, n_ctx=128, batch_size=128, n_seq=1
+0.00.910.574 I perplexity: 0.45 seconds per pass - ETA 0.23 minutes
+[1]30.2297,[2]26.3114,[3]26.2164,[4]30.9380,[5]31.2823,[6]44.8671,[7]47.0032,[8]46.1816,[9]43.8893,[10]49.7070,[11]48.8050,[12]46.0503,[13]43.0897,[14]43.8348,[15]43.7167,[16]43.6242,[17]44.1163,[18]45.0689,[19]47.1448,[20]45.7902,[21]46.3634,[22]46.4314,[23]48.7798,[24]48.9065,[25]50.6340,[26]52.4973,[27]52.3016,[28]52.4258,[29]53.0958,[30]53.0732,[31]52.9938,[32]51.8189,
+0.15.528.570 I Final estimate: PPL = 51.8189 +/- 4.04048
+

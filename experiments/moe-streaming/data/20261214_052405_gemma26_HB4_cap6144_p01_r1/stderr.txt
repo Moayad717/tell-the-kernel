@@ -1,0 +1,31 @@
+0.00.001.095 I llama_completion: llama backend init
+0.00.003.065 I llama_completion: load the model and apply lora adapter, if any
+0.00.628.835 W common_fit_params: failed to fit params to free device memory: was unable to fit model into system memory by reducing context, abort
+0.01.028.168 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.028.676 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.054.446 W load: '</s>' is a normal token here, removing it from EOG list
+0.14.055.922 W cmn  common_exper: expert log: writing router choices to /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/moe-streaming/data/20261214_052405_gemma26_HB4_cap6144_p01_r1/experts.csv
+0.14.058.683 W cmn  common_moe_s: moe: 7680 expert ranges, 30 layers, 128 experts, hint on (128 KiB WILLNEED, 8 threads), bias 4.000 (cand 16), router log off
+0.14.173.169 I cmn          init: llama threadpool init, n_threads = 6
+0.14.179.891 I 
+0.14.180.219 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.14.180.221 I 
+0.14.180.419 I sampler seed: 4294967295
+0.14.180.427 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.14.180.433 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.14.180.433 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.14.180.434 I 
+0.37.692.598 I common_perf_print:    sampling time =      58.23 ms
+0.37.692.625 I common_perf_print:    samplers time =      24.11 ms /   159 tokens
+0.37.692.651 I common_perf_print:        load time =    7386.34 ms
+0.37.692.677 I common_perf_print: prompt eval time =    7385.73 ms /    31 tokens (  238.25 ms per token,     4.20 tokens per second)
+0.37.692.703 I common_perf_print:        eval time =   16060.46 ms /   127 runs   (  126.46 ms per token,     7.91 tokens per second)
+0.37.692.727 I common_perf_print:       total time =   23512.77 ms /   158 tokens
+0.37.692.752 I common_perf_print: unaccounted time =       8.34 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.37.692.780 I common_perf_print:    graphs reused =        126
+moe: decode_tokens 127 decode_layer_steps 3810 picked 30480 picked_fully_cached 28747 changed_by_bias 11642 hinted_experts 1733 hinted_mib 6583.7 callback_ms_per_token 27.22 decode_read_mib_per_token 31.0
+pw_time: majflt=52819 maxrss_kb=6275444 wall_s=37.94

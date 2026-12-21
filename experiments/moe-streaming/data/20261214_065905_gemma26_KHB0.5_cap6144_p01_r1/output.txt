@@ -1,0 +1,10 @@
+user
+Explain how a refrigerator works, step by step, for a curious teenager. Be thorough.
+model
+<|channel>thought
+<channel|>To understand how a refrigerator works, you first have to throw out one common misconception: **A fridge doesn't actually "create cold."**
+
+In physics, you can’t really "create" cold; you can only **remove heat.** Think of a refrigerator like a heat sponge. It soaks up the heat from inside the insulated box and squeezes it out into your kitchen.
+
+To do this, refrigerators use a special fluid called a **refrigerant**. This fluid is a chemical wizard because it has an incredibly low boiling point. While water boils at 212°F (100°C),
+

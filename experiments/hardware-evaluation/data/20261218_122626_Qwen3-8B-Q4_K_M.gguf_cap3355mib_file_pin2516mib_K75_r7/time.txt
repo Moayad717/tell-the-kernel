@@ -1,0 +1,23 @@
+	Command being timed: "systemd-run --user --scope --quiet -p MemoryMax=3355M -p MemorySwapMax=0 -- taskset -c 0,2,4,6,8,10 /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/llama-completion -m /home/moayad/models/Qwen3-8B-Q4_K_M.gguf -p What were the main causes of the French Revolution? Answer in a few paragraphs. -n 40 --ignore-eos -no-cnv -t 6 -tb 6 -c 1024 --temp 0 --seed 1 --no-repack --pin-list /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_qwen3_K.csv --pin-mib 2516"
+	User time (seconds): 41.29
+	System time (seconds): 90.45
+	Percent of CPU this job got: 222%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:59.18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3433140
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 409768
+	Minor (reclaiming a frame) page faults: 1735001
+	Voluntary context switches: 881106
+	Involuntary context switches: 18138
+	Swaps: 0
+	File system inputs: 175154904
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

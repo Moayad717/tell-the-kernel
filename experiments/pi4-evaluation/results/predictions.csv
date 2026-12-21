@@ -1,0 +1,4 @@
+model,drive_mib_s,fast_tok_s,reads_S,reads_K,pred_S,pred_K,pred_ratio,n_tokens
+tinyllama,77,5.78,466,279,0.161,0.265,1.64,97
+qwen3_1_7b,42,3.43,999,584,0.042,0.071,1.69,25
+qwen3_4b,77,1.52,2116,1205,0.036,0.061,1.73,21

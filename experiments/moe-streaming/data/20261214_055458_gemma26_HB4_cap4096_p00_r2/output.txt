@@ -1,0 +1,14 @@
+user
+Write a detailed history of the printing press and its effects on European society.
+model
+<|channel>thought
+<channel|>The invention of the printing press with movable type in the mid-15th century is often cited as the most significant event of the modern era. It transitioned Europe from a fragmented, oral-based, and scribal culture into a literate, information-driven society.
+
+The following is a history of its technological evolution and its profound socio-cultural impact.
+
+---
+
+### I. The Technological Evolution: From Scribes to Press
+
+Before the 1450s, the written word in Europe was a luxury. Books were produced by **monastic scribes**, meaning every volume was hand-copied on parchment or vellum
+

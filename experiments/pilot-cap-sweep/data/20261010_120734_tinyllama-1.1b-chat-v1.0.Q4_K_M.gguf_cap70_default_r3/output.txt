@@ -1,0 +1,33 @@
+0.00.004.467 I llama_completion: llama backend init
+0.00.006.940 I llama_completion: load the model and apply lora adapter, if any
+0.01.888.377 I cmn          init: llama threadpool init, n_threads = 6
+0.02.674.526 I 
+0.02.677.118 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.02.677.120 I 
+0.02.702.533 I sampler seed: 4294967295
+0.02.702.548 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.02.702.643 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.02.702.648 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 200, n_keep = 1
+0.02.702.648 I 
+ Write a detailed history of the printing press and its effects on European society. Include information about the invention, the development of printing techniques, the rise of printing as a commercial enterprise, and the impact of printing on literature, art, and culture. Use a formal writing style and provide examples to support your arguments. Use credible sources to support your claims and avoid plagiarism. Your essay should be at least 1000 words in length and include a title page, an abstract, and a reference page. Use a consistent formatting style throughout the essay. Ensure that your essay is free of errors in grammar, spelling, and punctuation. Use proper citations and avoid plagiarism. Finally, proofread your essay for errors before submitting it. Good luck with your essay! I hope this helps! Let me know if you have any further questions. Best regards,
+
+[Your Name]
+
+[Your School]
+
+[Date]
+
+[Title of Essay]
+
+2.00.168.642 I common_perf_print:    sampling time =     832.99 ms
+2.00.168.645 I common_perf_print:    samplers time =     136.78 ms /   216 tokens
+2.00.169.459 I common_perf_print:        load time =    2584.53 ms
+2.00.169.461 I common_perf_print: prompt eval time =     646.22 ms /    16 tokens (   40.39 ms per token,    24.76 tokens per second)
+2.00.169.462 I common_perf_print:        eval time =  115442.98 ms /   199 runs   (  580.12 ms per token,     1.72 tokens per second)
+2.00.169.463 I common_perf_print:       total time =  117495.11 ms /   215 tokens
+2.00.169.464 I common_perf_print: unaccounted time =     572.91 ms /   0.5 %      (total - sampling - prompt eval - eval) / (total)
+2.00.169.546 I common_perf_print:    graphs reused =        198

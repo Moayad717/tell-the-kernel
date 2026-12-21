@@ -1,0 +1,16 @@
+faulted,evicted_share,young_share,mean_age_mib,split_by,window_faulted,read_as,last_eviction
+False,0.919,0.612,357.315,faulted,,,
+True,0.081,0.611,357.808,faulted,,,
+,0.281,0.595,361.583,window_faulted,False,,
+,0.719,0.619,355.706,window_faulted,True,,
+,0.902,0.648,348.539,read_as,,4 KiB,
+,0.098,0.283,438.065,read_as,,large folio,
+,0.0,0.0,397.471,read_as,,unknown,
+,0.011,0.605,363.771,last_eviction,,,none
+,0.332,0.482,389.803,last_eviction,,,old
+,0.657,0.678,340.856,last_eviction,,,young
+False,0.827,0.649,348.283,read_as+faulted,,4 KiB,
+True,0.074,0.637,351.384,read_as+faulted,,4 KiB,
+False,0.092,0.282,438.384,read_as+faulted,,large folio,
+True,0.006,0.307,433.415,read_as+faulted,,large folio,
+False,0.0,0.0,397.471,read_as+faulted,,unknown,

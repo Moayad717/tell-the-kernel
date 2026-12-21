@@ -1,0 +1,5 @@
+loaded 109 tensors, 381.7 MiB total order, keeping first 381.0 MiB via pin
+model file not found in pid 40822's maps
+spawned fetch coordinator, fetch_split=1 (threads)
+watching pid 40822, ahead_mib=1.00, fetch_split=1
+pid 40822 is gone, exiting

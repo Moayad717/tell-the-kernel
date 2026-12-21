@@ -1,0 +1,12 @@
+run_id,model,cap,traced,decode_tokens,read_mib_per_token,sec_per_token,compute_s,ms_per_mib_read,mib_per_s,r2,steady_read_mib,settle_token,first5_read_mib,warmup_read_mib,prefill_read_mib
+20261023_215841_tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf_cap450mib_file_r1,tinyllama-1.1b-chat-v1.0,450mib,False,199,439.9,0.422,0.125,0.675,1482.0,0.471,437.0,10.0,478.2,344.7,371.7
+20261023_220209_tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf_cap450mib_file_r2,tinyllama-1.1b-chat-v1.0,450mib,False,199,433.7,0.419,0.118,0.693,1443.0,0.372,431.0,2.0,445.8,369.1,388.6
+20261023_220502_Qwen3-8B-Q4_K_M.gguf_cap4071mib_file_r1,Qwen3-8B,4071mib,False,99,2338.9,1.856,0.626,0.526,1902.0,0.507,2504.2,27.0,1836.0,1701.5,1005.7
+20261023_221145_OLMoE-1B-7B-0125-Q4_K_M.gguf_cap1254mib_file_r1,OLMoE-1B-7B-0125,1254mib,False,399,383.1,0.337,0.053,0.739,1352.0,0.823,399.2,,399.8,857.2,2933.3
+20261023_222434_tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf_cap577mib_file_r1,tinyllama-1.1b-chat-v1.0,577mib,True,99,344.5,0.495,0.089,1.179,848.0,0.02,374.9,28.0,220.2,89.6,369.7
+20261023_230132_tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf_cap450mib_file_r3,tinyllama-1.1b-chat-v1.0,450mib,True,119,445.6,0.565,-0.294,1.926,519.0,0.099,434.9,8.0,459.5,389.0,384.6
+20261023_230830_tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf_cap322mib_file_r1,tinyllama-1.1b-chat-v1.0,322mib,True,119,600.6,0.739,-4.463,8.659,115.0,0.006,600.9,2.0,592.5,465.4,562.3
+20261023_231449_Qwen3-8B-Q4_K_M.gguf_cap4071mib_file_r2,Qwen3-8B,4071mib,True,119,2153.7,2.58,-0.473,1.418,705.0,0.077,2215.4,21.0,1597.4,1559.6,985.1
+20261023_232449_OLMoE-1B-7B-0125-Q4_K_M.gguf_cap1254mib_file_r2,OLMoE-1B-7B-0125,1254mib,True,119,351.0,0.423,0.014,1.165,859.0,0.178,392.8,113.0,394.5,854.0,2928.2
+20261024_030743_OLMoE-1B-7B-0125-Q4_K_M.gguf_cap4200mib_file_r1,OLMoE-1B-7B-0125,4200mib,False,119,0.0,0.02,0.02,0.0,,0.0,0.0,2.0,0.0,0.0,0.0
+20261024_030835_OLMoE-1B-7B-0125-Q4_K_M.gguf_cap2508mib_file_r1,OLMoE-1B-7B-0125,2508mib,False,119,120.4,0.148,0.041,0.89,1123.0,0.406,132.9,111.0,154.1,564.7,2665.1

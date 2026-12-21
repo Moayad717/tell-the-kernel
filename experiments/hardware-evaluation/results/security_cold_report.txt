@@ -1,0 +1,15 @@
+setting      n  tok/s faults/tok  ratio   precision %  baseline %  advantage pp
+S0@1254      5   3.15       2164   0.99   12.4 (11.8-13.5)        12.6    -0.2 (spread 1.8)
+P242@1254    5   3.45       1965   1.01   12.1 (11.4-12.8)        12.4    -0.2 (spread 2.0)
+H58@1254     5   3.50       1936   1.00   12.0 (11.4-12.7)        12.5    -0.5 (spread 1.6)
+D465@1254    5   2.30       3204   0.99   12.9 (12.6-13.4)        12.3     0.6 (spread 0.9)
+G465@1254    5   2.59       2808   0.99   12.2 (11.2-12.9)        12.3    -0.1 (spread 1.5)
+G930@1254    5   2.51       2864   1.00   12.2 (11.8-12.8)        12.3    -0.0 (spread 1.1)
+S0@1000      5   1.69       4776   0.99   14.4 (13.8-15.1)        12.6     1.8 (spread 1.0)
+S0@2508      5   7.53        965   1.03   14.5 (13.6-15.1)        12.5     2.0 (spread 1.5)
+
+Expected outcomes (run plan section 2):
+  S1 stock at 1254 leaks above chance (every run's precision above its baseline): False
+  S2 a looser cap leaks less (advantage 2508 smaller than 1254 by the spread rule): False
+  S4 no policy leaks more than stock at the same cap: True
+  S3 leak advantage rises with faults per token across settings: Spearman 0.33 (expected above 0.5)

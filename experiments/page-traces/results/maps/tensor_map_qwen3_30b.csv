@@ -1,0 +1,580 @@
+model,tensor,layer,file_offset,length,dtype,shape
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,output.weight,,5969920,255252480,Q6_K,2048 151936
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,output_norm.weight,,261222400,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,token_embd.weight,,261230592,175030272,Q4_K,2048 151936
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.0.attn_k.weight,0,436260864,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.0.attn_k_norm.weight,0,437374976,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.0.attn_norm.weight,0,437375488,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.0.attn_output.weight,0,437383680,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.0.attn_q.weight,0,443150848,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.0.attn_q_norm.weight,0,447869440,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.0.attn_v.weight,0,447869952,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.0.ffn_down_exps.weight,0,448730112,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.0.ffn_gate_exps.weight,0,613880832,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.0.ffn_gate_inp.weight,0,727127040,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.0.ffn_norm.weight,0,728175616,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.0.ffn_up_exps.weight,0,728183808,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.1.attn_k.weight,1,841430016,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.1.attn_k_norm.weight,1,842544128,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.1.attn_norm.weight,1,842544640,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.1.attn_output.weight,1,842552832,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.1.attn_q.weight,1,848320000,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.1.attn_q_norm.weight,1,853038592,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.1.attn_v.weight,1,853039104,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.1.ffn_down_exps.weight,1,853899264,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.1.ffn_gate_exps.weight,1,1019049984,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.1.ffn_gate_inp.weight,1,1132296192,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.1.ffn_norm.weight,1,1133344768,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.1.ffn_up_exps.weight,1,1133352960,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.2.attn_k.weight,2,1246599168,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.2.attn_k_norm.weight,2,1247713280,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.2.attn_norm.weight,2,1247713792,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.2.attn_output.weight,2,1247721984,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.2.attn_q.weight,2,1253489152,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.2.attn_q_norm.weight,2,1258207744,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.2.attn_v.weight,2,1258208256,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.2.ffn_down_exps.weight,2,1259068416,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.2.ffn_gate_exps.weight,2,1424219136,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.2.ffn_gate_inp.weight,2,1537465344,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.2.ffn_norm.weight,2,1538513920,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.2.ffn_up_exps.weight,2,1538522112,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.3.attn_k.weight,3,1651768320,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.3.attn_k_norm.weight,3,1652882432,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.3.attn_norm.weight,3,1652882944,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.3.attn_output.weight,3,1652891136,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.3.attn_q.weight,3,1658658304,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.3.attn_q_norm.weight,3,1663376896,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.3.attn_v.weight,3,1663377408,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.3.ffn_down_exps.weight,3,1664237568,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.3.ffn_gate_exps.weight,3,1829388288,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.3.ffn_gate_inp.weight,3,1942634496,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.3.ffn_norm.weight,3,1943683072,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.3.ffn_up_exps.weight,3,1943691264,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.4.attn_k.weight,4,2056937472,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.4.attn_k_norm.weight,4,2058051584,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.4.attn_norm.weight,4,2058052096,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.4.attn_output.weight,4,2058060288,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.4.attn_q.weight,4,2063827456,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.4.attn_q_norm.weight,4,2068546048,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.4.attn_v.weight,4,2068546560,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.4.ffn_down_exps.weight,4,2069406720,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.4.ffn_gate_exps.weight,4,2234557440,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.4.ffn_gate_inp.weight,4,2347803648,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.4.ffn_norm.weight,4,2348852224,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.4.ffn_up_exps.weight,4,2348860416,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.5.attn_k.weight,5,2462106624,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.5.attn_k_norm.weight,5,2463220736,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.5.attn_norm.weight,5,2463221248,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.5.attn_output.weight,5,2463229440,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.5.attn_q.weight,5,2468996608,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.5.attn_q_norm.weight,5,2473715200,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.5.attn_v.weight,5,2473715712,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.5.ffn_down_exps.weight,5,2474575872,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.5.ffn_gate_exps.weight,5,2639726592,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.5.ffn_gate_inp.weight,5,2752972800,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.5.ffn_norm.weight,5,2754021376,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.5.ffn_up_exps.weight,5,2754029568,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.6.attn_k.weight,6,2867275776,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.6.attn_k_norm.weight,6,2868389888,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.6.attn_norm.weight,6,2868390400,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.6.attn_output.weight,6,2868398592,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.6.attn_q.weight,6,2874165760,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.6.attn_q_norm.weight,6,2878884352,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.6.attn_v.weight,6,2878884864,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.6.ffn_down_exps.weight,6,2879474688,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.6.ffn_gate_exps.weight,6,2992720896,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.6.ffn_gate_inp.weight,6,3105967104,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.6.ffn_norm.weight,6,3107015680,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.6.ffn_up_exps.weight,6,3107023872,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.7.attn_k.weight,7,3220270080,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.7.attn_k_norm.weight,7,3221384192,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.7.attn_norm.weight,7,3221384704,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.7.attn_output.weight,7,3221392896,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.7.attn_q.weight,7,3227160064,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.7.attn_q_norm.weight,7,3231878656,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.7.attn_v.weight,7,3231879168,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.7.ffn_down_exps.weight,7,3232468992,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.7.ffn_gate_exps.weight,7,3345715200,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.7.ffn_gate_inp.weight,7,3458961408,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.7.ffn_norm.weight,7,3460009984,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.7.ffn_up_exps.weight,7,3460018176,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.8.attn_k.weight,8,3573264384,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.8.attn_k_norm.weight,8,3574378496,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.8.attn_norm.weight,8,3574379008,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.8.attn_output.weight,8,3574387200,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.8.attn_q.weight,8,3580154368,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.8.attn_q_norm.weight,8,3584872960,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.8.attn_v.weight,8,3584873472,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.8.ffn_down_exps.weight,8,3585733632,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.8.ffn_gate_exps.weight,8,3750884352,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.8.ffn_gate_inp.weight,8,3864130560,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.8.ffn_norm.weight,8,3865179136,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.8.ffn_up_exps.weight,8,3865187328,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.9.attn_k.weight,9,3978433536,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.9.attn_k_norm.weight,9,3979547648,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.9.attn_norm.weight,9,3979548160,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.9.attn_output.weight,9,3979556352,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.9.attn_q.weight,9,3985323520,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.9.attn_q_norm.weight,9,3990042112,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.9.attn_v.weight,9,3990042624,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.9.ffn_down_exps.weight,9,3990632448,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.9.ffn_gate_exps.weight,9,4103878656,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.9.ffn_gate_inp.weight,9,4217124864,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.9.ffn_norm.weight,9,4218173440,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.9.ffn_up_exps.weight,9,4218181632,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.10.attn_k.weight,10,4331427840,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.10.attn_k_norm.weight,10,4332541952,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.10.attn_norm.weight,10,4332542464,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.10.attn_output.weight,10,4332550656,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.10.attn_q.weight,10,4338317824,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.10.attn_q_norm.weight,10,4343036416,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.10.attn_v.weight,10,4343036928,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.10.ffn_down_exps.weight,10,4343626752,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.10.ffn_gate_exps.weight,10,4456872960,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.10.ffn_gate_inp.weight,10,4570119168,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.10.ffn_norm.weight,10,4571167744,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.10.ffn_up_exps.weight,10,4571175936,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.11.attn_k.weight,11,4684422144,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.11.attn_k_norm.weight,11,4685536256,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.11.attn_norm.weight,11,4685536768,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.11.attn_output.weight,11,4685544960,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.11.attn_q.weight,11,4691312128,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.11.attn_q_norm.weight,11,4696030720,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.11.attn_v.weight,11,4696031232,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.11.ffn_down_exps.weight,11,4696891392,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.11.ffn_gate_exps.weight,11,4862042112,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.11.ffn_gate_inp.weight,11,4975288320,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.11.ffn_norm.weight,11,4976336896,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.11.ffn_up_exps.weight,11,4976345088,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.12.attn_k.weight,12,5089591296,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.12.attn_k_norm.weight,12,5090705408,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.12.attn_norm.weight,12,5090705920,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.12.attn_output.weight,12,5090714112,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.12.attn_q.weight,12,5096481280,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.12.attn_q_norm.weight,12,5101199872,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.12.attn_v.weight,12,5101200384,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.12.ffn_down_exps.weight,12,5101790208,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.12.ffn_gate_exps.weight,12,5215036416,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.12.ffn_gate_inp.weight,12,5328282624,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.12.ffn_norm.weight,12,5329331200,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.12.ffn_up_exps.weight,12,5329339392,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.13.attn_k.weight,13,5442585600,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.13.attn_k_norm.weight,13,5443699712,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.13.attn_norm.weight,13,5443700224,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.13.attn_output.weight,13,5443708416,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.13.attn_q.weight,13,5449475584,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.13.attn_q_norm.weight,13,5454194176,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.13.attn_v.weight,13,5454194688,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.13.ffn_down_exps.weight,13,5454784512,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.13.ffn_gate_exps.weight,13,5568030720,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.13.ffn_gate_inp.weight,13,5681276928,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.13.ffn_norm.weight,13,5682325504,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.13.ffn_up_exps.weight,13,5682333696,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.14.attn_k.weight,14,5795579904,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.14.attn_k_norm.weight,14,5796694016,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.14.attn_norm.weight,14,5796694528,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.14.attn_output.weight,14,5796702720,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.14.attn_q.weight,14,5802469888,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.14.attn_q_norm.weight,14,5807188480,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.14.attn_v.weight,14,5807188992,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.14.ffn_down_exps.weight,14,5808049152,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.14.ffn_gate_exps.weight,14,5973199872,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.14.ffn_gate_inp.weight,14,6086446080,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.14.ffn_norm.weight,14,6087494656,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.14.ffn_up_exps.weight,14,6087502848,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.15.attn_k.weight,15,6200749056,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.15.attn_k_norm.weight,15,6201863168,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.15.attn_norm.weight,15,6201863680,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.15.attn_output.weight,15,6201871872,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.15.attn_q.weight,15,6207639040,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.15.attn_q_norm.weight,15,6212357632,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.15.attn_v.weight,15,6212358144,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.15.ffn_down_exps.weight,15,6212947968,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.15.ffn_gate_exps.weight,15,6326194176,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.15.ffn_gate_inp.weight,15,6439440384,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.15.ffn_norm.weight,15,6440488960,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.15.ffn_up_exps.weight,15,6440497152,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.16.attn_k.weight,16,6553743360,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.16.attn_k_norm.weight,16,6554857472,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.16.attn_norm.weight,16,6554857984,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.16.attn_output.weight,16,6554866176,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.16.attn_q.weight,16,6560633344,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.16.attn_q_norm.weight,16,6565351936,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.16.attn_v.weight,16,6565352448,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.16.ffn_down_exps.weight,16,6565942272,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.16.ffn_gate_exps.weight,16,6679188480,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.16.ffn_gate_inp.weight,16,6792434688,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.16.ffn_norm.weight,16,6793483264,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.16.ffn_up_exps.weight,16,6793491456,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.17.attn_k.weight,17,6906737664,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.17.attn_k_norm.weight,17,6907851776,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.17.attn_norm.weight,17,6907852288,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.17.attn_output.weight,17,6907860480,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.17.attn_q.weight,17,6913627648,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.17.attn_q_norm.weight,17,6918346240,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.17.attn_v.weight,17,6918346752,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.17.ffn_down_exps.weight,17,6919206912,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.17.ffn_gate_exps.weight,17,7084357632,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.17.ffn_gate_inp.weight,17,7197603840,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.17.ffn_norm.weight,17,7198652416,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.17.ffn_up_exps.weight,17,7198660608,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.18.attn_k.weight,18,7311906816,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.18.attn_k_norm.weight,18,7313020928,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.18.attn_norm.weight,18,7313021440,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.18.attn_output.weight,18,7313029632,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.18.attn_q.weight,18,7318796800,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.18.attn_q_norm.weight,18,7323515392,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.18.attn_v.weight,18,7323515904,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.18.ffn_down_exps.weight,18,7324105728,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.18.ffn_gate_exps.weight,18,7437351936,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.18.ffn_gate_inp.weight,18,7550598144,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.18.ffn_norm.weight,18,7551646720,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.18.ffn_up_exps.weight,18,7551654912,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.19.attn_k.weight,19,7664901120,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.19.attn_k_norm.weight,19,7666015232,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.19.attn_norm.weight,19,7666015744,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.19.attn_output.weight,19,7666023936,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.19.attn_q.weight,19,7671791104,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.19.attn_q_norm.weight,19,7676509696,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.19.attn_v.weight,19,7676510208,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.19.ffn_down_exps.weight,19,7677100032,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.19.ffn_gate_exps.weight,19,7790346240,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.19.ffn_gate_inp.weight,19,7903592448,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.19.ffn_norm.weight,19,7904641024,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.19.ffn_up_exps.weight,19,7904649216,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.20.attn_k.weight,20,8017895424,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.20.attn_k_norm.weight,20,8019009536,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.20.attn_norm.weight,20,8019010048,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.20.attn_output.weight,20,8019018240,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.20.attn_q.weight,20,8024785408,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.20.attn_q_norm.weight,20,8029504000,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.20.attn_v.weight,20,8029504512,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.20.ffn_down_exps.weight,20,8030364672,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.20.ffn_gate_exps.weight,20,8195515392,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.20.ffn_gate_inp.weight,20,8308761600,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.20.ffn_norm.weight,20,8309810176,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.20.ffn_up_exps.weight,20,8309818368,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.21.attn_k.weight,21,8423064576,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.21.attn_k_norm.weight,21,8424178688,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.21.attn_norm.weight,21,8424179200,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.21.attn_output.weight,21,8424187392,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.21.attn_q.weight,21,8429954560,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.21.attn_q_norm.weight,21,8434673152,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.21.attn_v.weight,21,8434673664,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.21.ffn_down_exps.weight,21,8435263488,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.21.ffn_gate_exps.weight,21,8548509696,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.21.ffn_gate_inp.weight,21,8661755904,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.21.ffn_norm.weight,21,8662804480,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.21.ffn_up_exps.weight,21,8662812672,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.22.attn_k.weight,22,8776058880,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.22.attn_k_norm.weight,22,8777172992,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.22.attn_norm.weight,22,8777173504,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.22.attn_output.weight,22,8777181696,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.22.attn_q.weight,22,8782948864,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.22.attn_q_norm.weight,22,8787667456,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.22.attn_v.weight,22,8787667968,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.22.ffn_down_exps.weight,22,8788257792,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.22.ffn_gate_exps.weight,22,8901504000,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.22.ffn_gate_inp.weight,22,9014750208,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.22.ffn_norm.weight,22,9015798784,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.22.ffn_up_exps.weight,22,9015806976,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.23.attn_k.weight,23,9129053184,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.23.attn_k_norm.weight,23,9130167296,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.23.attn_norm.weight,23,9130167808,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.23.attn_output.weight,23,9130176000,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.23.attn_q.weight,23,9135943168,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.23.attn_q_norm.weight,23,9140661760,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.23.attn_v.weight,23,9140662272,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.23.ffn_down_exps.weight,23,9141522432,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.23.ffn_gate_exps.weight,23,9306673152,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.23.ffn_gate_inp.weight,23,9419919360,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.23.ffn_norm.weight,23,9420967936,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.23.ffn_up_exps.weight,23,9420976128,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.24.attn_k.weight,24,9534222336,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.24.attn_k_norm.weight,24,9535336448,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.24.attn_norm.weight,24,9535336960,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.24.attn_output.weight,24,9535345152,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.24.attn_q.weight,24,9541112320,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.24.attn_q_norm.weight,24,9545830912,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.24.attn_v.weight,24,9545831424,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.24.ffn_down_exps.weight,24,9546421248,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.24.ffn_gate_exps.weight,24,9659667456,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.24.ffn_gate_inp.weight,24,9772913664,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.24.ffn_norm.weight,24,9773962240,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.24.ffn_up_exps.weight,24,9773970432,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.25.attn_k.weight,25,9887216640,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.25.attn_k_norm.weight,25,9888330752,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.25.attn_norm.weight,25,9888331264,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.25.attn_output.weight,25,9888339456,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.25.attn_q.weight,25,9894106624,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.25.attn_q_norm.weight,25,9898825216,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.25.attn_v.weight,25,9898825728,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.25.ffn_down_exps.weight,25,9899415552,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.25.ffn_gate_exps.weight,25,10012661760,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.25.ffn_gate_inp.weight,25,10125907968,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.25.ffn_norm.weight,25,10126956544,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.25.ffn_up_exps.weight,25,10126964736,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.26.attn_k.weight,26,10240210944,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.26.attn_k_norm.weight,26,10241325056,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.26.attn_norm.weight,26,10241325568,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.26.attn_output.weight,26,10241333760,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.26.attn_q.weight,26,10247100928,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.26.attn_q_norm.weight,26,10251819520,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.26.attn_v.weight,26,10251820032,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.26.ffn_down_exps.weight,26,10252680192,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.26.ffn_gate_exps.weight,26,10417830912,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.26.ffn_gate_inp.weight,26,10531077120,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.26.ffn_norm.weight,26,10532125696,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.26.ffn_up_exps.weight,26,10532133888,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.27.attn_k.weight,27,10645380096,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.27.attn_k_norm.weight,27,10646494208,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.27.attn_norm.weight,27,10646494720,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.27.attn_output.weight,27,10646502912,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.27.attn_q.weight,27,10652270080,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.27.attn_q_norm.weight,27,10656988672,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.27.attn_v.weight,27,10656989184,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.27.ffn_down_exps.weight,27,10657579008,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.27.ffn_gate_exps.weight,27,10770825216,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.27.ffn_gate_inp.weight,27,10884071424,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.27.ffn_norm.weight,27,10885120000,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.27.ffn_up_exps.weight,27,10885128192,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.28.attn_k.weight,28,10998374400,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.28.attn_k_norm.weight,28,10999488512,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.28.attn_norm.weight,28,10999489024,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.28.attn_output.weight,28,10999497216,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.28.attn_q.weight,28,11005264384,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.28.attn_q_norm.weight,28,11009982976,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.28.attn_v.weight,28,11009983488,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.28.ffn_down_exps.weight,28,11010573312,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.28.ffn_gate_exps.weight,28,11123819520,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.28.ffn_gate_inp.weight,28,11237065728,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.28.ffn_norm.weight,28,11238114304,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.28.ffn_up_exps.weight,28,11238122496,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.29.attn_k.weight,29,11351368704,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.29.attn_k_norm.weight,29,11352482816,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.29.attn_norm.weight,29,11352483328,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.29.attn_output.weight,29,11352491520,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.29.attn_q.weight,29,11358258688,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.29.attn_q_norm.weight,29,11362977280,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.29.attn_v.weight,29,11362977792,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.29.ffn_down_exps.weight,29,11363837952,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.29.ffn_gate_exps.weight,29,11528988672,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.29.ffn_gate_inp.weight,29,11642234880,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.29.ffn_norm.weight,29,11643283456,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.29.ffn_up_exps.weight,29,11643291648,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.30.attn_k.weight,30,11756537856,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.30.attn_k_norm.weight,30,11757651968,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.30.attn_norm.weight,30,11757652480,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.30.attn_output.weight,30,11757660672,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.30.attn_q.weight,30,11763427840,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.30.attn_q_norm.weight,30,11768146432,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.30.attn_v.weight,30,11768146944,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.30.ffn_down_exps.weight,30,11768736768,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.30.ffn_gate_exps.weight,30,11881982976,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.30.ffn_gate_inp.weight,30,11995229184,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.30.ffn_norm.weight,30,11996277760,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.30.ffn_up_exps.weight,30,11996285952,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.31.attn_k.weight,31,12109532160,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.31.attn_k_norm.weight,31,12110646272,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.31.attn_norm.weight,31,12110646784,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.31.attn_output.weight,31,12110654976,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.31.attn_q.weight,31,12116422144,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.31.attn_q_norm.weight,31,12121140736,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.31.attn_v.weight,31,12121141248,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.31.ffn_down_exps.weight,31,12121731072,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.31.ffn_gate_exps.weight,31,12234977280,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.31.ffn_gate_inp.weight,31,12348223488,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.31.ffn_norm.weight,31,12349272064,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.31.ffn_up_exps.weight,31,12349280256,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.32.attn_k.weight,32,12462526464,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.32.attn_k_norm.weight,32,12463640576,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.32.attn_norm.weight,32,12463641088,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.32.attn_output.weight,32,12463649280,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.32.attn_q.weight,32,12469416448,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.32.attn_q_norm.weight,32,12474135040,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.32.attn_v.weight,32,12474135552,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.32.ffn_down_exps.weight,32,12474995712,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.32.ffn_gate_exps.weight,32,12640146432,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.32.ffn_gate_inp.weight,32,12753392640,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.32.ffn_norm.weight,32,12754441216,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.32.ffn_up_exps.weight,32,12754449408,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.33.attn_k.weight,33,12867695616,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.33.attn_k_norm.weight,33,12868809728,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.33.attn_norm.weight,33,12868810240,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.33.attn_output.weight,33,12868818432,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.33.attn_q.weight,33,12874585600,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.33.attn_q_norm.weight,33,12879304192,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.33.attn_v.weight,33,12879304704,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.33.ffn_down_exps.weight,33,12879894528,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.33.ffn_gate_exps.weight,33,12993140736,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.33.ffn_gate_inp.weight,33,13106386944,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.33.ffn_norm.weight,33,13107435520,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.33.ffn_up_exps.weight,33,13107443712,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.34.attn_k.weight,34,13220689920,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.34.attn_k_norm.weight,34,13221804032,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.34.attn_norm.weight,34,13221804544,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.34.attn_output.weight,34,13221812736,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.34.attn_q.weight,34,13227579904,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.34.attn_q_norm.weight,34,13232298496,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.34.attn_v.weight,34,13232299008,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.34.ffn_down_exps.weight,34,13232888832,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.34.ffn_gate_exps.weight,34,13346135040,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.34.ffn_gate_inp.weight,34,13459381248,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.34.ffn_norm.weight,34,13460429824,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.34.ffn_up_exps.weight,34,13460438016,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.35.attn_k.weight,35,13573684224,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.35.attn_k_norm.weight,35,13574798336,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.35.attn_norm.weight,35,13574798848,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.35.attn_output.weight,35,13574807040,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.35.attn_q.weight,35,13580574208,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.35.attn_q_norm.weight,35,13585292800,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.35.attn_v.weight,35,13585293312,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.35.ffn_down_exps.weight,35,13586153472,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.35.ffn_gate_exps.weight,35,13751304192,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.35.ffn_gate_inp.weight,35,13864550400,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.35.ffn_norm.weight,35,13865598976,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.35.ffn_up_exps.weight,35,13865607168,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.36.attn_k.weight,36,13978853376,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.36.attn_k_norm.weight,36,13979967488,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.36.attn_norm.weight,36,13979968000,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.36.attn_output.weight,36,13979976192,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.36.attn_q.weight,36,13985743360,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.36.attn_q_norm.weight,36,13990461952,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.36.attn_v.weight,36,13990462464,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.36.ffn_down_exps.weight,36,13991052288,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.36.ffn_gate_exps.weight,36,14104298496,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.36.ffn_gate_inp.weight,36,14217544704,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.36.ffn_norm.weight,36,14218593280,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.36.ffn_up_exps.weight,36,14218601472,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.37.attn_k.weight,37,14331847680,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.37.attn_k_norm.weight,37,14332961792,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.37.attn_norm.weight,37,14332962304,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.37.attn_output.weight,37,14332970496,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.37.attn_q.weight,37,14338737664,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.37.attn_q_norm.weight,37,14343456256,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.37.attn_v.weight,37,14343456768,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.37.ffn_down_exps.weight,37,14344046592,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.37.ffn_gate_exps.weight,37,14457292800,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.37.ffn_gate_inp.weight,37,14570539008,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.37.ffn_norm.weight,37,14571587584,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.37.ffn_up_exps.weight,37,14571595776,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.38.attn_k.weight,38,14684841984,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.38.attn_k_norm.weight,38,14685956096,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.38.attn_norm.weight,38,14685956608,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.38.attn_output.weight,38,14685964800,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.38.attn_q.weight,38,14691731968,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.38.attn_q_norm.weight,38,14696450560,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.38.attn_v.weight,38,14696451072,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.38.ffn_down_exps.weight,38,14697311232,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.38.ffn_gate_exps.weight,38,14862461952,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.38.ffn_gate_inp.weight,38,14975708160,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.38.ffn_norm.weight,38,14976756736,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.38.ffn_up_exps.weight,38,14976764928,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.39.attn_k.weight,39,15090011136,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.39.attn_k_norm.weight,39,15091125248,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.39.attn_norm.weight,39,15091125760,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.39.attn_output.weight,39,15091133952,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.39.attn_q.weight,39,15096901120,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.39.attn_q_norm.weight,39,15101619712,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.39.attn_v.weight,39,15101620224,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.39.ffn_down_exps.weight,39,15102210048,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.39.ffn_gate_exps.weight,39,15215456256,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.39.ffn_gate_inp.weight,39,15328702464,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.39.ffn_norm.weight,39,15329751040,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.39.ffn_up_exps.weight,39,15329759232,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.40.attn_k.weight,40,15443005440,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.40.attn_k_norm.weight,40,15444119552,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.40.attn_norm.weight,40,15444120064,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.40.attn_output.weight,40,15444128256,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.40.attn_q.weight,40,15449895424,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.40.attn_q_norm.weight,40,15454614016,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.40.attn_v.weight,40,15454614528,589824,Q4_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.40.ffn_down_exps.weight,40,15455204352,113246208,Q4_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.40.ffn_gate_exps.weight,40,15568450560,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.40.ffn_gate_inp.weight,40,15681696768,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.40.ffn_norm.weight,40,15682745344,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.40.ffn_up_exps.weight,40,15682753536,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.41.attn_k.weight,41,15795999744,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.41.attn_k_norm.weight,41,15797113856,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.41.attn_norm.weight,41,15797114368,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.41.attn_output.weight,41,15797122560,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.41.attn_q.weight,41,15802889728,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.41.attn_q_norm.weight,41,15807608320,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.41.attn_v.weight,41,15807608832,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.41.ffn_down_exps.weight,41,15808468992,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.41.ffn_gate_exps.weight,41,15973619712,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.41.ffn_gate_inp.weight,41,16086865920,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.41.ffn_norm.weight,41,16087914496,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.41.ffn_up_exps.weight,41,16087922688,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.42.attn_k.weight,42,16201168896,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.42.attn_k_norm.weight,42,16202283008,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.42.attn_norm.weight,42,16202283520,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.42.attn_output.weight,42,16202291712,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.42.attn_q.weight,42,16208058880,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.42.attn_q_norm.weight,42,16212777472,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.42.attn_v.weight,42,16212777984,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.42.ffn_down_exps.weight,42,16213638144,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.42.ffn_gate_exps.weight,42,16378788864,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.42.ffn_gate_inp.weight,42,16492035072,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.42.ffn_norm.weight,42,16493083648,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.42.ffn_up_exps.weight,42,16493091840,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.43.attn_k.weight,43,16606338048,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.43.attn_k_norm.weight,43,16607452160,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.43.attn_norm.weight,43,16607452672,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.43.attn_output.weight,43,16607460864,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.43.attn_q.weight,43,16613228032,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.43.attn_q_norm.weight,43,16617946624,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.43.attn_v.weight,43,16617947136,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.43.ffn_down_exps.weight,43,16618807296,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.43.ffn_gate_exps.weight,43,16783958016,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.43.ffn_gate_inp.weight,43,16897204224,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.43.ffn_norm.weight,43,16898252800,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.43.ffn_up_exps.weight,43,16898260992,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.44.attn_k.weight,44,17011507200,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.44.attn_k_norm.weight,44,17012621312,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.44.attn_norm.weight,44,17012621824,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.44.attn_output.weight,44,17012630016,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.44.attn_q.weight,44,17018397184,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.44.attn_q_norm.weight,44,17023115776,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.44.attn_v.weight,44,17023116288,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.44.ffn_down_exps.weight,44,17023976448,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.44.ffn_gate_exps.weight,44,17189127168,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.44.ffn_gate_inp.weight,44,17302373376,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.44.ffn_norm.weight,44,17303421952,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.44.ffn_up_exps.weight,44,17303430144,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.45.attn_k.weight,45,17416676352,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.45.attn_k_norm.weight,45,17417790464,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.45.attn_norm.weight,45,17417790976,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.45.attn_output.weight,45,17417799168,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.45.attn_q.weight,45,17423566336,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.45.attn_q_norm.weight,45,17428284928,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.45.attn_v.weight,45,17428285440,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.45.ffn_down_exps.weight,45,17429145600,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.45.ffn_gate_exps.weight,45,17594296320,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.45.ffn_gate_inp.weight,45,17707542528,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.45.ffn_norm.weight,45,17708591104,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.45.ffn_up_exps.weight,45,17708599296,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.46.attn_k.weight,46,17821845504,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.46.attn_k_norm.weight,46,17822959616,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.46.attn_norm.weight,46,17822960128,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.46.attn_output.weight,46,17822968320,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.46.attn_q.weight,46,17828735488,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.46.attn_q_norm.weight,46,17833454080,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.46.attn_v.weight,46,17833454592,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.46.ffn_down_exps.weight,46,17834314752,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.46.ffn_gate_exps.weight,46,17999465472,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.46.ffn_gate_inp.weight,46,18112711680,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.46.ffn_norm.weight,46,18113760256,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.46.ffn_up_exps.weight,46,18113768448,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.47.attn_k.weight,47,18227014656,1114112,Q8_0,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.47.attn_k_norm.weight,47,18228128768,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.47.attn_norm.weight,47,18228129280,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.47.attn_output.weight,47,18228137472,5767168,Q5_K,4096 2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.47.attn_q.weight,47,18233904640,4718592,Q4_K,2048 4096
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.47.attn_q_norm.weight,47,18238623232,512,F32,128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.47.attn_v.weight,47,18238623744,860160,Q6_K,2048 512
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.47.ffn_down_exps.weight,47,18239483904,165150720,Q6_K,768 2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.47.ffn_gate_exps.weight,47,18404634624,113246208,Q4_K,2048 768 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.47.ffn_gate_inp.weight,47,18517880832,1048576,F32,2048 128
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.47.ffn_norm.weight,47,18518929408,8192,F32,2048
+Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf,blk.47.ffn_up_exps.weight,47,18518937600,113246208,Q4_K,2048 768 128

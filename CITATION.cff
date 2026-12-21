@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Tell the Kernel, Don't Bypass It: code and data"
+version: "1.0"
+date-released: "2026-12-21"
+license: MIT
+repository-code: "https://github.com/Moayad717/tell-the-kernel"
+authors:
+  - family-names: Salloum
+    given-names: Moayad K.
+    affiliation: "Lebanese International University"
+    orcid: "https://orcid.org/0009-0000-0800-512X"
+  - family-names: Younis
+    given-names: Yousef R.
+    affiliation: "Lebanese International University"
+    orcid: "https://orcid.org/0009-0003-2727-3025"
+  - family-names: Ahmad
+    given-names: Abdel-Mehsen
+    affiliation: "Lebanese International University"
+    orcid: "https://orcid.org/0000-0003-2796-4806"
+keywords:
+  - LLM inference
+  - page cache
+  - memory-mapped files
+  - Linux
+  - mixture of experts
+  - memory locking

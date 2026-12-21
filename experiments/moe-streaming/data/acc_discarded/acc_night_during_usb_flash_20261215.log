@@ -1,0 +1,4 @@
+== 2026-12-15 09:29:29 on AC power, starting (attempt 1)
+== 2026-12-15 09:29:29 KH questions 0 to 24
+  KH      #  0 q1101 ok  gold=16.0 pred=16.0 n=176 3.43 tok/s 62.37s
+  KH      #  1 q 120 ok  gold=240.0 pred=240.0 n=208 3.53 tok/s 70.05s

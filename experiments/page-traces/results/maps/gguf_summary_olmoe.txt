@@ -1,0 +1,19 @@
+model: OLMoE-1B-7B-0125-Q4_K_M.gguf
+gguf version: 3
+architecture: olmoe
+block_count: 16
+expert_count: 64
+expert_used_count: 8
+embedding_length: 2048
+feed_forward_length: 1024
+tensors: 195
+data starts at byte: 1781824
+file size: 4213512256 bytes (4,018.3 MiB)
+header bytes fetched: 4194304 (4.0 MiB)
+tensor data: 4,016.6 MiB
+expert tensors per layer: down gate up
+expert data: 3,720.0 MiB (92.6% of tensor data)
+one expert, all parts, MiB: 3.375 3.891
+expert dtypes: down=Q4_K/Q6_K gate=Q4_K up=Q4_K
+tensor order in layer 0: attn_k.weight attn_k_norm.weight attn_norm.weight attn_output.weight attn_q.weight attn_q_norm.weight attn_v.weight ffn_down_exps.weight ffn_gate_exps.weight ffn_gate_inp.weight ffn_norm.weight ffn_up_exps.weight
+problems: none

@@ -1,0 +1,1 @@
+Dec 07 01:54:56 moayad-Dell-G15-5515 unknown: pinwheel-run 20261207_015455_OLMoE-1B-7B-0125-Q4_K_M.gguf_cap2508mib_file_armS0_r2

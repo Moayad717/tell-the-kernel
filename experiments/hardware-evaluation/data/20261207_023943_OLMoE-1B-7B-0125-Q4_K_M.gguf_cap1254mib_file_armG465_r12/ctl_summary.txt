@@ -1,0 +1,13 @@
+valve_unit: groups
+backoff: 0
+mode: group
+budget_mib: 465
+tokens: 119
+rebalances: 119
+pins: 1893
+unpins: 1893
+released_by_kernel: 1805
+pin_failures: 0
+pin_time_ms_total: 8019.0
+max_pinned_mib: 464.2
+files_used: 2

@@ -1,0 +1,199 @@
+diff --git a/common/arg.cpp b/common/arg.cpp
+index de14aeb..e37f916 100644
+--- a/common/arg.cpp
++++ b/common/arg.cpp
+@@ -2436,6 +2436,14 @@ common_params_context common_params_parser_init(common_params & params, llama_ex
+             params.no_host = true;
+         }
+     ).set_env("LLAMA_ARG_NO_HOST"));
++    add_opt(common_arg(
++        {"--log-experts"}, "FNAME",
++        "write the expert ids the router picks for every token and layer to this CSV "
++        "(pinwheel-llm expert routing logger, MoE models only, read-only, default: disabled)",
++        [](common_params & params, const std::string & value) {
++            params.expert_log_path = value;
++        }
++    ));
+     add_opt(common_arg(
+         {"--pin-list"}, "FNAME",
+         "path to an ordered pin list from controller/make_pin_list.py (pinwheel-llm 3.S1)",
+diff --git a/common/common.cpp b/common/common.cpp
+index aaaedee..30a7f3d 100644
+--- a/common/common.cpp
++++ b/common/common.cpp
+@@ -1245,6 +1245,135 @@ common_decision_type common_get_decision_type(const std::string & fname) {
+ // obvious until measured: research-log.md, 2026-10-30).
+ static void common_pin_from_use_order(common_params & params, llama_context_params * cparams);
+ 
++// pinwheel-llm the hardware evaluation groundwork: expert routing logger (--log-experts). The router's choice
++// for each layer is the graph node "ffn_moe_topk-<layer>" (int32, [n_expert_used, n_tokens]).
++// This callback asks the scheduler for that node only, reads the ids once it is computed and
++// appends one CSV row per token. It chains to whatever cb_eval was already wired (the pin
++// window's), because a context only has one slot and setting it late is silently ignored
++// (research-log.md, 2026-10-30).
++struct expert_log_state_t {
++    FILE *                           f          = nullptr;
++    bool                             in_warmup  = false;
++    int                              last_layer = -1;
++    long                             ubatch     = -1; // counts every batch, warmup included
++    long                             base       = 0;  // token index of the current batch's first token
++    long                             total      = 0;  // real tokens seen so far, warmup not counted
++    long                             cur_n      = 0;  // tokens in the current batch
++    ggml_backend_sched_eval_callback prev_cb    = nullptr;
++    void *                           prev_ud    = nullptr;
++};
++
++static expert_log_state_t * g_expert_log = nullptr;
++
++static void common_expert_log_close() {
++    if (g_expert_log && g_expert_log->f) {
++        fflush(g_expert_log->f);
++        fclose(g_expert_log->f);
++        g_expert_log->f = nullptr;
++    }
++}
++
++static bool common_expert_log_eval_cb(struct ggml_tensor * t, bool ask, void * user_data) {
++    auto * st = (expert_log_state_t *) user_data;
++    const bool is_topk = strncmp(t->name, "ffn_moe_topk-", 13) == 0;
++
++    if (ask) {
++        const bool prev_wants = st->prev_cb ? st->prev_cb(t, true, st->prev_ud) : false;
++        return is_topk || prev_wants;
++    }
++    if (!is_topk) {
++        return st->prev_cb ? st->prev_cb(t, false, st->prev_ud) : true;
++    }
++    if (t->type != GGML_TYPE_I32 || st->f == nullptr) {
++        return true;
++    }
++
++    const int64_t n_used = t->ne[0];
++    const int64_t n_tok  = t->ne[1];
++    const int     layer  = atoi(strrchr(t->name, '-') + 1);
++
++    std::vector<int32_t> tmp;
++    const char * base = nullptr;
++    size_t       nb1  = (size_t) t->nb[1];
++    if (ggml_backend_buffer_is_host(t->buffer)) {
++        base = (const char *) t->data;
++    } else if (ggml_is_contiguous(t)) {
++        tmp.resize((size_t) (n_used * n_tok));
++        ggml_backend_tensor_get(t, tmp.data(), 0, ggml_nbytes(t));
++        base = (const char *) tmp.data();
++        nb1  = (size_t) n_used * sizeof(int32_t);
++    } else {
++        return true;
++    }
++
++    // layers run in ascending order inside one batch, so a layer number that does not go up
++    // means a new batch started. Its first MoE layer sees every token of the batch, later
++    // layers can see fewer (llama.cpp drops tokens that need no output before the last
++    // layer), and those are the batch's final tokens.
++    if (layer <= st->last_layer || st->ubatch < 0) {
++        st->ubatch++;
++        st->base  = st->total;
++        st->cur_n = n_tok;
++        if (!st->in_warmup) {
++            st->total += n_tok;
++        }
++    }
++    st->last_layer = layer;
++
++    struct timespec ts;
++    clock_gettime(CLOCK_MONOTONIC, &ts);
++    const long long now_ns = (long long) ts.tv_sec * 1000000000LL + ts.tv_nsec;
++
++    const char * phase = st->in_warmup ? "warmup" : (st->cur_n > 1 ? "prefill" : "decode");
++    const long   first = st->base + (st->cur_n - (long) n_tok);
++    for (int64_t j = 0; j < n_tok; j++) {
++        const int32_t * row = (const int32_t *) (base + (size_t) j * nb1);
++        fprintf(st->f, "%lld,%ld,%ld,%d,", now_ns, st->ubatch, st->in_warmup ? -1L : first + (long) j, layer);
++        for (int64_t k = 0; k < n_used; k++) {
++            fprintf(st->f, k ? " %d" : "%d", (int) row[k]);
++        }
++        fprintf(st->f, ",%s\n", phase);
++    }
++    // Once per layer and batch, so a program tailing the log (controller/pinwheel_ctl.c)
++    // sees a layer's experts as soon as the router has picked them. Without this the
++    // file stays empty until exit: the buffer below is far larger than a short run's log.
++    fflush(st->f);
++    return true;
++}
++
++// llama.cpp's warmup pass is a fake 2-token run before the real prompt, mark its rows so they
++// are never mistaken for the prompt (called around the warmup block in common_init_from_params)
++static void common_expert_log_warmup(bool on) {
++    if (g_expert_log) {
++        g_expert_log->in_warmup  = on;
++        g_expert_log->last_layer = INT_MAX; // any layer number is "not higher", so the next row starts a batch
++    }
++}
++
++static void common_expert_log_setup(common_params & params, llama_context_params * cparams) {
++    if (params.expert_log_path.empty() || cparams == nullptr) {
++        return;
++    }
++    FILE * f = fopen(params.expert_log_path.c_str(), "w");
++    if (!f) {
++        COM_WRN("expert log: could not open '%s' for writing (%s), skipping\n",
++                params.expert_log_path.c_str(), strerror(errno));
++        return;
++    }
++    static char buf[1 << 20];
++    setvbuf(f, buf, _IOFBF, sizeof(buf));
++    fprintf(f, "timestamp_ns,ubatch,token_index,layer,expert_ids,phase\n");
++
++    g_expert_log           = new expert_log_state_t();
++    g_expert_log->f        = f;
++    g_expert_log->prev_cb  = cparams->cb_eval;
++    g_expert_log->prev_ud  = cparams->cb_eval_user_data;
++    cparams->cb_eval           = common_expert_log_eval_cb;
++    cparams->cb_eval_user_data = g_expert_log;
++    atexit(common_expert_log_close);
++    COM_WRN("expert log: writing router choices to %s\n", params.expert_log_path.c_str());
++}
++
+ common_init_result::common_init_result(common_params & params, bool model_only) :
+     pimpl(new impl{}) {
+     auto mparams = common_model_params_to_llama(params);
+@@ -1296,6 +1425,7 @@ common_init_result::common_init_result(common_params & params, bool model_only)
+     // its eval callback to, which model_only never creates, so cparams is passed as null in
+     // that case rather than wiring a callback and a background thread nothing will ever use.
+     common_pin_from_use_order(params, model_only ? nullptr : &cparams);
++    common_expert_log_setup(params, model_only ? nullptr : &cparams);
+ 
+     if (model_only) {
+         return;
+@@ -1952,6 +2082,7 @@ common_init_result_ptr common_init_from_params(common_params & params, bool mode
+         common_set_adapter_lora(lctx, params.lora_adapters);
+     }
+ 
++    common_expert_log_warmup(params.warmup);
+     if (params.warmup) {
+         COM_TRC("%s", "warming up the model with an empty run - please wait ... (--no-warmup to disable)\n");
+ 
+@@ -1992,6 +2123,7 @@ common_init_result_ptr common_init_from_params(common_params & params, bool mode
+         // reset samplers to reset RNG state after warmup to the seeded state
+         res->reset_samplers();
+     }
++    common_expert_log_warmup(false);
+ 
+     return res;
+ }
+diff --git a/common/common.h b/common/common.h
+index a4a40b5..50f0092 100644
+--- a/common/common.h
++++ b/common/common.h
+@@ -603,6 +603,11 @@ struct common_params {
+     // 2026-10-30). mlock from the owning process itself is a real guarantee instead.
+     float pin_ahead_mib = 0.0f; // size of the dynamic sliding window, in MiB; 0 disables it
+ 
++    // pinwheel-llm the hardware evaluation groundwork: write which experts the router picked, per token and
++    // per layer, to this CSV (timestamp_ns, ubatch, token_index, layer, expert_ids, phase). Read only,
++    // never changes what the model computes. Empty disables it. MoE models only.
++    std::string expert_log_path = "";
++
+     // pinwheel-llm the watcher study extension: mlock()/munlock() both take mm->mmap_lock, a whole-
+     // process lock also needed by this process's own page faults, confirmed to cost more
+     // than the eviction guarantee buys once the window covers more than a small, mostly-

@@ -1,0 +1,31 @@
+0.00.003.198 I llama_completion: llama backend init
+0.00.005.215 I llama_completion: load the model and apply lora adapter, if any
+0.02.750.488 I cmn          init: llama threadpool init, n_threads = 6
+0.04.235.756 I 
+0.04.237.500 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.04.237.502 I 
+0.04.238.443 I sampler seed: 4294967295
+0.04.238.577 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.04.238.584 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.04.238.585 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 60, n_keep = 0
+0.04.238.585 I 
+Write a detailed history of the printing press and its effects on European society.
+
+<think>
+
+</think>
+
+The invention of the printing press is widely regarded as one of the most significant technological breakthroughs in human history. While the concept of movable type existed in China as early as the 11th century (perfected by Bi Sheng) and was used in Korea by the
+
+1.50.808.249 I common_perf_print:    sampling time =     134.28 ms
+1.50.808.252 I common_perf_print:    samplers time =      42.45 ms /    75 tokens
+1.50.809.217 I common_perf_print:        load time =    3683.76 ms
+1.50.809.220 I common_perf_print: prompt eval time =    1338.25 ms /    15 tokens (   89.22 ms per token,    11.21 tokens per second)
+1.50.809.222 I common_perf_print:        eval time =  105047.79 ms /    59 runs   ( 1780.47 ms per token,     0.56 tokens per second)
+1.50.809.222 I common_perf_print:       total time =  106573.73 ms /    74 tokens
+1.50.809.223 I common_perf_print: unaccounted time =      53.41 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+1.50.809.223 I common_perf_print:    graphs reused =         58

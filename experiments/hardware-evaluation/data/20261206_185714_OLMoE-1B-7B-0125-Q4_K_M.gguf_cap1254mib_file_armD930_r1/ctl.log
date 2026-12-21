@@ -1,0 +1,14 @@
+pinwheel_ctl: mode=plain budget=930 MiB experts=1024 groups=0 decay=0.90 cooldown=16 backoff=0 valve=groups
+valve_unit: groups
+backoff: 0
+mode: plain
+budget_mib: 930
+tokens: 119
+rebalances: 119
+pins: 1750
+unpins: 1750
+released_by_kernel: 0
+pin_failures: 0
+pin_time_ms_total: 14688.7
+max_pinned_mib: 930.0
+files_used: 4

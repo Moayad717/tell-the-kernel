@@ -1,0 +1,12 @@
+model: tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf
+gguf version: 3
+architecture: llama
+block_count: 22
+embedding_length: 2048
+feed_forward_length: 5632
+tensors: 201
+data starts at byte: 1709440
+file size: 668788096 bytes (637.8 MiB)
+header bytes fetched: 4194304 (4.0 MiB)
+tensor data: 636.2 MiB
+problems: none

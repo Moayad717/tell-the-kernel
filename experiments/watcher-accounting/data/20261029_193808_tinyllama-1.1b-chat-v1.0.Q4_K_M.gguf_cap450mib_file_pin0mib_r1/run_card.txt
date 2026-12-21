@@ -1,0 +1,26 @@
+# Recorder fields below (docs/data-format.md section 5). Machine, kernel,
+# model, flags, cap, policy etc. are the caller's job to add separately.
+format_version:  1
+recorder:        cbd070c
+t0_ns:           72630750000000
+model_inode:     8819914
+model_dev:       271581190
+page_size:       4096
+trace_kinds:     none
+warmup_calls:    1
+timestamp_ns:    start
+dropped_events:  0
+machine: moayad-Dell-G15-5515
+kernel: 7.0.0-38-generic
+llama.cpp version: version: 0.6.0-dev (build 11532, commit 6184e92c5)
+model: /home/moayad/models/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf
+mode: file
+cap_mib: 450
+prompt: Write a detailed history of the printing press and its effects on European society.
+exit_code: 0
+read_mib: 33180
+n_tokens: 120
+tok_per_s: 3.56
+major_faults: 309331
+mglru_enabled: 0x0007
+pin_mib: 0

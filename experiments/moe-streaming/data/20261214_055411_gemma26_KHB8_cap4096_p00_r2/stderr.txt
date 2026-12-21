@@ -1,0 +1,32 @@
+0.00.000.711 I llama_completion: llama backend init
+0.00.002.132 I llama_completion: load the model and apply lora adapter, if any
+0.00.621.183 W common_fit_params: failed to fit params to free device memory: was unable to fit model into system memory by reducing context, abort
+0.01.029.839 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.030.364 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.056.087 W load: '</s>' is a normal token here, removing it from EOG list
+0.16.305.014 W cmn  common_pin_f: pin: locked 568 ranges, 1801.5 MiB (requested 1802.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_gemma4_26b_dense.csv
+0.16.305.167 W cmn  common_exper: expert log: writing router choices to /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/moe-streaming/data/20261214_055411_gemma26_KHB8_cap4096_p00_r2/experts.csv
+0.16.308.031 W cmn  common_moe_s: moe: 7680 expert ranges, 30 layers, 128 experts, hint on (128 KiB WILLNEED, 8 threads), bias 8.000 (cand 16), router log off
+0.16.427.648 I cmn          init: llama threadpool init, n_threads = 6
+0.16.434.094 I 
+0.16.434.438 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.16.434.439 I 
+0.16.434.682 I sampler seed: 4294967295
+0.16.434.692 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.16.434.699 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.16.434.700 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.16.434.700 I 
+0.46.487.336 I common_perf_print:    sampling time =      56.89 ms
+0.46.487.337 I common_perf_print:    samplers time =      23.53 ms /   156 tokens
+0.46.487.340 I common_perf_print:        load time =    6389.14 ms
+0.46.487.341 I common_perf_print: prompt eval time =    6388.46 ms /    28 tokens (  228.16 ms per token,     4.38 tokens per second)
+0.46.487.342 I common_perf_print:        eval time =   23600.79 ms /   127 runs   (  185.83 ms per token,     5.38 tokens per second)
+0.46.487.342 I common_perf_print:       total time =   30053.25 ms /   155 tokens
+0.46.487.343 I common_perf_print: unaccounted time =       7.11 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.46.487.343 I common_perf_print:    graphs reused =        126
+moe: decode_tokens 127 decode_layer_steps 3810 picked 30480 picked_fully_cached 24516 changed_by_bias 14034 hinted_experts 5964 hinted_mib 22498.2 callback_ms_per_token 52.75 decode_read_mib_per_token 77.3
+pw_time: majflt=45146 maxrss_kb=4196928 wall_s=46.69

@@ -1,0 +1,6 @@
+0.00.003.245 I llama_completion: llama backend init
+0.00.004.885 I llama_completion: load the model and apply lora adapter, if any
+0.00.669.605 W cmn  common_pin_f: pin: locked 127 ranges, 386.9 MiB (requested 381.0 MiB) from controller/pin_list_tinyllama.csv
+0.00.670.127 W cmn  common_pin_f: pin: dynamic window of 4.0 MiB enabled past the static set
+0.00.690.547 I cmn          init: llama threadpool init, n_threads = 6
+0.00.692.352 W cmn  pin_dynamic_: pin: dynamic thread sees first position, idx=200 cum_mib=636.18

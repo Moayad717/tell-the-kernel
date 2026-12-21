@@ -1,0 +1,17 @@
+setting  n  tok/s      min-max faults/tok released/tok  neighbour MiB/s
+S0-      3   3.23  3.18-3.26        2148          0.0              nan
+S0N      3   2.67  2.62-2.74        2121          0.0            685.9
+P242N    3   2.84  2.83-2.86        1921          0.0            673.5
+D465N    3   1.89  1.83-1.93        3172          0.0            710.7
+G465N    3   2.11  2.09-2.14        2792         15.2            691.0
+G930N    3   2.12  1.98-2.33        2761         15.2            697.1
+
+Expected outcomes (run plan section 3):
+  N1 a neighbour slows stock: S+neighbour vs S control is 'lower' (expected lower)
+  N2 the dense lock still wins next to a neighbour: P242 vs S, both with neighbour, is 'higher' (expected higher)
+  N3 G465N releases 15.2 experts per token (the runs without a neighbour: about 15 at 465 and 930): within 20% of 15 = True
+  N3 G930N releases 15.2 experts per token (the runs without a neighbour: about 15 at 465 and 930): within 20% of 15 = True
+  N4 neighbour throughput with the model under P242N vs under stock: 'lower' (expected same or higher)
+  N4 neighbour throughput with the model under D465N vs under stock: 'higher' (expected same or higher)
+  N4 neighbour throughput with the model under G465N vs under stock: 'same' (expected same or higher)
+  N4 neighbour throughput with the model under G930N vs under stock: 'same' (expected same or higher)

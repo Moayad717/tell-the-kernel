@@ -1,0 +1,16 @@
+# rehearsal 2026-12-07T00:35:01+02:00 commit 216db25+uncommitted
+# module sha256 1ddf2d6230b0d694  AC power: 1
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1ubuntu1)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+BEFC8B50+BEF08B50 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from ROM..c[?7l[2JVM kernel=7.0.0-38-generic+pinwheel lru_gen=0x0007 cap_mib=1254 n_tokens=40 cpus=8
+RUN rep=1 arm=S0 rc=0 tok_s=3.83 steady_tokens=28 steady_tok_s=4.011 faults_tok=1553 model_mib_tok=251.4 ctl_mib_tok=0.0 oom_kill=0 
+RUN rep=1 arm=G465 rc=0 tok_s=3.31 steady_tokens=28 steady_tok_s=3.636 faults_tok=1504 model_mib_tok=237.4 ctl_mib_tok=17.5 oom_kill=0 pins=598 released=570 pin_failures=0 ctl_tokens=39 max_pinned_mib=464.8 mean_pinned_mib=373
+RUN rep=1 arm=D465 rc=0 tok_s=3.37 steady_tokens=28 steady_tok_s=3.694 faults_tok=1535 model_mib_tok=233.0 ctl_mib_tok=3.3 oom_kill=0 pins=374 released=0 pin_failures=0 ctl_tokens=39 max_pinned_mib=465.0 mean_pinned_mib=422
+=== DEBUG REPORTS ===
+=== VM-END ===
+rmmod-ok

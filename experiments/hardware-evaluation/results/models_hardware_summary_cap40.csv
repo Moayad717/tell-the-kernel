@@ -1,0 +1,3 @@
+model,arm,n,tok_s_mean,tok_s_spread,faults_per_token,read_mib_per_token
+gemma4_e4b,S,5,0.482,0.040,16224,2554.2
+gemma4_e4b,K,5,0.842,0.030,8660,1636.1

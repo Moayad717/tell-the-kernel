@@ -1,0 +1,36 @@
+0.00.003.582 I llama_completion: llama backend init
+0.00.005.396 I llama_completion: load the model and apply lora adapter, if any
+0.03.381.473 W cmn  common_exper: expert log: writing router choices to /home/moayad/Documents/VSCode-Projects/pinwheel-llm/phases/phase-5/data/20261130_234226_OLMoE-1B-7B-0125-Q4_K_M.gguf_cap1254mib_file_r6/experts.csv
+0.03.456.567 I cmn          init: llama threadpool init, n_threads = 6
+0.04.415.621 I 
+0.04.416.884 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.04.416.887 I 
+0.04.417.958 I sampler seed: 4294967295
+0.04.418.076 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.04.418.084 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.04.418.085 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 120, n_keep = 0
+0.04.418.085 I 
+Write a detailed history of the printing press and its effects on European society.
+
+Essay by johnny_boyHigh School, 10th gradeA+, January 2004
+
+download word file, 3 pages 4.0
+
+Downloaded 47 times
+
+The printing press was invented by Johannes Gutenberg in 1440. It was a revolutionary invention that changed the way people thought and acted. It was the first time that people could mass produce books and other written material. The printing press was a major factor in the Renaissance and the Reformation.
+
+The printing press was a major factor in the Renaissance. The printing press allowed people to read and write
+
+0.50.036.679 I common_perf_print:    sampling time =      16.79 ms
+0.50.036.716 I common_perf_print:    samplers time =       6.28 ms /   135 tokens
+0.50.037.670 I common_perf_print:        load time =    4314.82 ms
+0.50.037.704 I common_perf_print: prompt eval time =    3017.99 ms /    15 tokens (  201.20 ms per token,     4.97 tokens per second)
+0.50.037.731 I common_perf_print:        eval time =   42569.17 ms /   119 runs   (  357.72 ms per token,     2.80 tokens per second)
+0.50.037.759 I common_perf_print:       total time =   45622.20 ms /   134 tokens
+0.50.037.801 I common_perf_print: unaccounted time =      18.25 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.50.037.827 I common_perf_print:    graphs reused =        118

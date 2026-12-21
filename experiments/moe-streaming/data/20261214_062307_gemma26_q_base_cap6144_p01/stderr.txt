@@ -1,0 +1,12 @@
+0.00.610.006 W common_fit_params: failed to fit params to free device memory: was unable to fit model into system memory by reducing context, abort
+0.01.013.031 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.013.556 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.043.641 W load: '</s>' is a normal token here, removing it from EOG list
+0.14.054.087 I cmn          init: llama threadpool init, n_threads = 6
+0.14.054.117 I 
+0.14.054.467 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.14.054.564 I perplexity: saving all logits to /home/moayad/.cache/pinwheel-moe-kld/base_p01.kld
+0.14.054.570 I perplexity: tokenizing the input ..
+0.14.062.040 I perplexity: tokenization took 7.468 ms
+0.14.062.055 I perplexity: calculating perplexity over 1 chunks, n_ctx=512, batch_size=512, n_seq=1
+2.29.958.521 I perplexity: 135.78 seconds per pass - ETA 2.30.101.652 I Final estimate: PPL = 1.1254 +/- 0.01927

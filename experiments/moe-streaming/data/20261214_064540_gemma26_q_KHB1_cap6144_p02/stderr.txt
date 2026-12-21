@@ -1,0 +1,11 @@
+0.00.612.903 W common_fit_params: failed to fit params to free device memory: was unable to fit model into system memory by reducing context, abort
+0.01.015.078 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.015.603 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.041.268 W load: '</s>' is a normal token here, removing it from EOG list
+0.15.134.428 W cmn  common_pin_f: pin: locked 568 ranges, 1801.5 MiB (requested 1802.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_gemma4_26b_dense.csv
+0.15.137.348 W cmn  common_moe_s: moe: 7680 expert ranges, 30 layers, 128 experts, hint on (128 KiB WILLNEED, 8 threads), bias 1.000 (cand 16), router log off
+0.15.198.729 I cmn          init: llama threadpool init, n_threads = 6
+0.15.198.761 I 
+0.15.199.142 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.15.294.967 I kl_divergence: computing over 1 chunks, n_ctx=512, batch_size=512, n_seq=1
+1.31.614.793 I kl_divergence: 76.32 seconds per pass - ETA moe: decode_tokens 512 decode_layer_steps 15104 picked 120832 picked_fully_cached 105602 changed_by_bias 22142 hinted_experts 15230 hinted_mib 57632.4 callback_ms_per_token 42.71 decode_read_mib_per_token 52.9

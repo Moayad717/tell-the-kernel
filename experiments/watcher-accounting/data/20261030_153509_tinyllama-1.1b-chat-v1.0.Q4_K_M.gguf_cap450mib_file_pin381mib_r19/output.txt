@@ -1,0 +1,27 @@
+0.00.003.259 I llama_completion: llama backend init
+0.00.004.875 I llama_completion: load the model and apply lora adapter, if any
+0.00.540.029 I cmn          init: llama threadpool init, n_threads = 6
+0.00.692.149 W cmn  common_pin_f: pin: locked 127 ranges, 386.9 MiB (requested 381.0 MiB) from controller/pin_list_tinyllama.csv
+0.00.693.472 W cmn  common_pin_f: pin: dynamic window of 8.0 MiB enabled past the static set
+0.01.169.893 I 
+0.01.171.408 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.171.410 I 
+0.01.172.513 I sampler seed: 4294967295
+0.01.172.611 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.01.172.618 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.01.172.620 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 120, n_keep = 1
+0.01.172.621 I 
+ Write a detailed history of the printing press and its effects on European society. Include information about the invention, the early uses, the development of printing techniques, the rise of printing as a commercial enterprise, and the impact of printing on literature, art, and society. Use a formal writing style and provide examples and evidence to support your arguments. Use proper citation and referencing practices to ensure your work is properly credited. Your essay should be at least 1000 words in length and include at least 10 sources. Use APA or MLA formatting for your citations. Your essay should be well-organized and easy to
+
+0.30.414.571 I common_perf_print:    sampling time =     220.34 ms
+0.30.414.574 I common_perf_print:    samplers time =      65.44 ms /   136 tokens
+0.30.415.077 I common_perf_print:        load time =    1093.36 ms
+0.30.415.079 I common_perf_print: prompt eval time =     284.05 ms /    16 tokens (   17.75 ms per token,    56.33 tokens per second)
+0.30.415.080 I common_perf_print:        eval time =   28662.71 ms /   119 runs   (  240.86 ms per token,     4.15 tokens per second)
+0.30.415.081 I common_perf_print:       total time =   29245.31 ms /   135 tokens
+0.30.415.081 I common_perf_print: unaccounted time =      78.21 ms /   0.3 %      (total - sampling - prompt eval - eval) / (total)
+0.30.415.082 I common_perf_print:    graphs reused =        118

@@ -1,0 +1,4 @@
+model,cap_pct,cap_mib,n_tokens,model_space_mib,missing_mib,real_read_mib,lru_read_mib,partial_read_mib,pin_read_mib,opt_read_mib,real_amp,lru_amp,partial_amp,real_kept_mib,real_kept_share
+tinyllama-1.1b-chat-v1.0.Q4_K_M,80,577,200,528.9,108.1,355.0,637.0,372.8,108.5,108.2,3.28,5.89,3.45,282.0,0.53
+tinyllama-1.1b-chat-v1.0.Q4_K_M,60,450,200,401.9,235.1,447.6,637.0,436.2,235.5,235.2,1.9,2.71,1.86,189.4,0.47
+tinyllama-1.1b-chat-v1.0.Q4_K_M,40,322,200,273.9,363.1,606.4,637.0,500.2,363.5,363.2,1.67,1.75,1.38,30.6,0.11

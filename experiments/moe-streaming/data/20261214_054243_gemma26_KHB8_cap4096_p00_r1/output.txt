@@ -1,0 +1,13 @@
+user
+Write a detailed history of the printing press and its effects on European society.
+model
+<|channel>thought
+<channel|>The invention of the printing press with movable type is arguably the most transformative event in human history. It acted as a bridge between the Middle Ages and the Modern Era, accelerating the flow of information, the democratization of knowledge, and the scientific revolution.
+
+To understand its impact, one must look through three stages: the technological evolution, the socio-economic shift, and the long-term cultural consequences.
+
+---### I. The Technological Evolution: Before and After
+
+#### The Pre-Press Era: The Scriptorium
+Before the mid-15th century, books were "manuscripts"—written by the hand. In Europe
+

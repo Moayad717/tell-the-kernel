@@ -1,0 +1,26 @@
+0.00.006.738 I llama_completion: llama backend init
+0.00.011.554 I llama_completion: load the model and apply lora adapter, if any
+0.01.674.002 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+1.31.490.169 W cmn  common_pin_f: pin: locked 186 ranges, 1252.4 MiB (requested 1249.0 MiB) from /home/moayad/pi-bundle/pin_list_qwen3_4b_K.csv
+1.31.820.608 I cmn          init: llama threadpool init, n_threads = 4
+1.48.829.474 I 
+1.48.829.732 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : NEON = 1 | ARM_FMA = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+1.48.829.733 I 
+1.48.830.043 I sampler seed: 4294967295
+1.48.830.070 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+1.48.830.083 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+1.48.830.084 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 21, n_keep = 0
+1.48.830.084 I 
+7.23.701.310 I common_perf_print:    sampling time =      24.03 ms
+7.23.701.314 I common_perf_print:    samplers time =       9.88 ms /    36 tokens
+7.23.701.321 I common_perf_print:        load time =  107466.20 ms
+7.23.701.326 I common_perf_print: prompt eval time =   17199.80 ms /    15 tokens ( 1146.65 ms per token,     0.87 tokens per second)
+7.23.701.329 I common_perf_print:        eval time =  317644.93 ms /    20 runs   (15882.25 ms per token,     0.06 tokens per second)
+7.23.701.331 I common_perf_print:       total time =  334871.86 ms /    35 tokens
+7.23.701.333 I common_perf_print: unaccounted time =       3.11 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+7.23.701.334 I common_perf_print:    graphs reused =         19
+pw_time: majflt=12448

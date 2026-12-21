@@ -1,0 +1,53 @@
+0.00.003.673 I llama_completion: llama backend init
+0.00.006.011 I llama_completion: load the model and apply lora adapter, if any
+0.00.664.810 W common_fit_params: failed to fit params to free device memory: was unable to fit model into system memory by reducing context, abort
+0.01.075.270 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.075.801 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.101.530 W load: '</s>' is a normal token here, removing it from EOG list
+0.14.213.291 W cmn  common_exper: expert log: writing router choices to /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/moe-streaming/data/20261215_041749_google_gemma-4-26B-A4B-it-Q4_K_M.gguf_cap6144mib_file_r41/experts.csv
+0.14.323.744 I cmn          init: llama threadpool init, n_threads = 6
+0.16.877.855 I 
+0.16.879.248 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.16.879.250 I 
+0.16.880.260 I sampler seed: 4294967295
+0.16.880.397 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.16.880.404 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.16.880.404 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.16.880.404 I 
+user
+Write a Python function that checks whether a string is a palindrome, ignoring case and punctuation, then explain the code line by line and give five test cases.
+model
+<|channel>thought
+<channel|>Here is the Python function, followed by a detailed explanation and test cases.
+
+### The Python Code
+
+```python
+import string
+
+def is_palindrome(text):
+    # 1. Normalize the string: remove punctuation and convert to lowercase
+    clean_text = "".join(char.lower() for char in text if char not in string.punctuation and not char.isspace())
+    
+    # 2. Compare the cleaned text with its reverse
+    return clean_text == clean_text[::-1]
+```
+
+---
+
+### Line-by-Line Explanation
+
+**1. `import string
+
+1.02.199.406 I common_perf_print:    sampling time =      65.03 ms
+1.02.199.448 I common_perf_print:    samplers time =      25.28 ms /   172 tokens
+1.02.200.385 I common_perf_print:        load time =   16036.56 ms
+1.02.200.427 I common_perf_print: prompt eval time =    8549.34 ms /    44 tokens (  194.30 ms per token,     5.15 tokens per second)
+1.02.200.453 I common_perf_print:        eval time =   36688.76 ms /   127 runs   (  288.89 ms per token,     3.46 tokens per second)
+1.02.200.481 I common_perf_print:       total time =   45322.81 ms /   171 tokens
+1.02.200.508 I common_perf_print: unaccounted time =      19.68 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+1.02.200.535 I common_perf_print:    graphs reused =        126

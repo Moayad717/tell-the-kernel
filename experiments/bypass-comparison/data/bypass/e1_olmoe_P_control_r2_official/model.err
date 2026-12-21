@@ -1,0 +1,24 @@
+0.00.003.475 I llama_completion: llama backend init
+0.00.005.619 I llama_completion: load the model and apply lora adapter, if any
+0.02.847.048 W cmn  common_pin_f: pin: locked 145 ranges, 241.3 MiB (requested 241.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_olmoe_heldout242.csv
+0.02.906.850 I cmn          init: llama threadpool init, n_threads = 6
+0.02.949.419 I 
+0.02.949.515 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.02.949.517 I 
+0.02.949.651 I sampler seed: 4294967295
+0.02.949.660 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.02.949.665 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.02.949.666 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 150, n_keep = 0
+0.02.949.666 I 
+0.05.916.549 I common_perf_print:    sampling time =      11.01 ms
+0.05.916.570 I common_perf_print:    samplers time =       4.85 ms /   165 tokens
+0.05.916.592 I common_perf_print:        load time =    2852.05 ms
+0.05.916.610 I common_perf_print: prompt eval time =     115.61 ms /    15 tokens (    7.71 ms per token,   129.75 tokens per second)
+0.05.916.628 I common_perf_print:        eval time =    2831.31 ms /   149 runs   (   19.00 ms per token,    52.63 tokens per second)
+0.05.916.646 I common_perf_print:       total time =    2967.18 ms /   164 tokens
+0.05.916.663 I common_perf_print: unaccounted time =       9.25 ms /   0.3 %      (total - sampling - prompt eval - eval) / (total)
+0.05.916.681 I common_perf_print:    graphs reused =        148

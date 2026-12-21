@@ -1,0 +1,659 @@
+model,tensor,layer,file_offset,length,dtype,shape
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,output_norm.weight,,15824064,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,rope_freqs.weight,,15835328,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,token_embd.weight,,15836352,605552640,Q6_K,2816 262144
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.attn_k.weight,0,621388992,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.attn_k_norm.weight,0,627516608,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.attn_norm.weight,0,627517632,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.attn_output.weight,0,627528896,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.attn_q.weight,0,635458752,9461760,Q6_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.attn_q_norm.weight,0,644920512,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.attn_v.weight,0,644921536,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.ffn_down.weight,0,651049152,6319104,Q8_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.ffn_down_exps.scale,0,657368256,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.ffn_down_exps.weight,0,657368768,269615104,Q8_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.ffn_gate.weight,0,926983872,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.ffn_gate_inp.scale,0,930329280,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.ffn_gate_inp.weight,0,930340544,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.ffn_gate_up_exps.weight,0,931782336,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.ffn_norm.weight,0,1217257152,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.ffn_up.weight,0,1217268416,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.layer_output_scale.weight,0,1220613824,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.post_attention_norm.weight,0,1220613856,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.post_ffw_norm.weight,0,1220625120,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.post_ffw_norm_1.weight,0,1220636384,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.post_ffw_norm_2.weight,0,1220647648,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.0.pre_ffw_norm_2.weight,0,1220658912,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.attn_k.weight,1,1220670176,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.attn_k_norm.weight,1,1226797792,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.attn_norm.weight,1,1226798816,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.attn_output.weight,1,1226810080,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.attn_q.weight,1,1234739936,9461760,Q6_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.attn_q_norm.weight,1,1244201696,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.attn_v.weight,1,1244202720,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.ffn_down.weight,1,1250330336,6319104,Q8_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.ffn_down_exps.scale,1,1256649440,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.ffn_down_exps.weight,1,1256649952,269615104,Q8_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.ffn_gate.weight,1,1526265056,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.ffn_gate_inp.scale,1,1529610464,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.ffn_gate_inp.weight,1,1529621728,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.ffn_gate_up_exps.weight,1,1531063520,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.ffn_norm.weight,1,1816538336,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.ffn_up.weight,1,1816549600,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.layer_output_scale.weight,1,1819895008,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.post_attention_norm.weight,1,1819895040,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.post_ffw_norm.weight,1,1819906304,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.post_ffw_norm_1.weight,1,1819917568,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.post_ffw_norm_2.weight,1,1819928832,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.1.pre_ffw_norm_2.weight,1,1819940096,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.attn_k.weight,2,1819951360,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.attn_k_norm.weight,2,1826078976,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.attn_norm.weight,2,1826080000,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.attn_output.weight,2,1826091264,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.attn_q.weight,2,1834021120,9461760,Q6_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.attn_q_norm.weight,2,1843482880,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.attn_v.weight,2,1843483904,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.ffn_down.weight,2,1849611520,6319104,Q8_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.ffn_down_exps.scale,2,1855930624,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.ffn_down_exps.weight,2,1855931136,269615104,Q8_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.ffn_gate.weight,2,2125546240,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.ffn_gate_inp.scale,2,2128891648,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.ffn_gate_inp.weight,2,2128902912,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.ffn_gate_up_exps.weight,2,2130344704,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.ffn_norm.weight,2,2415819520,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.ffn_up.weight,2,2415830784,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.layer_output_scale.weight,2,2419176192,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.post_attention_norm.weight,2,2419176224,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.post_ffw_norm.weight,2,2419187488,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.post_ffw_norm_1.weight,2,2419198752,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.post_ffw_norm_2.weight,2,2419210016,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.2.pre_ffw_norm_2.weight,2,2419221280,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.attn_k.weight,3,2419232544,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.attn_k_norm.weight,3,2425360160,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.attn_norm.weight,3,2425361184,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.attn_output.weight,3,2425372448,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.attn_q.weight,3,2433302304,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.attn_q_norm.weight,3,2439790368,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.attn_v.weight,3,2439791392,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.ffn_down.weight,3,2445919008,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.ffn_down_exps.scale,3,2450007840,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.ffn_down_exps.weight,3,2450008352,269615104,Q8_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.ffn_gate.weight,3,2719623456,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.ffn_gate_inp.scale,3,2722968864,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.ffn_gate_inp.weight,3,2722980128,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.ffn_gate_up_exps.weight,3,2724421920,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.ffn_norm.weight,3,3009896736,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.ffn_up.weight,3,3009908000,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.layer_output_scale.weight,3,3013253408,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.post_attention_norm.weight,3,3013253440,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.post_ffw_norm.weight,3,3013264704,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.post_ffw_norm_1.weight,3,3013275968,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.post_ffw_norm_2.weight,3,3013287232,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.3.pre_ffw_norm_2.weight,3,3013298496,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.attn_k.weight,4,3013309760,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.attn_k_norm.weight,4,3019437376,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.attn_norm.weight,4,3019438400,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.attn_output.weight,4,3019449664,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.attn_q.weight,4,3027379520,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.attn_q_norm.weight,4,3033867584,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.attn_v.weight,4,3033868608,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.ffn_down.weight,4,3039996224,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.ffn_down_exps.scale,4,3044085056,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.ffn_down_exps.weight,4,3044085568,269615104,Q8_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.ffn_gate.weight,4,3313700672,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.ffn_gate_inp.scale,4,3317046080,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.ffn_gate_inp.weight,4,3317057344,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.ffn_gate_up_exps.weight,4,3318499136,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.ffn_norm.weight,4,3603973952,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.ffn_up.weight,4,3603985216,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.layer_output_scale.weight,4,3607330624,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.post_attention_norm.weight,4,3607330656,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.post_ffw_norm.weight,4,3607341920,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.post_ffw_norm_1.weight,4,3607353184,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.post_ffw_norm_2.weight,4,3607364448,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.4.pre_ffw_norm_2.weight,4,3607375712,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.attn_k.weight,5,3607386976,3063808,Q8_0,2816 1024
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.attn_k_norm.weight,5,3610450784,2048,F32,512
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.attn_norm.weight,5,3610452832,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.attn_output.weight,5,3610464096,15859712,Q5_K,8192 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.attn_q.weight,5,3626323808,18923520,Q6_K,2816 8192
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.attn_q_norm.weight,5,3645247328,2048,F32,512
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.ffn_down.weight,5,3645249376,6319104,Q8_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.ffn_down_exps.scale,5,3651568480,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.ffn_down_exps.weight,5,3651568992,269615104,Q8_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.ffn_gate.weight,5,3921184096,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.ffn_gate_inp.scale,5,3924529504,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.ffn_gate_inp.weight,5,3924540768,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.ffn_gate_up_exps.weight,5,3925982560,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.ffn_norm.weight,5,4211457376,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.ffn_up.weight,5,4211468640,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.layer_output_scale.weight,5,4214814048,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.post_attention_norm.weight,5,4214814080,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.post_ffw_norm.weight,5,4214825344,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.post_ffw_norm_1.weight,5,4214836608,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.post_ffw_norm_2.weight,5,4214847872,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.5.pre_ffw_norm_2.weight,5,4214859136,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.attn_k.weight,6,4214870400,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.attn_k_norm.weight,6,4220998016,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.attn_norm.weight,6,4220999040,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.attn_output.weight,6,4221010304,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.attn_q.weight,6,4228940160,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.attn_q_norm.weight,6,4235428224,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.attn_v.weight,6,4235429248,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.ffn_down.weight,6,4241556864,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.ffn_down_exps.scale,6,4245645696,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.ffn_down_exps.weight,6,4245646208,269615104,Q8_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.ffn_gate.weight,6,4515261312,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.ffn_gate_inp.scale,6,4518606720,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.ffn_gate_inp.weight,6,4518617984,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.ffn_gate_up_exps.weight,6,4520059776,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.ffn_norm.weight,6,4805534592,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.ffn_up.weight,6,4805545856,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.layer_output_scale.weight,6,4808891264,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.post_attention_norm.weight,6,4808891296,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.post_ffw_norm.weight,6,4808902560,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.post_ffw_norm_1.weight,6,4808913824,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.post_ffw_norm_2.weight,6,4808925088,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.6.pre_ffw_norm_2.weight,6,4808936352,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.attn_k.weight,7,4808947616,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.attn_k_norm.weight,7,4815075232,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.attn_norm.weight,7,4815076256,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.attn_output.weight,7,4815087520,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.attn_q.weight,7,4823017376,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.attn_q_norm.weight,7,4829505440,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.attn_v.weight,7,4829506464,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.ffn_down.weight,7,4835634080,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.ffn_down_exps.scale,7,4839722912,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.ffn_down_exps.weight,7,4839723424,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.ffn_gate.weight,7,5014180256,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.ffn_gate_inp.scale,7,5017525664,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.ffn_gate_inp.weight,7,5017536928,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.ffn_gate_up_exps.weight,7,5018978720,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.ffn_norm.weight,7,5304453536,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.ffn_up.weight,7,5304464800,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.layer_output_scale.weight,7,5307810208,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.post_attention_norm.weight,7,5307810240,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.post_ffw_norm.weight,7,5307821504,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.post_ffw_norm_1.weight,7,5307832768,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.post_ffw_norm_2.weight,7,5307844032,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.7.pre_ffw_norm_2.weight,7,5307855296,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.attn_k.weight,8,5307866560,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.attn_k_norm.weight,8,5313994176,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.attn_norm.weight,8,5313995200,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.attn_output.weight,8,5314006464,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.attn_q.weight,8,5321936320,9461760,Q6_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.attn_q_norm.weight,8,5331398080,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.attn_v.weight,8,5331399104,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.ffn_down.weight,8,5337526720,6319104,Q8_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.ffn_down_exps.scale,8,5343845824,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.ffn_down_exps.weight,8,5343846336,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.ffn_gate.weight,8,5518303168,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.ffn_gate_inp.scale,8,5521648576,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.ffn_gate_inp.weight,8,5521659840,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.ffn_gate_up_exps.weight,8,5523101632,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.ffn_norm.weight,8,5808576448,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.ffn_up.weight,8,5808587712,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.layer_output_scale.weight,8,5811933120,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.post_attention_norm.weight,8,5811933152,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.post_ffw_norm.weight,8,5811944416,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.post_ffw_norm_1.weight,8,5811955680,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.post_ffw_norm_2.weight,8,5811966944,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.8.pre_ffw_norm_2.weight,8,5811978208,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.attn_k.weight,9,5811989472,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.attn_k_norm.weight,9,5818117088,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.attn_norm.weight,9,5818118112,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.attn_output.weight,9,5818129376,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.attn_q.weight,9,5826059232,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.attn_q_norm.weight,9,5832547296,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.attn_v.weight,9,5832548320,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.ffn_down.weight,9,5838675936,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.ffn_down_exps.scale,9,5842764768,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.ffn_down_exps.weight,9,5842765280,269615104,Q8_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.ffn_gate.weight,9,6112380384,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.ffn_gate_inp.scale,9,6115725792,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.ffn_gate_inp.weight,9,6115737056,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.ffn_gate_up_exps.weight,9,6117178848,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.ffn_norm.weight,9,6402653664,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.ffn_up.weight,9,6402664928,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.layer_output_scale.weight,9,6406010336,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.post_attention_norm.weight,9,6406010368,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.post_ffw_norm.weight,9,6406021632,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.post_ffw_norm_1.weight,9,6406032896,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.post_ffw_norm_2.weight,9,6406044160,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.9.pre_ffw_norm_2.weight,9,6406055424,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.attn_k.weight,10,6406066688,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.attn_k_norm.weight,10,6412194304,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.attn_norm.weight,10,6412195328,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.attn_output.weight,10,6412206592,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.attn_q.weight,10,6420136448,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.attn_q_norm.weight,10,6426624512,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.attn_v.weight,10,6426625536,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.ffn_down.weight,10,6432753152,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.ffn_down_exps.scale,10,6436841984,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.ffn_down_exps.weight,10,6436842496,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.ffn_gate.weight,10,6611299328,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.ffn_gate_inp.scale,10,6614644736,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.ffn_gate_inp.weight,10,6614656000,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.ffn_gate_up_exps.weight,10,6616097792,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.ffn_norm.weight,10,6901572608,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.ffn_up.weight,10,6901583872,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.layer_output_scale.weight,10,6904929280,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.post_attention_norm.weight,10,6904929312,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.post_ffw_norm.weight,10,6904940576,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.post_ffw_norm_1.weight,10,6904951840,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.post_ffw_norm_2.weight,10,6904963104,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.10.pre_ffw_norm_2.weight,10,6904974368,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.attn_k.weight,11,6904985632,3063808,Q8_0,2816 1024
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.attn_k_norm.weight,11,6908049440,2048,F32,512
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.attn_norm.weight,11,6908051488,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.attn_output.weight,11,6908062752,15859712,Q5_K,8192 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.attn_q.weight,11,6923922464,18923520,Q6_K,2816 8192
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.attn_q_norm.weight,11,6942845984,2048,F32,512
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.ffn_down.weight,11,6942848032,6319104,Q8_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.ffn_down_exps.scale,11,6949167136,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.ffn_down_exps.weight,11,6949167648,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.ffn_gate.weight,11,7123624480,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.ffn_gate_inp.scale,11,7126969888,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.ffn_gate_inp.weight,11,7126981152,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.ffn_gate_up_exps.weight,11,7128422944,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.ffn_norm.weight,11,7413897760,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.ffn_up.weight,11,7413909024,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.layer_output_scale.weight,11,7417254432,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.post_attention_norm.weight,11,7417254464,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.post_ffw_norm.weight,11,7417265728,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.post_ffw_norm_1.weight,11,7417276992,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.post_ffw_norm_2.weight,11,7417288256,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.11.pre_ffw_norm_2.weight,11,7417299520,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.attn_k.weight,12,7417310784,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.attn_k_norm.weight,12,7423438400,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.attn_norm.weight,12,7423439424,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.attn_output.weight,12,7423450688,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.attn_q.weight,12,7431380544,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.attn_q_norm.weight,12,7437868608,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.attn_v.weight,12,7437869632,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.ffn_down.weight,12,7443997248,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.ffn_down_exps.scale,12,7448086080,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.ffn_down_exps.weight,12,7448086592,269615104,Q8_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.ffn_gate.weight,12,7717701696,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.ffn_gate_inp.scale,12,7721047104,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.ffn_gate_inp.weight,12,7721058368,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.ffn_gate_up_exps.weight,12,7722500160,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.ffn_norm.weight,12,8007974976,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.ffn_up.weight,12,8007986240,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.layer_output_scale.weight,12,8011331648,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.post_attention_norm.weight,12,8011331680,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.post_ffw_norm.weight,12,8011342944,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.post_ffw_norm_1.weight,12,8011354208,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.post_ffw_norm_2.weight,12,8011365472,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.12.pre_ffw_norm_2.weight,12,8011376736,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.attn_k.weight,13,8011388000,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.attn_k_norm.weight,13,8017515616,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.attn_norm.weight,13,8017516640,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.attn_output.weight,13,8017527904,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.attn_q.weight,13,8025457760,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.attn_q_norm.weight,13,8031945824,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.attn_v.weight,13,8031946848,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.ffn_down.weight,13,8038074464,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.ffn_down_exps.scale,13,8042163296,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.ffn_down_exps.weight,13,8042163808,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.ffn_gate.weight,13,8216620640,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.ffn_gate_inp.scale,13,8219966048,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.ffn_gate_inp.weight,13,8219977312,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.ffn_gate_up_exps.weight,13,8221419104,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.ffn_norm.weight,13,8506893920,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.ffn_up.weight,13,8506905184,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.layer_output_scale.weight,13,8510250592,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.post_attention_norm.weight,13,8510250624,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.post_ffw_norm.weight,13,8510261888,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.post_ffw_norm_1.weight,13,8510273152,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.post_ffw_norm_2.weight,13,8510284416,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.13.pre_ffw_norm_2.weight,13,8510295680,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.attn_k.weight,14,8510306944,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.attn_k_norm.weight,14,8516434560,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.attn_norm.weight,14,8516435584,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.attn_output.weight,14,8516446848,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.attn_q.weight,14,8524376704,9461760,Q6_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.attn_q_norm.weight,14,8533838464,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.attn_v.weight,14,8533839488,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.ffn_down.weight,14,8539967104,6319104,Q8_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.ffn_down_exps.scale,14,8546286208,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.ffn_down_exps.weight,14,8546286720,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.ffn_gate.weight,14,8720743552,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.ffn_gate_inp.scale,14,8724088960,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.ffn_gate_inp.weight,14,8724100224,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.ffn_gate_up_exps.weight,14,8725542016,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.ffn_norm.weight,14,9011016832,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.ffn_up.weight,14,9011028096,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.layer_output_scale.weight,14,9014373504,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.post_attention_norm.weight,14,9014373536,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.post_ffw_norm.weight,14,9014384800,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.post_ffw_norm_1.weight,14,9014396064,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.post_ffw_norm_2.weight,14,9014407328,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.14.pre_ffw_norm_2.weight,14,9014418592,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.attn_k.weight,15,9014429856,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.attn_k_norm.weight,15,9020557472,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.attn_norm.weight,15,9020558496,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.attn_output.weight,15,9020569760,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.attn_q.weight,15,9028499616,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.attn_q_norm.weight,15,9034987680,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.attn_v.weight,15,9034988704,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.ffn_down.weight,15,9041116320,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.ffn_down_exps.scale,15,9045205152,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.ffn_down_exps.weight,15,9045205664,269615104,Q8_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.ffn_gate.weight,15,9314820768,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.ffn_gate_inp.scale,15,9318166176,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.ffn_gate_inp.weight,15,9318177440,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.ffn_gate_up_exps.weight,15,9319619232,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.ffn_norm.weight,15,9605094048,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.ffn_up.weight,15,9605105312,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.layer_output_scale.weight,15,9608450720,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.post_attention_norm.weight,15,9608450752,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.post_ffw_norm.weight,15,9608462016,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.post_ffw_norm_1.weight,15,9608473280,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.post_ffw_norm_2.weight,15,9608484544,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.15.pre_ffw_norm_2.weight,15,9608495808,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.attn_k.weight,16,9608507072,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.attn_k_norm.weight,16,9614634688,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.attn_norm.weight,16,9614635712,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.attn_output.weight,16,9614646976,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.attn_q.weight,16,9622576832,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.attn_q_norm.weight,16,9629064896,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.attn_v.weight,16,9629065920,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.ffn_down.weight,16,9635193536,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.ffn_down_exps.scale,16,9639282368,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.ffn_down_exps.weight,16,9639282880,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.ffn_gate.weight,16,9813739712,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.ffn_gate_inp.scale,16,9817085120,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.ffn_gate_inp.weight,16,9817096384,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.ffn_gate_up_exps.weight,16,9818538176,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.ffn_norm.weight,16,10104012992,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.ffn_up.weight,16,10104024256,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.layer_output_scale.weight,16,10107369664,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.post_attention_norm.weight,16,10107369696,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.post_ffw_norm.weight,16,10107380960,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.post_ffw_norm_1.weight,16,10107392224,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.post_ffw_norm_2.weight,16,10107403488,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.16.pre_ffw_norm_2.weight,16,10107414752,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.attn_k.weight,17,10107426016,3063808,Q8_0,2816 1024
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.attn_k_norm.weight,17,10110489824,2048,F32,512
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.attn_norm.weight,17,10110491872,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.attn_output.weight,17,10110503136,15859712,Q5_K,8192 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.attn_q.weight,17,10126362848,18923520,Q6_K,2816 8192
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.attn_q_norm.weight,17,10145286368,2048,F32,512
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.ffn_down.weight,17,10145288416,6319104,Q8_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.ffn_down_exps.scale,17,10151607520,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.ffn_down_exps.weight,17,10151608032,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.ffn_gate.weight,17,10326064864,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.ffn_gate_inp.scale,17,10329410272,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.ffn_gate_inp.weight,17,10329421536,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.ffn_gate_up_exps.weight,17,10330863328,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.ffn_norm.weight,17,10616338144,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.ffn_up.weight,17,10616349408,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.layer_output_scale.weight,17,10619694816,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.post_attention_norm.weight,17,10619694848,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.post_ffw_norm.weight,17,10619706112,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.post_ffw_norm_1.weight,17,10619717376,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.post_ffw_norm_2.weight,17,10619728640,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.17.pre_ffw_norm_2.weight,17,10619739904,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.attn_k.weight,18,10619751168,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.attn_k_norm.weight,18,10625878784,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.attn_norm.weight,18,10625879808,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.attn_output.weight,18,10625891072,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.attn_q.weight,18,10633820928,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.attn_q_norm.weight,18,10640308992,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.attn_v.weight,18,10640310016,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.ffn_down.weight,18,10646437632,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.ffn_down_exps.scale,18,10650526464,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.ffn_down_exps.weight,18,10650526976,269615104,Q8_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.ffn_gate.weight,18,10920142080,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.ffn_gate_inp.scale,18,10923487488,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.ffn_gate_inp.weight,18,10923498752,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.ffn_gate_up_exps.weight,18,10924940544,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.ffn_norm.weight,18,11210415360,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.ffn_up.weight,18,11210426624,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.layer_output_scale.weight,18,11213772032,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.post_attention_norm.weight,18,11213772064,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.post_ffw_norm.weight,18,11213783328,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.post_ffw_norm_1.weight,18,11213794592,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.post_ffw_norm_2.weight,18,11213805856,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.18.pre_ffw_norm_2.weight,18,11213817120,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.attn_k.weight,19,11213828384,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.attn_k_norm.weight,19,11219956000,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.attn_norm.weight,19,11219957024,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.attn_output.weight,19,11219968288,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.attn_q.weight,19,11227898144,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.attn_q_norm.weight,19,11234386208,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.attn_v.weight,19,11234387232,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.ffn_down.weight,19,11240514848,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.ffn_down_exps.scale,19,11244603680,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.ffn_down_exps.weight,19,11244604192,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.ffn_gate.weight,19,11419061024,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.ffn_gate_inp.scale,19,11422406432,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.ffn_gate_inp.weight,19,11422417696,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.ffn_gate_up_exps.weight,19,11423859488,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.ffn_norm.weight,19,11709334304,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.ffn_up.weight,19,11709345568,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.layer_output_scale.weight,19,11712690976,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.post_attention_norm.weight,19,11712691008,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.post_ffw_norm.weight,19,11712702272,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.post_ffw_norm_1.weight,19,11712713536,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.post_ffw_norm_2.weight,19,11712724800,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.19.pre_ffw_norm_2.weight,19,11712736064,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.attn_k.weight,20,11712747328,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.attn_k_norm.weight,20,11718874944,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.attn_norm.weight,20,11718875968,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.attn_output.weight,20,11718887232,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.attn_q.weight,20,11726817088,9461760,Q6_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.attn_q_norm.weight,20,11736278848,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.attn_v.weight,20,11736279872,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.ffn_down.weight,20,11742407488,6319104,Q8_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.ffn_down_exps.scale,20,11748726592,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.ffn_down_exps.weight,20,11748727104,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.ffn_gate.weight,20,11923183936,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.ffn_gate_inp.scale,20,11926529344,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.ffn_gate_inp.weight,20,11926540608,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.ffn_gate_up_exps.weight,20,11927982400,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.ffn_norm.weight,20,12213457216,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.ffn_up.weight,20,12213468480,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.layer_output_scale.weight,20,12216813888,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.post_attention_norm.weight,20,12216813920,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.post_ffw_norm.weight,20,12216825184,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.post_ffw_norm_1.weight,20,12216836448,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.post_ffw_norm_2.weight,20,12216847712,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.20.pre_ffw_norm_2.weight,20,12216858976,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.attn_k.weight,21,12216870240,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.attn_k_norm.weight,21,12222997856,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.attn_norm.weight,21,12222998880,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.attn_output.weight,21,12223010144,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.attn_q.weight,21,12230940000,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.attn_q_norm.weight,21,12237428064,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.attn_v.weight,21,12237429088,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.ffn_down.weight,21,12243556704,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.ffn_down_exps.scale,21,12247645536,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.ffn_down_exps.weight,21,12247646048,269615104,Q8_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.ffn_gate.weight,21,12517261152,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.ffn_gate_inp.scale,21,12520606560,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.ffn_gate_inp.weight,21,12520617824,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.ffn_gate_up_exps.weight,21,12522059616,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.ffn_norm.weight,21,12807534432,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.ffn_up.weight,21,12807545696,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.layer_output_scale.weight,21,12810891104,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.post_attention_norm.weight,21,12810891136,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.post_ffw_norm.weight,21,12810902400,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.post_ffw_norm_1.weight,21,12810913664,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.post_ffw_norm_2.weight,21,12810924928,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.21.pre_ffw_norm_2.weight,21,12810936192,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.attn_k.weight,22,12810947456,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.attn_k_norm.weight,22,12817075072,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.attn_norm.weight,22,12817076096,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.attn_output.weight,22,12817087360,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.attn_q.weight,22,12825017216,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.attn_q_norm.weight,22,12831505280,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.attn_v.weight,22,12831506304,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.ffn_down.weight,22,12837633920,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.ffn_down_exps.scale,22,12841722752,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.ffn_down_exps.weight,22,12841723264,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.ffn_gate.weight,22,13016180096,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.ffn_gate_inp.scale,22,13019525504,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.ffn_gate_inp.weight,22,13019536768,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.ffn_gate_up_exps.weight,22,13020978560,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.ffn_norm.weight,22,13306453376,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.ffn_up.weight,22,13306464640,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.layer_output_scale.weight,22,13309810048,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.post_attention_norm.weight,22,13309810080,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.post_ffw_norm.weight,22,13309821344,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.post_ffw_norm_1.weight,22,13309832608,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.post_ffw_norm_2.weight,22,13309843872,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.22.pre_ffw_norm_2.weight,22,13309855136,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.attn_k.weight,23,13309866400,3063808,Q8_0,2816 1024
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.attn_k_norm.weight,23,13312930208,2048,F32,512
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.attn_norm.weight,23,13312932256,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.attn_output.weight,23,13312943520,15859712,Q5_K,8192 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.attn_q.weight,23,13328803232,18923520,Q6_K,2816 8192
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.attn_q_norm.weight,23,13347726752,2048,F32,512
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.ffn_down.weight,23,13347728800,6319104,Q8_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.ffn_down_exps.scale,23,13354047904,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.ffn_down_exps.weight,23,13354048416,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.ffn_gate.weight,23,13528505248,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.ffn_gate_inp.scale,23,13531850656,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.ffn_gate_inp.weight,23,13531861920,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.ffn_gate_up_exps.weight,23,13533303712,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.ffn_norm.weight,23,13818778528,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.ffn_up.weight,23,13818789792,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.layer_output_scale.weight,23,13822135200,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.post_attention_norm.weight,23,13822135232,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.post_ffw_norm.weight,23,13822146496,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.post_ffw_norm_1.weight,23,13822157760,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.post_ffw_norm_2.weight,23,13822169024,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.23.pre_ffw_norm_2.weight,23,13822180288,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.attn_k.weight,24,13822191552,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.attn_k_norm.weight,24,13828319168,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.attn_norm.weight,24,13828320192,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.attn_output.weight,24,13828331456,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.attn_q.weight,24,13836261312,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.attn_q_norm.weight,24,13842749376,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.attn_v.weight,24,13842750400,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.ffn_down.weight,24,13848878016,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.ffn_down_exps.scale,24,13852966848,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.ffn_down_exps.weight,24,13852967360,269615104,Q8_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.ffn_gate.weight,24,14122582464,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.ffn_gate_inp.scale,24,14125927872,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.ffn_gate_inp.weight,24,14125939136,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.ffn_gate_up_exps.weight,24,14127380928,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.ffn_norm.weight,24,14412855744,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.ffn_up.weight,24,14412867008,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.layer_output_scale.weight,24,14416212416,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.post_attention_norm.weight,24,14416212448,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.post_ffw_norm.weight,24,14416223712,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.post_ffw_norm_1.weight,24,14416234976,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.post_ffw_norm_2.weight,24,14416246240,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.24.pre_ffw_norm_2.weight,24,14416257504,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.attn_k.weight,25,14416268768,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.attn_k_norm.weight,25,14422396384,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.attn_norm.weight,25,14422397408,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.attn_output.weight,25,14422408672,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.attn_q.weight,25,14430338528,6488064,Q4_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.attn_q_norm.weight,25,14436826592,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.attn_v.weight,25,14436827616,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.ffn_down.weight,25,14442955232,4088832,Q5_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.ffn_down_exps.scale,25,14447044064,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.ffn_down_exps.weight,25,14447044576,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.ffn_gate.weight,25,14621501408,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.ffn_gate_inp.scale,25,14624846816,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.ffn_gate_inp.weight,25,14624858080,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.ffn_gate_up_exps.weight,25,14626299872,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.ffn_norm.weight,25,14911774688,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.ffn_up.weight,25,14911785952,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.layer_output_scale.weight,25,14915131360,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.post_attention_norm.weight,25,14915131392,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.post_ffw_norm.weight,25,14915142656,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.post_ffw_norm_1.weight,25,14915153920,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.post_ffw_norm_2.weight,25,14915165184,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.25.pre_ffw_norm_2.weight,25,14915176448,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.attn_k.weight,26,14915187712,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.attn_k_norm.weight,26,14921315328,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.attn_norm.weight,26,14921316352,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.attn_output.weight,26,14921327616,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.attn_q.weight,26,14929257472,9461760,Q6_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.attn_q_norm.weight,26,14938719232,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.attn_v.weight,26,14938720256,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.ffn_down.weight,26,14944847872,6319104,Q8_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.ffn_down_exps.scale,26,14951166976,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.ffn_down_exps.weight,26,14951167488,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.ffn_gate.weight,26,15125624320,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.ffn_gate_inp.scale,26,15128969728,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.ffn_gate_inp.weight,26,15128980992,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.ffn_gate_up_exps.weight,26,15130422784,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.ffn_norm.weight,26,15415897600,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.ffn_up.weight,26,15415908864,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.layer_output_scale.weight,26,15419254272,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.post_attention_norm.weight,26,15419254304,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.post_ffw_norm.weight,26,15419265568,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.post_ffw_norm_1.weight,26,15419276832,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.post_ffw_norm_2.weight,26,15419288096,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.26.pre_ffw_norm_2.weight,26,15419299360,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.attn_k.weight,27,15419310624,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.attn_k_norm.weight,27,15425438240,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.attn_norm.weight,27,15425439264,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.attn_output.weight,27,15425450528,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.attn_q.weight,27,15433380384,9461760,Q6_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.attn_q_norm.weight,27,15442842144,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.attn_v.weight,27,15442843168,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.ffn_down.weight,27,15448970784,6319104,Q8_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.ffn_down_exps.scale,27,15455289888,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.ffn_down_exps.weight,27,15455290400,269615104,Q8_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.ffn_gate.weight,27,15724905504,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.ffn_gate_inp.scale,27,15728250912,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.ffn_gate_inp.weight,27,15728262176,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.ffn_gate_up_exps.weight,27,15729703968,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.ffn_norm.weight,27,16015178784,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.ffn_up.weight,27,16015190048,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.layer_output_scale.weight,27,16018535456,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.post_attention_norm.weight,27,16018535488,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.post_ffw_norm.weight,27,16018546752,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.post_ffw_norm_1.weight,27,16018558016,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.post_ffw_norm_2.weight,27,16018569280,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.27.pre_ffw_norm_2.weight,27,16018580544,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.attn_k.weight,28,16018591808,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.attn_k_norm.weight,28,16024719424,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.attn_norm.weight,28,16024720448,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.attn_output.weight,28,16024731712,7929856,Q5_K,4096 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.attn_q.weight,28,16032661568,9461760,Q6_K,2816 4096
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.attn_q_norm.weight,28,16042123328,1024,F32,256
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.attn_v.weight,28,16042124352,6127616,Q8_0,2816 2048
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.ffn_down.weight,28,16048251968,6319104,Q8_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.ffn_down_exps.scale,28,16054571072,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.ffn_down_exps.weight,28,16054571584,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.ffn_gate.weight,28,16229028416,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.ffn_gate_inp.scale,28,16232373824,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.ffn_gate_inp.weight,28,16232385088,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.ffn_gate_up_exps.weight,28,16233826880,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.ffn_norm.weight,28,16519301696,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.ffn_up.weight,28,16519312960,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.layer_output_scale.weight,28,16522658368,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.post_attention_norm.weight,28,16522658400,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.post_ffw_norm.weight,28,16522669664,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.post_ffw_norm_1.weight,28,16522680928,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.post_ffw_norm_2.weight,28,16522692192,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.28.pre_ffw_norm_2.weight,28,16522703456,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.attn_k.weight,29,16522714720,3063808,Q8_0,2816 1024
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.attn_k_norm.weight,29,16525778528,2048,F32,512
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.attn_norm.weight,29,16525780576,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.attn_output.weight,29,16525791840,15859712,Q5_K,8192 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.attn_q.weight,29,16541651552,18923520,Q6_K,2816 8192
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.attn_q_norm.weight,29,16560575072,2048,F32,512
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.ffn_down.weight,29,16560577120,6319104,Q8_0,2112 2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.ffn_down_exps.scale,29,16566896224,512,F32,128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.ffn_down_exps.weight,29,16566896736,174456832,Q5_0,704 2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.ffn_gate.weight,29,16741353568,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.ffn_gate_inp.scale,29,16744698976,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.ffn_gate_inp.weight,29,16744710240,1441792,F32,2816 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.ffn_gate_up_exps.weight,29,16746152032,285474816,Q4_K,2816 1408 128
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.ffn_norm.weight,29,17031626848,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.ffn_up.weight,29,17031638112,3345408,Q4_K,2816 2112
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.layer_output_scale.weight,29,17034983520,4,F32,1
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.post_attention_norm.weight,29,17034983552,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.post_ffw_norm.weight,29,17034994816,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.post_ffw_norm_1.weight,29,17035006080,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.post_ffw_norm_2.weight,29,17035017344,11264,F32,2816
+google_gemma-4-26B-A4B-it-Q4_K_M.gguf,blk.29.pre_ffw_norm_2.weight,29,17035028608,11264,F32,2816

@@ -1,0 +1,41 @@
+0.00.003.430 I llama_completion: llama backend init
+0.00.005.614 I llama_completion: load the model and apply lora adapter, if any
+0.00.700.086 W common_fit_params: failed to fit params to free device memory: was unable to fit model into system memory by reducing context, abort
+0.01.111.571 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.112.092 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.140.916 W load: '</s>' is a normal token here, removing it from EOG list
+0.16.632.118 W cmn  common_pin_f: pin: locked 568 ranges, 1801.5 MiB (requested 1802.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_gemma4_26b_dense.csv
+0.16.636.269 W cmn  common_exper: expert log: writing router choices to /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/moe-streaming/data/20261215_044752_google_gemma-4-26B-A4B-it-Q4_K_M.gguf_cap4096mib_file_r17/experts.csv
+0.16.641.387 W cmn  common_moe_s: moe: 7680 expert ranges, 30 layers, 128 experts, hint on (128 KiB WILLNEED, 8 threads), bias 2.000 (cand 16), router log off
+0.16.782.130 I cmn          init: llama threadpool init, n_threads = 6
+0.18.306.068 I 
+0.18.306.332 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.18.306.334 I 
+0.18.307.646 I sampler seed: 4294967295
+0.18.307.787 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.18.307.795 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.18.307.796 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.18.307.796 I 
+user
+Write a detailed history of the printing press and its effects on European society.
+model
+<|channel>thought
+<channel|>The invention of the printing press with movable type in the mid-15th century is widely regarded as one of the most influential events in human history. It acted as the catalyst for the transition from the Middle Ages to the Modern era, fundamentally altering how information was produced, consumed, and controlled.
+
+### I. The Origins: From Woodblocks to Metal Type
+
+Before Johannes Gutenberg, the reproduction of texts was a laborious, manual process. In medieval Europe, books were primarily written on **parchment** (animal skin) by monks in scriptoria. This meant that a single book could take months to produce, making them incredibly
+
+0.50.917.940 I common_perf_print:    sampling time =      65.39 ms
+0.50.917.986 I common_perf_print:    samplers time =      25.67 ms /   156 tokens
+0.50.918.648 I common_perf_print:        load time =   17430.23 ms
+0.50.918.684 I common_perf_print: prompt eval time =    7030.16 ms /    28 tokens (  251.08 ms per token,     3.98 tokens per second)
+0.50.918.712 I common_perf_print:        eval time =   25499.73 ms /   127 runs   (  200.79 ms per token,     4.98 tokens per second)
+0.50.918.740 I common_perf_print:       total time =   32612.85 ms /   155 tokens
+0.50.918.768 I common_perf_print: unaccounted time =      17.57 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.50.918.795 I common_perf_print:    graphs reused =        126
+moe: decode_tokens 127 decode_layer_steps 3810 picked 30480 picked_fully_cached 23626 changed_by_bias 11582 hinted_experts 6854 hinted_mib 25936.5 callback_ms_per_token 60.17 decode_read_mib_per_token 99.1

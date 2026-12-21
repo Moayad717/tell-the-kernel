@@ -1,0 +1,41 @@
+0.00.003.444 I llama_completion: llama backend init
+0.00.005.348 I llama_completion: load the model and apply lora adapter, if any
+0.00.669.619 W common_fit_params: failed to fit params to free device memory: was unable to fit model into system memory by reducing context, abort
+0.01.079.040 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.079.591 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.105.878 W load: '</s>' is a normal token here, removing it from EOG list
+0.15.367.269 W cmn  common_pin_f: pin: locked 568 ranges, 1801.5 MiB (requested 1802.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_gemma4_26b_dense.csv
+0.15.369.386 W cmn  common_exper: expert log: writing router choices to /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/moe-streaming/data/20261215_040657_google_gemma-4-26B-A4B-it-Q4_K_M.gguf_cap6144mib_file_r28/experts.csv
+0.15.374.764 W cmn  common_moe_s: moe: 7680 expert ranges, 30 layers, 128 experts, hint on (128 KiB WILLNEED, 8 threads), bias 4.000 (cand 16), router log off
+0.15.514.670 I cmn          init: llama threadpool init, n_threads = 6
+0.17.448.130 I 
+0.17.448.931 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.17.448.934 I 
+0.17.450.125 I sampler seed: 4294967295
+0.17.450.270 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.17.450.278 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.17.450.279 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.17.450.280 I 
+user
+Write a detailed history of the printing press and its effects on European society.
+model
+<|channel>thought
+<channel|>The invention of the printing press with movable type in the mid-15th century is arguably the most significant event in the history of modern civilization. It transitioned Europe from a medieval, oral-based society into a literate, information-based society, catalyzing the Renaissance, the Reformation, and the Scientific Revolution.
+
+### I. The Technological Genesis: Johannes Gutenberg
+
+Before Johannes Gutenberg’s invention, Europe had a thousand way to keep information, but they were all incredibly expensive and slow. Books were hand-copied by monks (scriptoria), or printed via "block printing" (where a single woodblock carved a whole page).
+
+0.39.725.742 I common_perf_print:    sampling time =      63.24 ms
+0.39.725.783 I common_perf_print:    samplers time =      24.99 ms /   156 tokens
+0.39.726.104 I common_perf_print:        load time =   16603.90 ms
+0.39.726.138 I common_perf_print: prompt eval time =    6309.87 ms /    28 tokens (  225.35 ms per token,     4.44 tokens per second)
+0.39.726.165 I common_perf_print:        eval time =   15889.78 ms /   127 runs   (  125.12 ms per token,     7.99 tokens per second)
+0.39.726.193 I common_perf_print:       total time =   22278.15 ms /   155 tokens
+0.39.726.221 I common_perf_print: unaccounted time =      15.26 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.39.726.253 I common_perf_print:    graphs reused =        126
+moe: decode_tokens 127 decode_layer_steps 3810 picked 30480 picked_fully_cached 28208 changed_by_bias 12293 hinted_experts 2272 hinted_mib 8632.8 callback_ms_per_token 31.10 decode_read_mib_per_token 24.9

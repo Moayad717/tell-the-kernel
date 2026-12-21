@@ -1,0 +1,14 @@
+user
+Explain how a refrigerator works, step by step, for a curious teenager. Be thorough.
+model
+<|channel>thought
+<channel|>To understand how a refrigerator works, you first have to unlearn one common misconception: **A refrigerator does not actually "create cold."**
+
+In physics, "cold" isn't a thing that exists on its own; it is simply the *absence of heat*. Therefore, a refrigerator is actually a **heat pump**. Its entire job is to grab the heat from inside the insulated box and dump it into your kitchen.
+
+To do this, it uses a clever trick of chemistry involving a special fluid called a **refrigerant**. Here is the step-by-step breakdown of the cycle.
+
+---
+
+### The Secret
+

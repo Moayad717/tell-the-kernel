@@ -1,0 +1,36 @@
+0.00.003.210 I llama_completion: llama backend init
+0.00.005.011 I llama_completion: load the model and apply lora adapter, if any
+0.01.129.846 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.130.388 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.138.180 W load: control-looking token:      1 '<eos>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.163.360 W load: '</s>' is a normal token here, removing it from EOG list
+0.06.187.599 W cmn  common_pin_f: pin: locked 313 ranges, 1423.1 MiB (requested 1423.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_gemma4_e4b_K.csv
+0.06.238.912 I cmn          init: llama threadpool init, n_threads = 6
+0.07.780.314 I 
+0.07.781.043 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.07.781.045 I 
+0.07.782.031 I sampler seed: 4294967295
+0.07.782.173 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.07.782.181 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.07.782.182 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 40, n_keep = 1
+0.07.782.182 I 
+Write a detailed history of the printing press and its effects on European society.
+
+***
+
+# The Revolution of the Page: A History of the Printing Press and its Impact on European Society
+
+The invention of the movable-type printing press by Johannes Gutenberg around 144
+
+0.56.553.229 I common_perf_print:    sampling time =      91.63 ms
+0.56.553.232 I common_perf_print:    samplers time =      29.59 ms /    56 tokens
+0.56.554.039 I common_perf_print:        load time =    6903.30 ms
+0.56.554.041 I common_perf_print: prompt eval time =    1302.51 ms /    16 tokens (   81.41 ms per token,    12.28 tokens per second)
+0.56.554.043 I common_perf_print:        eval time =   47341.85 ms /    39 runs   ( 1213.89 ms per token,     0.82 tokens per second)
+0.56.554.043 I common_perf_print:       total time =   48773.95 ms /    55 tokens
+0.56.554.043 I common_perf_print: unaccounted time =      37.96 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.56.554.044 I common_perf_print:    graphs reused =         38

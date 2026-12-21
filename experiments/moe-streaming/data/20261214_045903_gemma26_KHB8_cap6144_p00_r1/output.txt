@@ -1,0 +1,11 @@
+user
+Write a detailed history of the printing press and its effects on European society.
+model
+<|channel>thought
+<channel|>The history of the printing press is not a single moment of invention, but a long evolution of mechanical communication. While the invention of the movable type printing press by Johannes Gutenberg in the mid-15th century serves as the most "explosive" turning point, it was a culmination of centuries of woodblock printing and metallurgical advancements.
+
+### I. The Pre-History: Woodblocks and Metal
+Before the press, the written word was a luxury of the elite. In Europe, books were hand-copied by monks in scriptoria, making them incredibly expensive and rare. 
+
+While Johannes Gutenberg is credited with the invention, he
+

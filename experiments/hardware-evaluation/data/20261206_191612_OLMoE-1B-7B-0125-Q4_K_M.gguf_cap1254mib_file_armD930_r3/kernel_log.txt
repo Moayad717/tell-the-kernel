@@ -1,0 +1,9 @@
+Dec 06 19:16:12 moayad-Dell-G15-5515 unknown: pinwheel-run 20261206_191612_OLMoE-1B-7B-0125-Q4_K_M.gguf_cap1254mib_file_armD930_r3
+Dec 06 19:16:12 moayad-Dell-G15-5515 kernel: misc pinwheel-pin: pinwheel-pin: device opened
+Dec 06 19:16:21 moayad-Dell-G15-5515 kernel: misc pinwheel-pin: pinwheel-pin: device opened
+Dec 06 19:16:22 moayad-Dell-G15-5515 kernel: misc pinwheel-pin: pinwheel-pin: device opened
+Dec 06 19:16:24 moayad-Dell-G15-5515 kernel: misc pinwheel-pin: pinwheel-pin: device opened
+Dec 06 19:17:29 moayad-Dell-G15-5515 kernel: misc pinwheel-pin: pinwheel-pin: device closed, released 0 leftover ranges
+Dec 06 19:17:29 moayad-Dell-G15-5515 kernel: misc pinwheel-pin: pinwheel-pin: device closed, released 0 leftover ranges
+Dec 06 19:17:29 moayad-Dell-G15-5515 kernel: misc pinwheel-pin: pinwheel-pin: device closed, released 0 leftover ranges
+Dec 06 19:17:29 moayad-Dell-G15-5515 kernel: misc pinwheel-pin: pinwheel-pin: device closed, released 0 leftover ranges

@@ -1,0 +1,40 @@
+0.00.003.442 I llama_completion: llama backend init
+0.00.005.467 I llama_completion: load the model and apply lora adapter, if any
+0.00.694.083 W common_fit_params: failed to fit params to free device memory: was unable to fit model into system memory by reducing context, abort
+0.01.110.341 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.110.906 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.142.802 W load: '</s>' is a normal token here, removing it from EOG list
+0.16.685.204 W cmn  common_pin_f: pin: locked 568 ranges, 1801.5 MiB (requested 1802.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_gemma4_26b_dense.csv
+0.16.689.737 W cmn  common_exper: expert log: writing router choices to /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/moe-streaming/data/20261215_043429_google_gemma-4-26B-A4B-it-Q4_K_M.gguf_cap4096mib_file_r6/experts.csv
+0.16.694.883 W cmn  common_moe_s: moe: 7680 expert ranges, 30 layers, 128 experts, hint on (128 KiB WILLNEED, 8 threads), bias 1.000 (cand 16), router log off
+0.16.822.810 I cmn          init: llama threadpool init, n_threads = 6
+0.18.334.210 I 
+0.18.335.308 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.18.335.310 I 
+0.18.336.233 I sampler seed: 4294967295
+0.18.336.369 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.18.336.377 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.18.336.377 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.18.336.378 I 
+user
+Write a detailed history of the printing press and its effects on European society.
+model
+<|channel>thought
+<channel|>The invention of the printing press with movable type in the mid-15th century is widely regarded as one of the most influential events in human history. It acted as the "great equalizer," breaking the monopoly of the elite over knowledge and setting the stage for the modern world.
+
+### I. The Pre-Printing Era: The Age of Scribes
+Before Johannes Gutenberg, books were luxury items. They were hand-copied by scribes, primarily monks in monastic scriptoria. This process was incredibly slow, expensive, and prone to human error. A single Bible could take a year to produce, making books accessible only to the ultra
+
+0.56.911.164 I common_perf_print:    sampling time =      68.37 ms
+0.56.911.205 I common_perf_print:    samplers time =      27.74 ms /   156 tokens
+0.56.912.174 I common_perf_print:        load time =   17460.35 ms
+0.56.912.209 I common_perf_print: prompt eval time =    6966.59 ms /    28 tokens (  248.81 ms per token,     4.02 tokens per second)
+0.56.912.237 I common_perf_print:        eval time =   31525.08 ms /   127 runs   (  248.23 ms per token,     4.03 tokens per second)
+0.56.912.265 I common_perf_print:       total time =   38578.24 ms /   155 tokens
+0.56.912.292 I common_perf_print: unaccounted time =      18.19 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.56.912.320 I common_perf_print:    graphs reused =        126
+moe: decode_tokens 127 decode_layer_steps 3810 picked 30480 picked_fully_cached 20019 changed_by_bias 7774 hinted_experts 10461 hinted_mib 39543.2 callback_ms_per_token 76.14 decode_read_mib_per_token 173.6

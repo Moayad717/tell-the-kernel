@@ -1,0 +1,607 @@
+diff --git a/common/arg.cpp b/common/arg.cpp
+index bd5afbdfe..de14aebc2 100644
+--- a/common/arg.cpp
++++ b/common/arg.cpp
+@@ -2436,6 +2436,40 @@ common_params_context common_params_parser_init(common_params & params, llama_ex
+             params.no_host = true;
+         }
+     ).set_env("LLAMA_ARG_NO_HOST"));
++    add_opt(common_arg(
++        {"--pin-list"}, "FNAME",
++        "path to an ordered pin list from controller/make_pin_list.py (pinwheel-llm 3.S1)",
++        [](common_params & params, const std::string & value) {
++            params.pin_list = value;
++        }
++    ));
++    add_opt(common_arg(
++        {"--pin-mib"}, "N",
++        "how far down --pin-list to lock in memory, in MiB (pinwheel-llm 3.S1, default: 0, disabled)",
++        [](common_params & params, const std::string & value) {
++            params.pin_mib = std::stof(value);
++        }
++    ));
++    add_opt(common_arg(
++        {"--pin-ahead-mib"}, "N",
++        "beyond --pin-mib, keep this many MiB further down --pin-list really mlock()ed too, "
++        "sliding with real compute progress instead of a fixed set (pinwheel-llm 3.S5, "
++        "default: 0, disabled)",
++        [](common_params & params, const std::string & value) {
++            params.pin_ahead_mib = std::stof(value);
++        }
++    ));
++    add_opt(common_arg(
++        {"--pin-gup-device"},
++        "use /dev/pinwheel-pin (pin_user_pages_fast, no FOLL_WRITE) instead of mlock()/"
++        "munlock() for the --pin-ahead-mib window: pins the real page without taking "
++        "mm->mmap_lock, but needs the pinwheel-pin kernel module loaded "
++        "(controller/rust_pinwheel_pin.rs). Falls back to mlock() if the device cannot be "
++        "opened. No effect without --pin-ahead-mib.",
++        [](common_params & params) {
++            params.pin_use_gup_device = true;
++        }
++    ));
+     add_opt(common_arg(
+         {"-ctk", "--cache-type-k"}, "TYPE",
+         string_format(
+diff --git a/common/common.cpp b/common/common.cpp
+index 48caa80c1..aaaedee4e 100644
+--- a/common/common.cpp
++++ b/common/common.cpp
+@@ -15,6 +15,7 @@
+ #include "unicode.h"
+ 
+ #include <algorithm>
++#include <atomic>
+ #include <cinttypes>
+ #include <climits>
+ #include <cmath>
+@@ -26,10 +27,12 @@
+ #include <fstream>
+ #include <iostream>
+ #include <iterator>
++#include <memory>
+ #include <regex>
+ #include <sstream>
+ #include <string>
+ #include <thread>
++#include <unordered_map>
+ #include <unordered_set>
+ #include <vector>
+ 
+@@ -51,6 +54,10 @@
+ #else
+ #include <sys/ioctl.h>
+ #include <unistd.h>
++#include <sys/mman.h>
++#include <fcntl.h>
++#include <cerrno>
++#include <cstdint>
+ #endif
+ 
+ #if !defined(_WIN32)
+@@ -1230,6 +1237,14 @@ common_decision_type common_get_decision_type(const std::string & fname) {
+     return common_decision_type_from_string(gguf_get_val_str(gguf_ctx.get(), type_id));
+ }
+ 
++// pinwheel-llm 3.S1/3.S5: defined below, forward-declared here because it has to run from
++// inside this constructor (see the call site after the model loads), not after it returns.
++// cparams is captured from params a few lines down and consumed by llama_init_from_model
++// before this constructor returns, so cb_eval has to land on cparams directly, from in here,
++// or the wiring is silently too late (see the function's own comment for why this was not
++// obvious until measured: research-log.md, 2026-10-30).
++static void common_pin_from_use_order(common_params & params, llama_context_params * cparams);
++
+ common_init_result::common_init_result(common_params & params, bool model_only) :
+     pimpl(new impl{}) {
+     auto mparams = common_model_params_to_llama(params);
+@@ -1276,6 +1291,12 @@ common_init_result::common_init_result(common_params & params, bool model_only)
+ 
+     pimpl->model.reset(model);
+ 
++    // Static locking only needs the model mapped, which it is as of the line above,
++    // regardless of model_only. The dynamic sliding window needs a real context to attach
++    // its eval callback to, which model_only never creates, so cparams is passed as null in
++    // that case rather than wiring a callback and a background thread nothing will ever use.
++    common_pin_from_use_order(params, model_only ? nullptr : &cparams);
++
+     if (model_only) {
+         return;
+     }
+@@ -1400,6 +1421,462 @@ std::vector<llama_adapter_lora_ptr> & common_init_result::lora() {
+     return pimpl->lora;
+ }
+ 
++#if !defined(_WIN32)
++// pinwheel-llm 3.S1/3.S5: lock the model file's byte ranges in memory, in the order one
++// decode step actually uses them (controller/make_pin_list.py), not file order. Separate
++// from --mlock, which locks the whole mapping in file order from the start of the file.
++// Finds its own mapping of the model file via /proc/self/maps instead of hooking into
++// llama_mmap's internal bookkeeping, so this stays a small, self-contained addition on top
++// of the pinned commit (docs/setup.md, project pinwheel-llm).
++//
++// pin_mib locks a fixed prefix once, at startup, same as 3.S1 always did. pin_ahead_mib
++// goes further: a sliding window of the next pin_ahead_mib worth of pin_list, moving
++// with real compute progress, mlock()ed and munlock()ed as it goes. This exists because an
++// external, separate-process watcher (controller/dropbehind_watcher.c, 3.S4) can only ever
++// hint eviction/prefetch (process_madvise), never guarantee it: confirmed not enough in
++// practice, the kernel's own independent reclaim can still evict something still needed out
++// from under an advisory hint, honestly measured to cost more than it saved every time it
++// was tried (research-log.md, 2026-10-30). mlock only works on a process's own memory, which is
++// exactly why this lives here, inside the model itself, not in an external process.
++struct pin_entry_t {
++    unsigned long long file_offset;
++    unsigned long long length;
++    double             cum_mib;
++    bool               locked;
++};
++
++#if !defined(_WIN32)
++// ABI shared with controller/rust_pinwheel_pin.rs: a plain {uaddr, len} pair, PIN and
++// UNPIN each taking one. _IOW's encoding matches the kernel side's own
++// ioctl::_IOW::<PinRange>('P', N) exactly, both implement the same standard Linux
++// ioctl number layout, confirmed by a real PIN/UNPIN round trip under QEMU
++// (research-log.md, 2026-10-31), not assumed from the two sides merely looking similar.
++struct pin_gup_range_t {
++    uint64_t uaddr;
++    uint64_t len;
++};
++#define PINWHEEL_PIN   _IOW('P', 1, struct pin_gup_range_t)
++#define PINWHEEL_UNPIN _IOW('P', 2, struct pin_gup_range_t)
++#endif
++
++struct pin_dynamic_state_t {
++    uintptr_t                                mapping_base = 0;
++    size_t                                   page         = 0;
++    std::vector<pin_entry_t>                 order;
++    std::unordered_map<std::string, size_t>  name_to_idx;
++    size_t                                   static_boundary = 0; // first index NOT covered by the static pin
++    double                                   ahead_mib       = 0.0;
++    int                                      gup_fd          = -1;    // /dev/pinwheel-pin, or -1 if not using it
++    bool                                     use_gup_device  = false; // false: mlock()/munlock(), same as before
++    std::atomic<long>                        current_idx{-1};
++    std::atomic<bool>                        running{true};
++    std::thread                              worker;
++
++    // Diagnostics: so slowdowns can be measured directly instead of guessed at. All
++    // accumulated, not instantaneous, so a periodic log line shows real running totals.
++    std::atomic<long long> total_lock_ns{0};
++    std::atomic<long long> total_lock_calls{0};   // number of actual mlock() syscalls issued
++    std::atomic<long long> total_chunks{0};       // total entries locked (before coalescing)
++    std::atomic<long long> total_unlock_ns{0};
++    std::atomic<long long> total_unlock_calls{0};
++    std::atomic<long long> total_sweep_ns{0};     // the whole coordinator loop body, lock+unlock+bookkeeping
++};
++
++static pin_dynamic_state_t * g_pin_dynamic = nullptr;
++
++static long long pin_now_ns(void) {
++    struct timespec ts;
++    clock_gettime(CLOCK_MONOTONIC, &ts);
++    return (long long) ts.tv_sec * 1000000000LL + ts.tv_nsec;
++}
++
++static bool pin_mlock_range_raw(const pin_dynamic_state_t & st, unsigned long long file_offset, unsigned long long length) {
++    uintptr_t addr         = st.mapping_base + (uintptr_t) file_offset;
++    uintptr_t aligned_addr = addr & ~((uintptr_t) st.page - 1);
++    size_t    aligned_len  = (size_t) ((addr + length - aligned_addr + st.page - 1) & ~((uintptr_t) st.page - 1));
++    return mlock((void *) aligned_addr, aligned_len) == 0;
++}
++
++static bool pin_munlock_range_raw(const pin_dynamic_state_t & st, unsigned long long file_offset, unsigned long long length) {
++    uintptr_t addr         = st.mapping_base + (uintptr_t) file_offset;
++    uintptr_t aligned_addr = addr & ~((uintptr_t) st.page - 1);
++    size_t    aligned_len  = (size_t) ((addr + length - aligned_addr + st.page - 1) & ~((uintptr_t) st.page - 1));
++    return munlock((void *) aligned_addr, aligned_len) == 0;
++}
++
++#if !defined(_WIN32)
++// The /dev/pinwheel-pin equivalents of the two functions above: same address-range
++// math, a PIN/UNPIN ioctl instead of mlock()/munlock(). pin_user_pages_fast() pins
++// whole pages, same alignment requirement as mlock(), so the rounding stays identical.
++static bool pin_gup_lock_range_raw(const pin_dynamic_state_t & st, unsigned long long file_offset, unsigned long long length) {
++    uintptr_t addr         = st.mapping_base + (uintptr_t) file_offset;
++    uintptr_t aligned_addr = addr & ~((uintptr_t) st.page - 1);
++    size_t    aligned_len  = (size_t) ((addr + length - aligned_addr + st.page - 1) & ~((uintptr_t) st.page - 1));
++    pin_gup_range_t range{ (uint64_t) aligned_addr, (uint64_t) aligned_len };
++    return ioctl(st.gup_fd, PINWHEEL_PIN, &range) == 0;
++}
++
++static bool pin_gup_unlock_range_raw(const pin_dynamic_state_t & st, unsigned long long file_offset, unsigned long long length) {
++    uintptr_t addr         = st.mapping_base + (uintptr_t) file_offset;
++    uintptr_t aligned_addr = addr & ~((uintptr_t) st.page - 1);
++    size_t    aligned_len  = (size_t) ((addr + length - aligned_addr + st.page - 1) & ~((uintptr_t) st.page - 1));
++    pin_gup_range_t range{ (uint64_t) aligned_addr, (uint64_t) aligned_len };
++    return ioctl(st.gup_fd, PINWHEEL_UNPIN, &range) == 0;
++}
++#endif
++
++static bool pin_mlock_entry(const pin_dynamic_state_t & st, const pin_entry_t & e) {
++    return pin_mlock_range_raw(st, e.file_offset, e.length);
++}
++
++// A first version tried locking several entries at once from multiple threads, modeled on
++// controller/disk_bench.c's confirmed pread() concurrency win. Measured, not assumed: real
++// instrumentation showed the background thread's own time was negligible (under 0.3% of
++// total runtime) yet the result still did not improve, and single-chunk calls never took the
++// cheap inline path, meaning every lock was going through the thread-spawn machinery for no
++// measured benefit. Reason: mlock()/munlock() take mm->mmap_lock in write mode, an exclusive,
++// whole-process lock, not a lock scoped to the touched range. Multiple threads calling
++// mlock() cannot actually run concurrently at the kernel level, they serialize on that same
++// lock regardless of how many user-space threads attempt it, and while any one call holds it
++// the model's own compute threads cannot fault in memory for anything else, the most likely
++// explanation for the intermittent per-token stalls measured earlier (research-log.md,
++// 2026-10-30). pread() has no such lock, which is exactly why disk_bench's concurrency result
++// does not transfer to mlock() the way it did to the external watcher's pread()-based design.
++// The real lever here is not more threads, it is fewer total lock acquisitions: coalesce
++// adjacent window entries into as few contiguous mlock()/munlock() calls as possible.
++// make_pin_list.py ranks tensors by use order, which for this architecture already tracks
++// file order closely, so adjacent window entries are usually already contiguous or nearly so.
++static void pin_lock_entries_coalesced(pin_dynamic_state_t * st, const std::vector<size_t> & entry_indices) {
++    long long t0 = pin_now_ns();
++    long long calls = 0;
++    size_t i = 0;
++    while (i < entry_indices.size()) {
++        size_t j = i;
++        unsigned long long start = st->order[entry_indices[i]].file_offset;
++        unsigned long long end   = start + st->order[entry_indices[i]].length;
++        while (j + 1 < entry_indices.size()) {
++            const pin_entry_t & next = st->order[entry_indices[j + 1]];
++            if (next.file_offset <= end + st->page) { // small gaps (alignment padding) still merge
++                end = next.file_offset + next.length;
++                j++;
++            } else {
++                break;
++            }
++        }
++#if !defined(_WIN32)
++        bool ok = st->use_gup_device
++            ? pin_gup_lock_range_raw(*st, start, end - start)
++            : pin_mlock_range_raw(*st, start, end - start);
++#else
++        bool ok = pin_mlock_range_raw(*st, start, end - start);
++#endif
++        calls++;
++        for (size_t k = i; k <= j; k++) {
++            if (ok) {
++                st->order[entry_indices[k]].locked = true;
++            }
++        }
++        i = j + 1;
++    }
++    st->total_lock_calls.fetch_add(calls, std::memory_order_relaxed);
++    st->total_chunks.fetch_add((long long) entry_indices.size(), std::memory_order_relaxed);
++    st->total_lock_ns.fetch_add(pin_now_ns() - t0, std::memory_order_relaxed);
++}
++
++static void pin_unlock_entries_coalesced(pin_dynamic_state_t * st, const std::vector<size_t> & entry_indices) {
++    long long t0 = pin_now_ns();
++    long long calls = 0;
++    size_t i = 0;
++    while (i < entry_indices.size()) {
++        size_t j = i;
++        unsigned long long start = st->order[entry_indices[i]].file_offset;
++        unsigned long long end   = start + st->order[entry_indices[i]].length;
++        while (j + 1 < entry_indices.size()) {
++            const pin_entry_t & next = st->order[entry_indices[j + 1]];
++            if (next.file_offset <= end + st->page) {
++                end = next.file_offset + next.length;
++                j++;
++            } else {
++                break;
++            }
++        }
++#if !defined(_WIN32)
++        bool ok = st->use_gup_device
++            ? pin_gup_unlock_range_raw(*st, start, end - start)
++            : pin_munlock_range_raw(*st, start, end - start);
++#else
++        bool ok = pin_munlock_range_raw(*st, start, end - start);
++#endif
++        calls++;
++        for (size_t k = i; k <= j; k++) {
++            if (ok) {
++                st->order[entry_indices[k]].locked = false;
++            }
++        }
++        i = j + 1;
++    }
++    st->total_unlock_calls.fetch_add(calls, std::memory_order_relaxed);
++    st->total_unlock_ns.fetch_add(pin_now_ns() - t0, std::memory_order_relaxed);
++}
++
++// Runs for the life of the process (detached, no clean shutdown needed for a one-shot CLI
++// tool): the OS reclaims everything on exit regardless. Single writer of every entry's
++// `locked` flag, the eval callback below only ever writes current_idx, so there is no race
++// on the flags themselves.
++static void pin_dynamic_thread_fn(pin_dynamic_state_t * st) {
++    bool   seen_first = false;
++    size_t last_locked_count = (size_t) -1;
++    long long iterations = 0;
++    while (st->running.load(std::memory_order_relaxed)) {
++        long idx = st->current_idx.load(std::memory_order_relaxed);
++        if (idx < 0) {
++            usleep(1000);
++            continue;
++        }
++        long long sweep_t0 = pin_now_ns();
++        if (!seen_first) {
++            COM_WRN("pin: dynamic thread sees first position, idx=%ld cum_mib=%.2f\n",
++                    idx, st->order[(size_t) idx].cum_mib);
++            seen_first = true;
++        }
++        double cur_cum_mib = st->order[(size_t) idx].cum_mib;
++
++        // The window is a running-sum walk forward from idx, not a simple per-entry
++        // distance check: a single entry whose own size already exceeds ahead_mib is never
++        // included, no matter how close it is. Confirmed necessary, not theoretical: this
++        // model's output.weight is 51 MiB, far bigger than any sane ahead_mib, and landing
++        // on it as the current tensor OOM-killed the process immediately when it was locked
++        // unconditionally (research-log.md, 2026-10-30). Falling back to an ordinary, slower
++        // page fault for that one oversized tensor is far better than guaranteeing a crash;
++        // it is used once per token, everything else still gets the full benefit.
++        // The walk must start no earlier than static_boundary: idx itself is usually still
++        // inside the statically-pinned prefix (the model spends most of its time there), and
++        // starting the running sum at idx would spend the whole ahead_mib budget walking
++        // through territory that is already permanently locked for free, never reaching the
++        // actual dynamic frontier at all. Confirmed, not theoretical: with idx in the static
++        // region, locked_beyond_static stayed at 0 for the entire run, the window was never
++        // doing anything beyond the one case where idx itself had already crossed into the
++        // dynamic region (research-log.md, 2026-10-30).
++        size_t walk_start  = std::max((size_t) idx, st->static_boundary);
++        double running_mib = 0.0;
++        size_t window_end  = walk_start;
++        for (size_t j = walk_start; j < st->order.size(); j++) {
++            double entry_mib = (double) st->order[j].length / (1024.0 * 1024.0);
++            if (entry_mib > st->ahead_mib || running_mib + entry_mib > st->ahead_mib) {
++                break;
++            }
++            running_mib += entry_mib;
++            window_end = j + 1;
++        }
++
++        std::vector<size_t> to_lock, to_unlock;
++        for (size_t j = st->static_boundary; j < st->order.size(); j++) {
++            pin_entry_t & e = st->order[j];
++            bool in_window = (j >= walk_start) && (j < window_end);
++            if (in_window && !e.locked) {
++                to_lock.push_back(j);
++            } else if (!in_window && e.locked) {
++                to_unlock.push_back(j);
++            }
++        }
++        if (!to_unlock.empty()) {
++            pin_unlock_entries_coalesced(st, to_unlock);
++        }
++        if (!to_lock.empty()) {
++            pin_lock_entries_coalesced(st, to_lock);
++        }
++        size_t locked_count = 0;
++        for (size_t j = st->static_boundary; j < st->order.size(); j++) {
++            if (st->order[j].locked) locked_count++;
++        }
++        st->total_sweep_ns.fetch_add(pin_now_ns() - sweep_t0, std::memory_order_relaxed);
++        iterations++;
++        if (iterations % 1000 == 0) {
++            long long lock_ns     = st->total_lock_ns.load(std::memory_order_relaxed);
++            long long lock_calls  = st->total_lock_calls.load(std::memory_order_relaxed);
++            long long entries     = st->total_chunks.load(std::memory_order_relaxed);
++            long long unlock_ns   = st->total_unlock_ns.load(std::memory_order_relaxed);
++            long long unlock_cnt  = st->total_unlock_calls.load(std::memory_order_relaxed);
++            long long sweep_ns    = st->total_sweep_ns.load(std::memory_order_relaxed);
++            COM_WRN("pin: stats iterations=%lld sweep_total_ms=%.1f sweep_avg_us=%.1f "
++                    "lock_syscalls=%lld lock_total_ms=%.1f entries_locked=%lld "
++                    "unlock_syscalls=%lld unlock_total_ms=%.1f\n",
++                    iterations, sweep_ns / 1e6, iterations > 0 ? (sweep_ns / 1e3) / (double) iterations : 0.0,
++                    lock_calls, lock_ns / 1e6, entries,
++                    unlock_cnt, unlock_ns / 1e6);
++        }
++        if (locked_count != last_locked_count) {
++            COM_WRN("pin: dynamic idx=%ld cum_mib=%.2f locked_beyond_static=%zu\n",
++                    idx, cur_cum_mib, locked_count);
++            last_locked_count = locked_count;
++        }
++        usleep(1000);
++    }
++}
++
++// The scheduler calls this for every op node, every decode step, not gated by graph reuse
++// the way graph-build-time callbacks are (confirmed by reading ggml-backend.cpp's split-
++// compute loop and llama-context.cpp's process_ubatch, not assumed). Only the "ask" call is
++// used, to learn which weight tensor is about to be computed against; always returns false
++// so ggml is free to batch nodes normally instead of forcing this one into its own
++// sub-graph, keeping this on the hot path as cheap as a handful of hash lookups.
++static bool common_pin_eval_cb(struct ggml_tensor * t, bool ask, void * user_data) {
++    if (!ask) {
++        return false;
++    }
++    auto * st = (pin_dynamic_state_t *) user_data;
++    for (int i = 0; i < GGML_MAX_SRC; i++) {
++        struct ggml_tensor * src = t->src[i];
++        if (!src) {
++            continue;
++        }
++        auto it = st->name_to_idx.find(src->name);
++        if (it != st->name_to_idx.end()) {
++            st->current_idx.store((long) it->second, std::memory_order_relaxed);
++        }
++    }
++    return false;
++}
++
++static void common_pin_from_use_order(common_params & params, llama_context_params * cparams) {
++    if (params.pin_list.empty() || (params.pin_mib <= 0.0f && params.pin_ahead_mib <= 0.0f)) {
++        return;
++    }
++
++    char resolved[4096];
++    if (!realpath(params.model.path.c_str(), resolved)) {
++        COM_WRN("pin: could not resolve model path '%s', skipping\n", params.model.path.c_str());
++        return;
++    }
++
++    std::ifstream maps("/proc/self/maps");
++    if (!maps) {
++        COM_WRN("%s", "pin: could not open /proc/self/maps, skipping\n");
++        return;
++    }
++
++    // mapping_base is the virtual address that WOULD correspond to file byte 0, computed by
++    // shifting the mapping's own start address back by its own file offset. The mapping
++    // itself does not actually start at file offset 0 (llama.cpp maps from just after the
++    // GGUF header, not the whole file), but tensor_map's file_offset values are absolute
++    // from byte 0, so this keeps the arithmetic below correct for any tensor's real offset.
++    uintptr_t mapping_base = 0;
++    bool found = false;
++    std::string line;
++    while (std::getline(maps, line)) {
++        // one line: "start-end perms offset dev inode pathname"
++        auto dash = line.find('-');
++        auto sp1  = line.find(' ', dash);
++        auto sp2  = line.find(' ', sp1 + 1);
++        auto sp3  = line.find(' ', sp2 + 1);
++        if (dash == std::string::npos || sp3 == std::string::npos) {
++            continue;
++        }
++        std::string path_field = line.substr(line.find_last_of(' ') + 1);
++        if (path_field != resolved) {
++            continue;
++        }
++        unsigned long long start_addr = std::stoull(line.substr(0, dash), nullptr, 16);
++        unsigned long long mmap_offset = std::stoull(line.substr(sp2 + 1, sp3 - sp2 - 1), nullptr, 16);
++        mapping_base = (uintptr_t) (start_addr - mmap_offset);
++        found = true;
++        break;
++    }
++    if (!found) {
++        COM_WRN("pin: model file is not mapped in this process, skipping (%s)\n", resolved);
++        return;
++    }
++
++    std::ifstream list(params.pin_list);
++    if (!list) {
++        COM_WRN("pin: could not open pin list '%s', skipping\n", params.pin_list.c_str());
++        return;
++    }
++    std::getline(list, line); // header row
++
++    auto state = std::make_unique<pin_dynamic_state_t>();
++    state->mapping_base = mapping_base;
++    state->page         = (size_t) sysconf(_SC_PAGESIZE);
++
++    // The whole list is read up front, not just up to pin_mib: pin_ahead_mib's sliding
++    // window needs the rest of it to know what comes next, and reading it once here means
++    // the static and dynamic halves share one exact boundary, not two independently
++    // computed ones. That gap was a real, repeated source of EINVAL at the boundary tensor
++    // in the external-watcher version, confirmed and worked around with a fuzzy margin
++    // there (research-log.md, 2026-10-29); in-process, both halves walk the same list, so there
++    // is no gap to guess around.
++    while (std::getline(list, line)) {
++        auto c1 = line.find(',');
++        auto c2 = line.find(',', c1 + 1);
++        auto c3 = line.find(',', c2 + 1);
++        if (c1 == std::string::npos || c3 == std::string::npos) {
++            continue;
++        }
++        std::string        name        = line.substr(0, c1);
++        unsigned long long file_offset = std::stoull(line.substr(c1 + 1, c2 - c1 - 1));
++        unsigned long long length      = std::stoull(line.substr(c2 + 1, c3 - c2 - 1));
++        double             cum_mib     = std::stod(line.substr(c3 + 1));
++
++        state->name_to_idx[name] = state->order.size();
++        state->order.push_back({file_offset, length, cum_mib, false});
++    }
++
++    const double budget_bytes = (double) params.pin_mib * 1024.0 * 1024.0;
++    double       pinned_bytes = 0.0;
++    size_t       n_ranges     = 0;
++    for (auto & e : state->order) {
++        if (pinned_bytes >= budget_bytes) {
++            break;
++        }
++        if (!pin_mlock_entry(*state, e)) {
++            COM_WRN("pin: mlock failed at offset %llu (%zu bytes): %s\n",
++                    e.file_offset, (size_t) e.length, strerror(errno));
++            break; // further ranges will likely fail the same way (RLIMIT_MEMLOCK)
++        }
++        e.locked = true;
++        pinned_bytes += (double) e.length;
++        n_ranges++;
++    }
++    state->static_boundary = n_ranges;
++    COM_WRN("pin: locked %zu ranges, %.1f MiB (requested %.1f MiB) from %s\n",
++            n_ranges, pinned_bytes / 1048576.0, (double) params.pin_mib, params.pin_list.c_str());
++
++    // cparams is only non-null when a context is actually about to be built from it (see
++    // the call site inside common_init_result's constructor): cb_eval only has anywhere to
++    // go once a context exists, and llama_context_params is captured from common_params at
++    // the very start of that constructor, well before this function ever runs, so setting
++    // params.cb_eval here would be silently too late. Confirmed the hard way: the dynamic
++    // window compiled, ran, never crashed, and did nothing at all, current_idx never left
++    // its unset state, because the callback was never actually wired into the scheduler
++    // (research-log.md, 2026-10-30).
++    if (params.pin_ahead_mib > 0.0f && cparams != nullptr && state->static_boundary < state->order.size()) {
++        state->ahead_mib = (double) params.pin_ahead_mib;
++#if !defined(_WIN32)
++        if (params.pin_use_gup_device) {
++            int fd = open("/dev/pinwheel-pin", O_RDWR);
++            if (fd >= 0) {
++                state->gup_fd         = fd;
++                state->use_gup_device = true;
++                COM_WRN("%s", "pin: using /dev/pinwheel-pin (GUP-fast, no FOLL_WRITE) for the dynamic window\n");
++            } else {
++                COM_WRN("pin: could not open /dev/pinwheel-pin (%s), falling back to mlock()/munlock()\n", strerror(errno));
++            }
++        }
++#endif
++        g_pin_dynamic     = state.release(); // intentionally leaked: lives for the process
++        cparams->cb_eval           = common_pin_eval_cb;
++        cparams->cb_eval_user_data = g_pin_dynamic;
++        g_pin_dynamic->worker = std::thread(pin_dynamic_thread_fn, g_pin_dynamic);
++        g_pin_dynamic->worker.detach();
++        COM_WRN("pin: dynamic window of %.1f MiB enabled past the static set\n", (double) params.pin_ahead_mib);
++    }
++}
++#else
++static void common_pin_from_use_order(common_params &, llama_context_params *) {
++    // not supported on this platform
++}
++#endif
++
+ common_init_result_ptr common_init_from_params(common_params & params, bool model_only) {
+     common_init_result_ptr res(new common_init_result(params, model_only));
+ 
+diff --git a/common/common.h b/common/common.h
+index 557518e36..a4a40b59a 100644
+--- a/common/common.h
++++ b/common/common.h
+@@ -588,6 +588,30 @@ struct common_params {
+     bool no_host           = false; // bypass host buffer allowing extra buffers to be used
+     bool load_mtp          = false; // load MTP/NextN layers
+ 
++    // pinwheel-llm 3.S1: pin a fixed set of weight byte ranges, in the order one decode
++    // step actually uses them (controller/make_pin_list.py), not file order. Separate from
++    // --mlock, which locks the whole mapping in file order from the start of the file.
++    std::string pin_list   = "";    // path to an ordered pin list (tensor,file_offset,length,cum_mib)
++    float       pin_mib    = 0.0f;  // how far down pin_list to go, in MiB; 0 disables pinning
++
++    // pinwheel-llm 3.S5: beyond pin_mib, keep a sliding window of the next pin_ahead_mib
++    // worth of pin_list actually mlock()ed too, moving with real compute progress (a
++    // ggml_backend_sched eval callback, not a guess), unlocking what falls behind. An
++    // external process can only ever hint eviction/prefetch (process_madvise), never
++    // guarantee it, confirmed not enough in practice: the kernel's own reclaim can still
++    // evict something still needed out from under an advisory hint (research-log.md,
++    // 2026-10-30). mlock from the owning process itself is a real guarantee instead.
++    float pin_ahead_mib = 0.0f; // size of the dynamic sliding window, in MiB; 0 disables it
++
++    // pinwheel-llm the watcher study extension: mlock()/munlock() both take mm->mmap_lock, a whole-
++    // process lock also needed by this process's own page faults, confirmed to cost more
++    // than the eviction guarantee buys once the window covers more than a small, mostly-
++    // static tail (research-log.md, 2026-10-31). pin_user_pages_fast() without FOLL_WRITE
++    // (controller/rust_pinwheel_pin.rs, a small out-of-tree kernel module, /dev/pinwheel-pin)
++    // pins the same real page without taking that lock. Off by default: needs the custom
++    // module loaded, which a normal kernel does not have.
++    bool pin_use_gup_device = false; // use /dev/pinwheel-pin instead of mlock()/munlock()
++
+     bool single_turn       = false; // single turn chat conversation
+ 
+     ggml_type cache_type_k = GGML_TYPE_F16; // KV cache data type for the K

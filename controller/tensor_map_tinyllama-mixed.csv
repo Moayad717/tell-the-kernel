@@ -1,0 +1,202 @@
+model,tensor,layer,file_offset,length,dtype,shape
+tinyllama-mixed-pin381.gguf,output.weight,,1709440,53760000,Q6_K,2048 32000
+tinyllama-mixed-pin381.gguf,token_embd.weight,,55469440,36864000,Q4_K,2048 32000
+tinyllama-mixed-pin381.gguf,blk.0.attn_norm.weight,0,92333440,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.0.ffn_down.weight,0,92341632,9461760,Q6_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.0.ffn_gate.weight,0,101803392,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.0.ffn_up.weight,0,108291456,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.0.ffn_norm.weight,0,114779520,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.0.attn_k.weight,0,114787712,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.0.attn_output.weight,0,115082624,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.0.attn_q.weight,0,117441920,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.0.attn_v.weight,0,119801216,430080,Q6_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.1.attn_norm.weight,1,120231296,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.1.ffn_down.weight,1,120239488,9461760,Q6_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.1.ffn_gate.weight,1,129701248,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.1.ffn_up.weight,1,136189312,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.1.ffn_norm.weight,1,142677376,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.1.attn_k.weight,1,142685568,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.1.attn_output.weight,1,142980480,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.1.attn_q.weight,1,145339776,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.1.attn_v.weight,1,147699072,430080,Q6_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.10.attn_norm.weight,10,148129152,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.10.ffn_down.weight,10,148137344,6488064,Q4_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.10.ffn_gate.weight,10,154625408,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.10.ffn_up.weight,10,161113472,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.10.ffn_norm.weight,10,167601536,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.10.attn_k.weight,10,167609728,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.10.attn_output.weight,10,167904640,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.10.attn_q.weight,10,170263936,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.10.attn_v.weight,10,172623232,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.11.attn_norm.weight,11,172918144,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.11.ffn_down.weight,11,172926336,6488064,Q4_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.11.ffn_gate.weight,11,179414400,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.11.ffn_up.weight,11,185902464,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.11.ffn_norm.weight,11,192390528,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.11.attn_k.weight,11,192398720,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.11.attn_output.weight,11,192693632,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.11.attn_q.weight,11,195052928,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.11.attn_v.weight,11,197412224,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.12.attn_norm.weight,12,197707136,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.12.ffn_down.weight,12,197715328,9461760,Q6_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.12.ffn_gate.weight,12,207177088,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.12.ffn_up.weight,12,213665152,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.12.ffn_norm.weight,12,220153216,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.12.attn_k.weight,12,220161408,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.12.attn_output.weight,12,220456320,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.12.attn_q.weight,12,222815616,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.12.attn_v.weight,12,225174912,430080,Q6_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.13.attn_norm.weight,13,225604992,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.13.ffn_down.weight,13,225613184,6488064,Q4_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.13.ffn_gate.weight,13,232101248,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.13.ffn_up.weight,13,238589312,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.13.ffn_norm.weight,13,245077376,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.13.attn_k.weight,13,245085568,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.13.attn_output.weight,13,245380480,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.13.attn_q.weight,13,247739776,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.13.attn_v.weight,13,250099072,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.14.attn_norm.weight,14,250393984,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.14.ffn_down.weight,14,250402176,4956160,Q3_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.14.ffn_gate.weight,14,255358336,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.14.ffn_up.weight,14,259143040,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.14.ffn_norm.weight,14,262927744,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.14.attn_k.weight,14,262935936,172032,Q2_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.14.attn_output.weight,14,263107968,1802240,Q3_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.14.attn_q.weight,14,264910208,1376256,Q2_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.14.attn_v.weight,14,266286464,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.15.attn_norm.weight,15,266581376,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.15.ffn_down.weight,15,266589568,4956160,Q3_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.15.ffn_gate.weight,15,271545728,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.15.ffn_up.weight,15,275330432,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.15.ffn_norm.weight,15,279115136,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.15.attn_k.weight,15,279123328,172032,Q2_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.15.attn_output.weight,15,279295360,1802240,Q3_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.15.attn_q.weight,15,281097600,1376256,Q2_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.15.attn_v.weight,15,282473856,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.16.attn_norm.weight,16,282768768,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.16.ffn_down.weight,16,282776960,4956160,Q3_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.16.ffn_gate.weight,16,287733120,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.16.ffn_up.weight,16,291517824,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.16.ffn_norm.weight,16,295302528,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.16.attn_k.weight,16,295310720,172032,Q2_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.16.attn_output.weight,16,295482752,1802240,Q3_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.16.attn_q.weight,16,297284992,1376256,Q2_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.16.attn_v.weight,16,298661248,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.17.attn_norm.weight,17,298956160,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.17.ffn_down.weight,17,298964352,4956160,Q3_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.17.ffn_gate.weight,17,303920512,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.17.ffn_up.weight,17,307705216,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.17.ffn_norm.weight,17,311489920,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.17.attn_k.weight,17,311498112,172032,Q2_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.17.attn_output.weight,17,311670144,1802240,Q3_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.17.attn_q.weight,17,313472384,1376256,Q2_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.17.attn_v.weight,17,314848640,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.18.attn_norm.weight,18,315143552,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.18.ffn_down.weight,18,315151744,4956160,Q3_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.18.ffn_gate.weight,18,320107904,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.18.ffn_up.weight,18,323892608,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.18.ffn_norm.weight,18,327677312,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.18.attn_k.weight,18,327685504,172032,Q2_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.18.attn_output.weight,18,327857536,1802240,Q3_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.18.attn_q.weight,18,329659776,1376256,Q2_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.18.attn_v.weight,18,331036032,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.19.attn_norm.weight,19,331330944,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.19.ffn_down.weight,19,331339136,4956160,Q3_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.19.ffn_gate.weight,19,336295296,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.19.ffn_up.weight,19,340080000,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.19.ffn_norm.weight,19,343864704,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.19.attn_k.weight,19,343872896,172032,Q2_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.19.attn_output.weight,19,344044928,1802240,Q3_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.19.attn_q.weight,19,345847168,1376256,Q2_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.19.attn_v.weight,19,347223424,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.2.attn_norm.weight,2,347518336,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.2.ffn_down.weight,2,347526528,6488064,Q4_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.2.ffn_gate.weight,2,354014592,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.2.ffn_up.weight,2,360502656,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.2.ffn_norm.weight,2,366990720,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.2.attn_k.weight,2,366998912,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.2.attn_output.weight,2,367293824,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.2.attn_q.weight,2,369653120,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.2.attn_v.weight,2,372012416,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.20.attn_norm.weight,20,372307328,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.20.ffn_down.weight,20,372315520,4956160,Q3_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.20.ffn_gate.weight,20,377271680,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.20.ffn_up.weight,20,381056384,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.20.ffn_norm.weight,20,384841088,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.20.attn_k.weight,20,384849280,172032,Q2_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.20.attn_output.weight,20,385021312,1802240,Q3_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.20.attn_q.weight,20,386823552,1376256,Q2_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.20.attn_v.weight,20,388199808,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.21.attn_norm.weight,21,388494720,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.21.ffn_down.weight,21,388502912,4956160,Q3_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.21.ffn_gate.weight,21,393459072,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.21.ffn_up.weight,21,397243776,3784704,Q2_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.21.ffn_norm.weight,21,401028480,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.21.attn_k.weight,21,401036672,172032,Q2_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.21.attn_output.weight,21,401208704,1802240,Q3_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.21.attn_q.weight,21,403010944,1376256,Q2_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.21.attn_v.weight,21,404387200,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.3.attn_norm.weight,3,404682112,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.3.ffn_down.weight,3,404690304,6488064,Q4_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.3.ffn_gate.weight,3,411178368,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.3.ffn_up.weight,3,417666432,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.3.ffn_norm.weight,3,424154496,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.3.attn_k.weight,3,424162688,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.3.attn_output.weight,3,424457600,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.3.attn_q.weight,3,426816896,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.3.attn_v.weight,3,429176192,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.4.attn_norm.weight,4,429471104,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.4.ffn_down.weight,4,429479296,9461760,Q6_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.4.ffn_gate.weight,4,438941056,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.4.ffn_up.weight,4,445429120,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.4.ffn_norm.weight,4,451917184,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.4.attn_k.weight,4,451925376,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.4.attn_output.weight,4,452220288,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.4.attn_q.weight,4,454579584,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.4.attn_v.weight,4,456938880,430080,Q6_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.5.attn_norm.weight,5,457368960,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.5.ffn_down.weight,5,457377152,6488064,Q4_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.5.ffn_gate.weight,5,463865216,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.5.ffn_up.weight,5,470353280,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.5.ffn_norm.weight,5,476841344,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.5.attn_k.weight,5,476849536,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.5.attn_output.weight,5,477144448,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.5.attn_q.weight,5,479503744,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.5.attn_v.weight,5,481863040,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.6.attn_norm.weight,6,482157952,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.6.ffn_down.weight,6,482166144,6488064,Q4_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.6.ffn_gate.weight,6,488654208,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.6.ffn_up.weight,6,495142272,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.6.ffn_norm.weight,6,501630336,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.6.attn_k.weight,6,501638528,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.6.attn_output.weight,6,501933440,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.6.attn_q.weight,6,504292736,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.6.attn_v.weight,6,506652032,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.7.attn_norm.weight,7,506946944,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.7.ffn_down.weight,7,506955136,9461760,Q6_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.7.ffn_gate.weight,7,516416896,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.7.ffn_up.weight,7,522904960,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.7.ffn_norm.weight,7,529393024,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.7.attn_k.weight,7,529401216,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.7.attn_output.weight,7,529696128,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.7.attn_q.weight,7,532055424,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.7.attn_v.weight,7,534414720,430080,Q6_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.8.attn_norm.weight,8,534844800,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.8.ffn_down.weight,8,534852992,9461760,Q6_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.8.ffn_gate.weight,8,544314752,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.8.ffn_up.weight,8,550802816,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.8.ffn_norm.weight,8,557290880,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.8.attn_k.weight,8,557299072,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.8.attn_output.weight,8,557593984,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.8.attn_q.weight,8,559953280,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.8.attn_v.weight,8,562312576,430080,Q6_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.9.attn_norm.weight,9,562742656,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.9.ffn_down.weight,9,562750848,9461760,Q6_K,5632 2048
+tinyllama-mixed-pin381.gguf,blk.9.ffn_gate.weight,9,572212608,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.9.ffn_up.weight,9,578700672,6488064,Q4_K,2048 5632
+tinyllama-mixed-pin381.gguf,blk.9.ffn_norm.weight,9,585188736,8192,F32,2048
+tinyllama-mixed-pin381.gguf,blk.9.attn_k.weight,9,585196928,294912,Q4_K,2048 256
+tinyllama-mixed-pin381.gguf,blk.9.attn_output.weight,9,585491840,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.9.attn_q.weight,9,587851136,2359296,Q4_K,2048 2048
+tinyllama-mixed-pin381.gguf,blk.9.attn_v.weight,9,590210432,430080,Q6_K,2048 256
+tinyllama-mixed-pin381.gguf,output_norm.weight,,590640512,8192,F32,2048

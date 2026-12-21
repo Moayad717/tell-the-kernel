@@ -1,0 +1,49 @@
+# Models
+*.gguf
+*.bin
+*.safetensors
+
+# Rust build output
+target/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv-*/
+venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+*.key
+*.pem
+shared/model_paths.env
+
+# Editor and OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Big raw traces
+*.trace
+*.perf
+*.pcap
+page_reads.csv.gz
+
+# Compiled C helpers in controller/, built from their own .c source
+controller/madvise_probe
+controller/dropbehind_watcher
+controller/disk_bench
+controller/expert_io_bench
+controller/pinwheel_ctl
+controller/expert_timing_probe
+
+# Per-run lock files and sweep logs, not part of any run's data
+experiments/*/results/.runs.lock
+experiments/*/data/.*.log
+
+# Local working notes, drafts and private material
+docs/thesis/
+.claude/

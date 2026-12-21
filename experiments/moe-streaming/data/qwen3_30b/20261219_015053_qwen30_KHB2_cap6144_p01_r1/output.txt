@@ -1,0 +1,15 @@
+user
+Explain how a refrigerator works, step by step, for a curious teenager. Be thorough.
+assistant
+
+Sure! Let’s break down how a refrigerator works—step by step—like you’re a curious teen who’s just learning about it for the first time. No jargon, just clear, cool science.
+
+---
+
+### 🧊 Step 1: The Goal
+Your fridge keeps your food cold so it doesn’t spoil. But how? It doesn’t *create* cold—it *moves* heat from inside the fridge to the outside (your kitchen). That’s the key: **a fridge moves heat, not makes cold.**
+
+---
+
+### 🔧 Step 2: The Main Parts (The "Refrigeration Cycle
+

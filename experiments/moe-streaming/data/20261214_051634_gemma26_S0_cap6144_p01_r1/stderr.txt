@@ -1,0 +1,29 @@
+0.00.001.015 I llama_completion: llama backend init
+0.00.002.699 I llama_completion: load the model and apply lora adapter, if any
+0.00.598.371 W common_fit_params: failed to fit params to free device memory: was unable to fit model into system memory by reducing context, abort
+0.01.015.125 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.015.670 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.042.718 W load: '</s>' is a normal token here, removing it from EOG list
+0.13.337.813 W cmn  common_exper: expert log: writing router choices to /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/moe-streaming/data/20261214_051634_gemma26_S0_cap6144_p01_r1/experts.csv
+0.13.460.653 I cmn          init: llama threadpool init, n_threads = 6
+0.13.467.540 I 
+0.13.468.156 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.13.468.158 I 
+0.13.468.415 I sampler seed: 4294967295
+0.13.468.426 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.13.468.434 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.13.468.435 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.13.468.436 I 
+0.59.081.581 I common_perf_print:    sampling time =      59.13 ms
+0.59.081.625 I common_perf_print:    samplers time =      24.53 ms /   159 tokens
+0.59.081.629 I common_perf_print:        load time =    7723.12 ms
+0.59.081.630 I common_perf_print: prompt eval time =    7722.11 ms /    31 tokens (  249.10 ms per token,     4.01 tokens per second)
+0.59.081.631 I common_perf_print:        eval time =   37822.58 ms /   127 runs   (  297.82 ms per token,     3.36 tokens per second)
+0.59.081.631 I common_perf_print:       total time =   45614.09 ms /   158 tokens
+0.59.081.632 I common_perf_print: unaccounted time =      10.27 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.59.081.632 I common_perf_print:    graphs reused =        126
+pw_time: majflt=268612 maxrss_kb=6290132 wall_s=59.36

@@ -1,0 +1,27 @@
+	Command being timed: "systemd-run --user --scope --quiet -p MemoryMax=6144M -p MemorySwapMax=0 -- taskset -c 0,2,4,6,8,10 /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/llama-completion -m /home/moayad/models/google_gemma-4-26B-A4B-it-Q4_K_M.gguf -p <|turn>user
+Write a detailed history of the printing press and its effects on European society.<turn|>
+<|turn>model
+<|channel>thought
+<channel|> -n 128 --ignore-eos -no-cnv -t 6 -tb 6 -c 1024 --temp 0 --seed 1 --no-repack --log-experts /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/moe-streaming/data/20261215_040818_google_gemma-4-26B-A4B-it-Q4_K_M.gguf_cap6144mib_file_r30/experts.csv --moe-map /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/page-traces/results/maps/expert_map_gemma4_26b.csv --moe-hint --moe-bias 4"
+	User time (seconds): 93.58
+	System time (seconds): 22.57
+	Percent of CPU this job got: 284%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:40.76
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6281932
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 63348
+	Minor (reclaiming a frame) page faults: 630594
+	Voluntary context switches: 365030
+	Involuntary context switches: 14398
+	Swaps: 0
+	File system inputs: 63535408
+	File system outputs: 536
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,12 @@
+date: 2026-12-15T13:59:57+02:00
+model: Raspberry Pi 4 Model B Rev 1.5
+ram_mib: 7818
+os: Debian GNU/Linux 13 (trixie)
+kernel: 6.18.65+rpt-rpi-v8
+cmdline: coherent_pool=1M 8250.nr_uarts=0 snd_bcm2835.enable_headphones=0 cgroup_disable=memory numa_policy=interleave nvme.max_host_mem_size_mb=32 snd_bcm2835.enable_headphones=1 snd_bcm2835.enable_hdmi=1 snd_bcm2835.enable_hdmi=0  numa=fake=2 system_heap.max_order=0 iommu_dma_numa_policy=interleave smsc95xx.macaddr=D8:3A:DD:C3:80:23 vc_mem.mem_base=0x3eb00000 vc_mem.mem_size=0x3ff00000  console=ttyS0,115200 console=tty1 root=PARTUUID=3cb24ae4-02 rootfstype=ext4 fsck.repair=yes rootwait ds=nocloud;i=rpi-imager-1797320699223 cfg80211.ieee80211_regdom=LB cgroup_enable=memory cgroup_memory=1
+lru_gen: 0x0001
+swap: /dev/zram0 2097148 KiB 
+models_dir: /home/moayad/models on /dev/sda2 (usb    DataTraveler Duo)
+read_ahead_kb: 512
+memlock: unlimited
+llama_commit: 6184e92c57dcd34de8a3e381d7641a5e75250d5f

@@ -1,0 +1,12 @@
+model: gemma-4-E4B-it-Q4_K_M.gguf
+gguf version: 3
+architecture: gemma4
+block_count: 42
+embedding_length: 2560
+feed_forward_length: 10240
+tensors: 720
+data starts at byte: 15826752
+file size: 4977171584 bytes (4,746.6 MiB)
+header bytes fetched: 16777216 (16.0 MiB)
+tensor data: 4,731.5 MiB
+problems: none

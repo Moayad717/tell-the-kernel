@@ -1,0 +1,11 @@
+user
+Write a detailed history of the printing press and its effects on European society.
+model
+<|channel>thought
+<channel|>The invention of the printing press in the mid-15th century is often cited by historians as the most important event in the second millennium. It transitioned Europe from the Middle Ages into the Modern era, fundamentally altering how humans processed information, preserved knowledge, and challenged authority.
+
+### I. The Pre-Printing Era: The Scriptorium
+Before Johannes Gutenberg’s innovation, books were produced via **manual transcription**. In the medieval period, most books were hand-copied by monks in *scriptoria*. 
+
+This process was incredibly slow, expensive, and prone to error. A single Bible might take a scribe hundreds of years
+

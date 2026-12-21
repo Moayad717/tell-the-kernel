@@ -1,0 +1,10 @@
+user
+Write a detailed history of the printing press and its effects on European society.
+model
+<|channel>thought
+<channel|>The invention of the printing press in the mid-15th century is arguably the most significant technological event in human history. It transitioned from a world of oral tradition and scribal reproduction to a world of mass literacy, and in doing so much, it laid the foundation for the modern age.
+
+### I. The Technological Genesis: Johannes Gutenberg
+
+Before the mid-15th century, books in Europe were incredibly rare and expensive. They were produced by hand-copying monks in scriptoria (writing rooms), or by professional scribes. A single Bible might take a year to complete, making it a luxury item for the clergy
+

@@ -1,0 +1,3 @@
+model,cap_mib,lock_mib,locked_mib,text_sha,ppl_control,ppl_lock,max_kld_control,mean_kld,max_kld,same_top_pct,rms_dp_lock,rms_dp_control
+tinyllama,445,333,333.2,823d2af01a46b22a,51.818904,51.818904,0.000060,0.000000,0.000060,100.000,0.000,0.000
+qwen3_4b,1666,1249,1252.4,823d2af01a46b22a,47.607389,47.607389,0.000061,0.000000,0.000061,100.000,0.001,0.001

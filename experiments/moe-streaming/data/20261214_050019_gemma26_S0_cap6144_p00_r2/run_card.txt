@@ -1,0 +1,18 @@
+run_id: 20261214_050019_gemma26_S0_cap6144_p00_r2
+arm: S0
+flags:
+cap_mib: 6144
+prompt_id: p00
+rep: 2
+trace: 0
+n_tokens: 128
+exit_code: 0
+tok_per_s: 3.45
+prompt_tok_per_s: 3.89
+major_faults: 227086
+model_cached_before_mib: 0
+disk_read_mib: 53222
+moe_line: none
+kernel: 7.0.0-48-generic
+llama_bin: /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/llama-completion
+date: 2026-12-14T05:01:18+02:00

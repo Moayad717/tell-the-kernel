@@ -1,0 +1,14 @@
+run_id,tag,mode,cap,cap_mib,tok_per_s,major_faults,exit_code,read_mib,n_tokens,nice,stress
+20261023_215841_tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf_cap450mib_file_r1,official,file,450mib,450,2.37,822940,0,89219,200,0,0
+20261023_220209_tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf_cap450mib_file_r2,official,file,450mib,450,2.38,817558,0,88111,200,0,0
+20261023_220502_Qwen3-8B-Q4_K_M.gguf_cap4071mib_file_r1,official,file,4071mib,4071,0.54,1974545,0,239277,100,0,0
+20261023_221145_OLMoE-1B-7B-0125-Q4_K_M.gguf_cap1254mib_file_r1,official,file,1254mib,1254,2.97,877030,0,160714,400,0,0
+20261023_222434_tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf_cap577mib_file_r1,official,file,577mib,577,2.02,395290,0,35336,100,0,0
+20261023_230132_tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf_cap450mib_file_r3,official,file,450mib,450,1.77,507892,0,54606,120,0,0
+20261023_230830_tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf_cap322mib_file_r1,official,file,322mib,322,1.35,527593,0,73516,120,0,0
+20261023_231449_Qwen3-8B-Q4_K_M.gguf_cap4071mib_file_r2,official,file,4071mib,4071,0.39,2309162,0,264093,120,0,0
+20261023_232449_OLMoE-1B-7B-0125-Q4_K_M.gguf_cap1254mib_file_r2,official,file,1254mib,1254,2.36,262437,0,49540,120,0,0
+20261024_030743_OLMoE-1B-7B-0125-Q4_K_M.gguf_cap4200mib_file_r1,official,file,4200mib,4200,48.92,157,0,4030,120,0,0
+20261024_030835_OLMoE-1B-7B-0125-Q4_K_M.gguf_cap2508mib_file_r1,official,file,2508mib,2508,6.75,119680,0,21618,120,0,0
+20261025_023443_Qwen3-8B-Q4_K_M.gguf_cap4071mib_file_r3,official,file,4071mib,4071,0.50,2527072,0,276193,120,0,0
+20261028_020714_OLMoE-1B-7B-0125-Q4_K_M.gguf_cap1254mib_file_r3,official,file,1254mib,1254,2.79,258962,0,49793,120,0,0

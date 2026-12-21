@@ -1,0 +1,107 @@
+== 2026-12-19 10:33:17 gsm8k KH questions 0 to 24
+  KH      #  0 q1101 ok  gold=16.0 pred=16.0 n=176 3.78 tok/s 57.01s
+  KH      #  1 q 120 ok  gold=240.0 pred=240.0 n=208 3.62 tok/s 67.79s
+  KH      #  2 q 474 ok  gold=80.0 pred=80.0 n=307 3.81 tok/s 91.38s
+  KH      #  3 q 991 ok  gold=15.0 pred=15.0 n=386 3.67 tok/s 116.2s
+  KH      #  4 q 192 ok  gold=91.0 pred=91.0 n=334 3.91 tok/s 96.8s
+  KH      #  5 q1020 ok  gold=22.0 pred=22.0 n=135 4.01 tok/s 43.84s
+  KH      #  6 q 350 ok  gold=8.0 pred=8.0 n=289 4.01 tok/s 83.7s
+  KH      #  7 q 480 ok  gold=11.0 pred=11.0 n=186 3.97 tok/s 57.56s
+  KH      #  8 q 883 ok  gold=25.0 pred=25.0 n=296 3.80 tok/s 89.59s
+  KH      #  9 q1062 ok  gold=482.0 pred=482.0 n=223 3.84 tok/s 69.52s
+  KH      # 10 q 799 ok  gold=4.0 pred=4.0 n=124 4.00 tok/s 40.74s
+  KH      # 11 q1257 ok  gold=14.0 pred=14.0 n=163 4.12 tok/s 50.92s
+  KH      # 12 q1070 ok  gold=18.0 pred=18.0 n=382 4.15 tok/s 102.78s
+  KH      # 13 q1234 ok  gold=12.0 pred=12.0 n=283 4.15 tok/s 78.53s
+  KH      # 14 q 590 BAD gold=319.0 pred=100.0 n=512 3.60 tok/s 153.93s
+  KH      # 15 q 446 ok  gold=2.0 pred=2.0 n=242 3.98 tok/s 72.26s
+  KH      # 16 q1302 ok  gold=72.0 pred=72.0 n=204 3.73 tok/s 65.89s
+  KH      # 17 q 265 ok  gold=9500.0 pred=9500.0 n=331 3.92 tok/s 96.55s
+  KH      # 18 q 175 ok  gold=15.0 pred=15.0 n=257 3.99 tok/s 75.77s
+  KH      # 19 q 554 ok  gold=54.0 pred=54.0 n=398 3.97 tok/s 111.36s
+  KH      # 20 q1161 BAD gold=170.0 pred=140.0 n=311 4.17 tok/s 85.33s
+  KH      # 21 q 625 ok  gold=160.0 pred=160.0 n=234 4.56 tok/s 62.21s
+  KH      # 22 q 605 ok  gold=42.0 pred=42.0 n=314 4.31 tok/s 84.29s
+  KH      # 23 q1110 ok  gold=60.0 pred=60.0 n=271 3.76 tok/s 83.57s
+  KH      # 24 q 204 ok  gold=98.0 pred=98.0 n=270 4.00 tok/s 78.98s
+== 2026-12-19 11:07:12 gsm8k KHB1 questions 0 to 24
+  KHB1    #  0 q1101 ok  gold=16.0 pred=16.0 n=177 6.42 tok/s 38.42s
+  KHB1    #  1 q 120 ok  gold=240.0 pred=240.0 n=197 6.19 tok/s 42.71s
+  KHB1    #  2 q 474 ok  gold=80.0 pred=80.0 n=322 6.29 tok/s 61.99s
+  KHB1    #  3 q 991 ok  gold=15.0 pred=15.0 n=512 5.97 tok/s 96.92s
+  KHB1    #  4 q 192 ok  gold=91.0 pred=91.0 n=330 6.47 tok/s 62.6s
+  KHB1    #  5 q1020 ok  gold=22.0 pred=22.0 n=140 6.55 tok/s 31.81s
+  KHB1    #  6 q 350 ok  gold=8.0 pred=8.0 n=319 6.71 tok/s 59.12s
+  KHB1    #  7 q 480 ok  gold=11.0 pred=11.0 n=180 6.82 tok/s 36.81s
+  KHB1    #  8 q 883 ok  gold=25.0 pred=25.0 n=301 6.05 tok/s 60.99s
+  KHB1    #  9 q1062 ok  gold=482.0 pred=482.0 n=256 6.71 tok/s 49.83s
+  KHB1    # 10 q 799 ok  gold=4.0 pred=4.0 n=143 6.92 tok/s 30.48s
+  KHB1    # 11 q1257 ok  gold=14.0 pred=14.0 n=159 6.12 tok/s 37.01s
+  KHB1    # 12 q1070 ok  gold=18.0 pred=18.0 n=398 6.72 tok/s 70.11s
+  KHB1    # 13 q1234 ok  gold=12.0 pred=12.0 n=282 6.54 tok/s 53.8s
+  KHB1    # 14 q 590 BAD gold=319.0 pred=318.0 n=421 6.01 tok/s 82.8s
+  KHB1    # 15 q 446 ok  gold=2.0 pred=2.0 n=236 6.38 tok/s 48.57s
+  KHB1    # 16 q1302 ok  gold=72.0 pred=72.0 n=193 6.34 tok/s 41.77s
+  KHB1    # 17 q 265 ok  gold=9500.0 pred=9500.0 n=403 6.49 tok/s 74.26s
+  KHB1    # 18 q 175 ok  gold=15.0 pred=15.0 n=264 6.79 tok/s 50.18s
+  KHB1    # 19 q 554 ok  gold=54.0 pred=54.0 n=399 6.43 tok/s 73.87s
+  KHB1    # 20 q1161 BAD gold=170.0 pred=140.0 n=296 7.33 tok/s 51.71s
+  KHB1    # 21 q 625 ok  gold=160.0 pred=160.0 n=234 6.65 tok/s 46.09s
+  KHB1    # 22 q 605 ok  gold=42.0 pred=42.0 n=311 7.40 tok/s 53.57s
+  KHB1    # 23 q1110 ok  gold=60.0 pred=60.0 n=268 6.03 tok/s 55.84s
+  KHB1    # 24 q 204 ok  gold=98.0 pred=98.0 n=272 7.01 tok/s 49.73s
+== 2026-12-19 11:30:12 all blocks done (gsm8k, arms KH KHB1, questions 0 to 24)
+== 2026-12-19 11:30:12 humaneval KH questions 0 to 24
+  KH      #  0 q   0 ok  gold=HumanEval/0 pred=pass n=188 4.38 tok/s 55.42s
+  KH      #  1 q   1 ok  gold=HumanEval/1 pred=pass n=251 5.19 tok/s 59.45s
+  KH      #  2 q   2 ok  gold=HumanEval/2 pred=pass n=103 4.39 tok/s 35.46s
+  KH      #  3 q   3 ok  gold=HumanEval/3 pred=pass n=162 4.20 tok/s 50.68s
+  KH      #  4 q   4 ok  gold=HumanEval/4 pred=pass n=186 4.34 tok/s 54.62s
+  KH      #  5 q   5 ok  gold=HumanEval/5 pred=pass n=169 4.86 tok/s 45.64s
+  KH      #  6 q   6 ok  gold=HumanEval/6 pred=pass n=237 4.77 tok/s 61.35s
+  KH      #  7 q   7 ok  gold=HumanEval/7 pred=pass n=118 4.59 tok/s 36.9s
+  KH      #  8 q   8 ok  gold=HumanEval/8 pred=pass n=174 4.55 tok/s 49.47s
+  KH      #  9 q   9 ok  gold=HumanEval/9 pred=pass n=173 5.06 tok/s 45.91s
+  KH      # 10 q  10 ok  gold=HumanEval/10 pred=pass n=231 4.40 tok/s 64.8s
+  KH      # 11 q  11 ok  gold=HumanEval/11 pred=pass n=151 4.75 tok/s 42.76s
+  KH      # 12 q  12 ok  gold=HumanEval/12 pred=pass n=134 4.71 tok/s 39.77s
+  KH      # 13 q  13 ok  gold=HumanEval/13 pred=pass n=91 4.52 tok/s 30.49s
+  KH      # 14 q  14 ok  gold=HumanEval/14 pred=pass n=83 5.00 tok/s 26.68s
+  KH      # 15 q  15 ok  gold=HumanEval/15 pred=pass n=100 4.87 tok/s 31.11s
+  KH      # 16 q  16 ok  gold=HumanEval/16 pred=pass n=85 4.50 tok/s 29.55s
+  KH      # 17 q  17 ok  gold=HumanEval/17 pred=pass n=311 4.12 tok/s 88.33s
+  KH      # 18 q  18 ok  gold=HumanEval/18 pred=pass n=164 4.70 tok/s 46.12s
+  KH      # 19 q  19 ok  gold=HumanEval/19 pred=pass n=241 5.05 tok/s 59.22s
+  KH      # 20 q  20 ok  gold=HumanEval/20 pred=pass n=294 4.55 tok/s 77.51s
+  KH      # 21 q  21 ok  gold=HumanEval/21 pred=pass n=216 4.68 tok/s 58.16s
+  KH      # 22 q  22 ok  gold=HumanEval/22 pred=pass n=120 4.73 tok/s 36.58s
+  KH      # 23 q  23 ok  gold=HumanEval/23 pred=pass n=52 5.03 tok/s 19.92s
+  KH      # 24 q  24 ok  gold=HumanEval/24 pred=pass n=87 4.43 tok/s 30.0s
+== 2026-12-19 11:50:08 humaneval KHB1 questions 0 to 24
+  KHB1    #  0 q   0 ok  gold=HumanEval/0 pred=pass n=188 7.57 tok/s 37.13s
+  KHB1    #  1 q   1 ok  gold=HumanEval/1 pred=pass n=251 7.99 tok/s 42.73s
+  KHB1    #  2 q   2 ok  gold=HumanEval/2 pred=pass n=103 7.15 tok/s 25.75s
+  KHB1    #  3 q   3 ok  gold=HumanEval/3 pred=pass n=162 6.97 tok/s 35.82s
+  KHB1    #  4 q   4 ok  gold=HumanEval/4 pred=pass n=186 7.16 tok/s 38.17s
+  KHB1    #  5 q   5 ok  gold=HumanEval/5 pred=pass n=169 7.96 tok/s 32.22s
+  KHB1    #  6 q   6 ok  gold=HumanEval/6 pred=pass n=237 7.74 tok/s 42.29s
+  KHB1    #  7 q   7 ok  gold=HumanEval/7 pred=pass n=118 7.99 tok/s 25.64s
+  KHB1    #  8 q   8 ok  gold=HumanEval/8 pred=pass n=174 7.85 tok/s 33.35s
+  KHB1    #  9 q   9 ok  gold=HumanEval/9 pred=pass n=173 7.65 tok/s 34.22s
+  KHB1    # 10 q  10 ok  gold=HumanEval/10 pred=pass n=231 7.51 tok/s 42.97s
+  KHB1    # 11 q  11 ok  gold=HumanEval/11 pred=pass n=151 7.24 tok/s 31.55s
+  KHB1    # 12 q  12 ok  gold=HumanEval/12 pred=pass n=134 7.73 tok/s 28.55s
+  KHB1    # 13 q  13 ok  gold=HumanEval/13 pred=pass n=91 7.11 tok/s 23.44s
+  KHB1    # 14 q  14 ok  gold=HumanEval/14 pred=pass n=83 7.17 tok/s 21.67s
+  KHB1    # 15 q  15 ok  gold=HumanEval/15 pred=pass n=100 8.04 tok/s 22.91s
+  KHB1    # 16 q  16 ok  gold=HumanEval/16 pred=pass n=85 7.27 tok/s 22.49s
+  KHB1    # 17 q  17 BAD gold=HumanEval/17 pred=AssertionError n=768 6.05 tok/s 140.02s
+  KHB1    # 18 q  18 ok  gold=HumanEval/18 pred=pass n=164 7.44 tok/s 33.58s
+  KHB1    # 19 q  19 ok  gold=HumanEval/19 pred=pass n=245 7.74 tok/s 43.03s
+  KHB1    # 20 q  20 ok  gold=HumanEval/20 pred=pass n=294 7.74 tok/s 50.51s
+  KHB1    # 21 q  21 ok  gold=HumanEval/21 pred=pass n=216 7.66 tok/s 39.98s
+  KHB1    # 22 q  22 ok  gold=HumanEval/22 pred=pass n=120 7.75 tok/s 26.48s
+  KHB1    # 23 q  23 ok  gold=HumanEval/23 pred=pass n=52 7.71 tok/s 16.44s
+  KHB1    # 24 q  24 ok  gold=HumanEval/24 pred=pass n=87 7.28 tok/s 22.93s
+== 2026-12-19 12:05:40 all blocks done (humaneval, arms KH KHB1, questions 0 to 24)
+== 2026-12-19 12:05:40 remeasure done

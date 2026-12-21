@@ -1,0 +1,23 @@
+	Command being timed: "systemd-run --user --scope --quiet -p MemoryMax=482M -p MemorySwapMax=infinity -- taskset -c 0,2,4,6,8,10 /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/llama-completion -m /home/moayad/models/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf -p Write a detailed history of the printing press and its effects on European society. -n 200 --ignore-eos -no-cnv -t 6 -tb 6 -c 1024 --temp 0 --seed 1"
+	User time (seconds): 130.20
+	System time (seconds): 153.39
+	Percent of CPU this job got: 208%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:15.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 496000
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4194573
+	Minor (reclaiming a frame) page faults: 17856387
+	Voluntary context switches: 4993688
+	Involuntary context switches: 34124
+	Swaps: 0
+	File system inputs: 226416792
+	File system outputs: 80
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

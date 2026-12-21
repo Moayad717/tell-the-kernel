@@ -1,0 +1,24 @@
+user
+Write a Python function that checks whether a string is a palindrome, ignoring case and punctuation, then explain the code line by line and give five test cases.
+assistant
+
+Here's a Python function that checks whether a string is a **palindrome**, ignoring **case**, **spaces**, and **punctuation**:
+
+```python
+import re
+
+def is_palindrome(s):
+    # Step 1: Remove all non-alphanumeric characters and convert to lowercase
+    cleaned = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    
+    # Step 2: Check if the cleaned string reads the same forwards and backwards
+    return cleaned == cleaned[::-1]
+```
+
+---
+
+### 🔍 **Line-by-line Explanation:**
+
+1. `import re`  
+   →
+

@@ -1,0 +1,13 @@
+user
+Write a detailed history of the printing press and its effects on European society.
+model
+<|channel>thought
+<channel|>The invention of the printing press with movable metal type is widely regarded as one of the most influential events in human history. It acted as the "great equalizer," breaking the monopoly of the elite over knowledge and setting the stage for the modern world.
+
+To understand its impact, one must look at the technological evolution, the mechanics of the invention, and the seismic shifts it triggered in religion, science, and politics.
+
+---
+
+### I. The Pre-Printing Era: The Age of Scribes
+Before the mid-15th century, books were luxury items. They were produced via **manuscript culture**—hand-
+

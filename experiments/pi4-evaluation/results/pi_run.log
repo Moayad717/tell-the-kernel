@@ -1,0 +1,49 @@
+14:03:35 rep 1 tinyllama S (cap 445, lock 333, 97 tokens)
+   tok/s=0.11 exit=0 read=59251 MiB locked=0 MiB
+14:18:31 rep 1 tinyllama K (cap 445, lock 333, 97 tokens)
+   tok/s=0.26 exit=0 read=27263 MiB locked=333.2 MiB
+14:25:06 rep 1 qwen3_1_7b S (cap 739, lock 554, 25 tokens)
+   tok/s=0.07 exit=0 read=28094 MiB locked=0 MiB
+14:32:15 rep 1 qwen3_1_7b K (cap 739, lock 554, 25 tokens)
+   tok/s=0.11 exit=0 read=18311 MiB locked=558.7 MiB
+14:36:46 rep 1 qwen3_4b S (cap 1666, lock 1249, 21 tokens)
+== 2026-12-15 15:27:31 resumed after power cut; interrupted run moved to data/interrupted/
+15:27:32 rep 1 qwen3_4b S (cap 1666, lock 1249, 21 tokens)
+   tok/s=0.02 exit=0 read=51270 MiB locked=0 MiB
+15:46:02 rep 1 qwen3_4b K (cap 1666, lock 1249, 21 tokens)
+   tok/s=0.06 exit=0 read=28139 MiB locked=1252.4 MiB
+15:53:05 rep 2 tinyllama S (cap 445, lock 333, 97 tokens)
+   tok/s=0.07 exit=0 read=49661 MiB locked=0 MiB
+16:16:46 rep 2 tinyllama K (cap 445, lock 333, 97 tokens)
+   tok/s=0.26 exit=0 read=27288 MiB locked=333.2 MiB
+16:23:20 rep 2 qwen3_1_7b S (cap 739, lock 554, 25 tokens)
+   tok/s=0.06 exit=0 read=27741 MiB locked=0 MiB
+16:30:39 rep 2 qwen3_1_7b K (cap 739, lock 554, 25 tokens)
+   tok/s=0.10 exit=0 read=18349 MiB locked=558.7 MiB
+16:35:12 rep 2 qwen3_4b S (cap 1666, lock 1249, 21 tokens)
+   tok/s=0.02 exit=0 read=49166 MiB locked=0 MiB
+16:56:02 rep 2 qwen3_4b K (cap 1666, lock 1249, 21 tokens)
+   tok/s=0.06 exit=0 read=27923 MiB locked=1252.4 MiB
+17:03:26 rep 3 tinyllama S (cap 445, lock 333, 97 tokens)
+   tok/s=0.11 exit=0 read=58947 MiB locked=0 MiB
+17:18:49 rep 3 tinyllama K (cap 445, lock 333, 97 tokens)
+   tok/s=0.26 exit=0 read=27261 MiB locked=333.2 MiB
+17:25:25 rep 3 qwen3_1_7b S (cap 739, lock 554, 25 tokens)
+   tok/s=0.07 exit=0 read=28012 MiB locked=0 MiB
+17:32:32 rep 3 qwen3_1_7b K (cap 739, lock 554, 25 tokens)
+   tok/s=0.11 exit=0 read=18322 MiB locked=558.7 MiB
+17:37:04 rep 3 qwen3_4b S (cap 1666, lock 1249, 21 tokens)
+   tok/s=0.02 exit=0 read=50452 MiB locked=0 MiB
+17:54:31 rep 3 qwen3_4b K (cap 1666, lock 1249, 21 tokens)
+   tok/s=0.06 exit=0 read=28148 MiB locked=1252.4 MiB
+| Model | S tok/s | K tok/s | Ratio | S pred | K pred | Ratio pred | S read MiB/token | K read MiB/token |
+|---|---|---|---|---|---|---|---|---|
+
+Read MiB/token is the whole run's disk reads (load and prompt included) over the generated tokens, so it is an upper bound.
+Pass rules (plan.md): cliff = S below half of fast; lock helps = K/S >= 1.2 on two models; prediction = within 25%.
+| Model | S tok/s | K tok/s | Ratio | S pred | K pred | Ratio pred | S read MiB/token | K read MiB/token |
+|---|---|---|---|---|---|---|---|---|
+
+Read MiB/token is the whole run's disk reads (load and prompt included) over the generated tokens, so it is an upper bound.
+Pass rules (plan.md): cliff = S below half of fast; lock helps = K/S >= 1.2 on two models; prediction = within 25%.
+== RUN_DONE

@@ -1,0 +1,680 @@
+# Research log
+
+Dated record of decisions, corrections and retracted results, in the order they happened. It is a historical record: entries keep the vocabulary of the time. Early entries refer to "Phase N" and to task codes such as 3.S2 or 5.M1, which were the stages and work items of the project plan. The project report ([report.md](report.md)) is organised by experiment instead. This table maps the old names to the experiment folders.
+
+| Stage in old entries | Experiment folder |
+|---|---|
+| Phase 0 (pilot) | `experiments/pilot-cap-sweep` |
+| Phase 1 (cliff, amplification, CPU priority, simulator v0) | `experiments/cliff-and-amplification` |
+| Phase 2 (recorder, page traces, replay, expert routing) | `experiments/page-traces` |
+| Phase 3 (MGLRU and zones, locking in order of use, predictors) | `experiments/simple-fixes` |
+| Phase 4 (drop behind and fetch ahead) | `experiments/watcher-accounting` |
+| Phases 5 and 6 (kernel mechanism, hardware evaluation, model study, security, neighbour) | `experiments/hardware-evaluation` |
+| 6.S3 (bypass) | `experiments/bypass-comparison` |
+
+Entries that cite `report.md`, `report-systems.md` or `report-modeling.md` of an experiment point to the per-stage reports that [report.md](report.md) replaced. Those reports, the old `phases/` layout and the planning documents are kept in the git tag `pre-cleanup-2026-12-07`.
+
+2026-10-10 Report every memory cap in MiB as well as percent.
+Reason: in default mode the weights are repacked and the peak memory
+is about 1.7 times file mode, so an equal percentage is not equal
+pressure.
+
+2026-10-10 Only runs tagged official are used in results tables.
+Runs tagged dev are setup tests.
+
+2026-10-10 Add an app-level baseline to the final experiments (Phase 7):
+locking and prefetching inside llama.cpp, in the style of FlexInfer.
+Reason: app-level fixes (mzCache, FlexInfer) solve the same symptom.
+Without this baseline a reviewer can ask why the fix is not done in the app.
+
+2026-10-10 Treat the Phase 3 pinning rule as a baseline, not a contribution.
+Reason: it is close to FlexInfer's balanced memory locking. The
+contribution is the phase signal, the scheduler and reclaim coordination,
+and the inferred against reported intent comparison (RQ3).
+
+2026-10-18 Bytes missing = measured uncapped peak minus cap, for file mode
+only. Reads exclude the one-time model load. Default mode is excluded
+because its peak includes anonymous memory the decode does not need.
+
+2026-10-18 Defer measuring whether reniceing only the model's main thread
+costs other processes less than reniceing every thread, while giving the
+model a similar speedup, until the eBPF recorder exists.
+Reason: 1.S2 only measured the model's own speed under both, never the
+cost to anything else running on the machine. Answering that properly
+needs per-thread scheduling visibility, which belongs with the recorder
+work, not a quick stress-ng add-on now.
+
+2026-10-23 major_faults in per_token.csv comes from a kprobe on
+do_sync_mmap_readahead, not the mm_filemap_fault tracepoint.
+Reason: mm_filemap_fault fires on every fault through the generic
+file-mapping path, minor (page already cached) and major (page missing)
+alike. Measured against /proc/<pid>/stat's own majflt counter on the
+same run: mm_filemap_fault counted about 3.5 times too high.
+do_sync_mmap_readahead only runs on the path that blocks for a real
+disk read, and matched majflt within 1%. The tracepoint's count is kept
+too, as a separate mmap_fault row in page_reads.csv, since it is still
+real data, just not major_faults.
+
+2026-10-23 The recorder drains its ring buffer on a timer (every 200ms)
+as well as on the kernel's own wakeup, not the wakeup alone.
+Reason: relying only on the wakeup let the recorder hang forever once
+the model process exited, with real unread events still sitting in the
+buffer. The kernel can skip sending a new wakeup if it believes the
+reader is already caught up. Once the source process is gone, no
+further wakeup ever arrives to correct that. The same bug also showed
+up as silently missing token_index values (0 and 2 missing from a run
+that otherwise reached higher numbers) before the timer was added.
+
+2026-10-23 The full per-page trace (page_reads.csv.gz) is off by
+default, behind a --trace-pages flag. bytes_read and major_faults in
+per_token.csv come from plain counters kept in the kernel, not from
+summing ring buffer events, so they are correct and cheap either way.
+Reason: writing one ring buffer event per page add/evict/fault, on the
+model's own hot path, measured at about 2.25x slower decoding on
+TinyLlama at a 60% cap (2.41 tok/s average over 2 runs with the
+recorder off, 1.07 tok/s average over 2 runs with it on and tracing
+every page). With --trace-pages left off, the same cap measured 2.43
+tok/s, matching the no-recorder baseline. Turn --trace-pages on only
+when the exact page-by-page order is actually needed, such as
+calibrating the simulator (2.M2), not for an ordinary run.
+
+2026-10-23 OLMoE needs a much tighter cap than TinyLlama or Qwen3-8B to
+show real memory pressure. 60% of its measured peak (4,180 MiB file
+mode) ran uncapped-fast, 8.64 tok/s. 30% of peak (1,254 MiB) actually
+thrashed, 3.68-3.77 tok/s.
+Reason: OLMoE only activates 8 of its 64 experts per token, so its real
+per-token working set is much smaller than the full file, unlike the
+dense models where decode touches close to all of it every token. The
+same cap percentage does not mean the same pressure across model
+types. Check with a real run before trusting it, same as for a dense
+model's cap.
+
+2026-10-23 The recorder exits on its own once the process it is
+recording exits, not only on Ctrl-C.
+Reason: needed for `runner/record_run.sh` to run unattended: a script
+cannot reliably send Ctrl-C to a `sudo`-wrapped background process
+(signal forwarding through sudo is not guaranteed outside a real
+terminal). It also removes a real annoyance from manual use: the
+recorder used to sit waiting forever after its target already exited,
+with nothing left to record, which looks identical to a real hang.
+
+2026-10-23 The recorder's "is the working tree dirty" check (the
+`-dirty` suffix on the `recorder` run card field) is scoped to
+recorder/ only, not the whole repository.
+Reason: the recorder writes its own output into experiments/<EXPERIMENT>/data/,
+inside the same repository, while it runs. An unscoped `git status`
+sees that output as untracked changes and reports `-dirty` even right
+after a clean commit of recorder/ itself, which defeats the point of
+the check: it should answer whether the code is clean, not whether the
+run has produced any files yet.
+
+2026-10-23 record_run.sh reclaims ownership of run_card.txt (sudo
+chown back to the real user) before appending its own fields to it.
+Reason: the recorder runs under sudo, so it creates run_card.txt owned
+by root. The next step, appending the machine/cap/tok-per-s fields as
+the normal user, failed with Permission denied without this, on the
+first two runs collected after this script started writing a combined
+run card. Both have been redone.
+
+2026-10-23 The attach gap (time from the model file being mapped to
+every recorder probe being attached) measured 290 to 315 ms on two
+real Qwen3-8B and TinyLlama runs.
+Reason: this is real time during which page reads happen unrecorded.
+It is a credible part of why Qwen3-8B's first token's bytes_read was
+far below the full model size, though not necessarily the whole
+explanation: the number itself varied between runs in the opposite
+direction from what a shrinking or growing attach gap would predict,
+so some other source of run-to-run variance is likely also involved
+and is not yet identified.
+
+2026-10-23 The ring buffer is 256 MiB, not 64 MiB, and page_reads.csv.gz
+uses Compression::fast(), not the default gzip level.
+Reason: the first real --trace-pages run under a real cap (TinyLlama,
+80%, 100 tokens) reported 5,479,449 dropped events at 64 MiB and the
+default compression level. Page events arrive faster than the default
+level can compress them, and the backlog fills even a large ring
+buffer during a burst. Both changed together. Retested on the same
+run (TinyLlama, 80% cap, 100 tokens): 0 dropped events, out of 18.4
+million total this time, more than the run that dropped 5.5 million
+out of 11.5 million. The higher count between two runs of the same
+cap and token count is not explained. Both dropped the page cache the
+same way beforehand.
+
+2026-10-23 The recorder's CSV writing and gzip compression run on a
+dedicated thread, fed by an unbounded channel from the async drain
+loop, not inline in that loop.
+Reason: the previous fix (bigger ring buffer, faster compression)
+only worked at an 80% cap. The very next run, a tighter 60% cap with
+the same settings, still dropped 2,686,987 events: draining the
+kernel ring buffer was itself blocked on file I/O and compression, so
+a bigger buffer only bought more time before the same bottleneck hit.
+The channel is unbounded on purpose: falling behind now costs memory,
+not dropped data, since this is a single bounded-duration run, not a
+long-lived stream.
+
+2026-10-23 The 50 MB limit on keeping page_reads.csv.gz in the repo
+(docs/data-format.md, open point 3) is real, confirmed rather than
+assumed.
+Reason: a 228 MB page_reads.csv.gz (TinyLlama, 80% cap, 100 tokens,
+the first real --trace-pages run after the dropped-events fixes)
+made git push over SSH stall at the same point on every retry.
+Removing the file from the commit fixed the push immediately. Files
+over the limit stay local only and get uploaded to Drive by hand.
+
+2026-10-24 record_run.sh runs the recorder under taskset -c 12, not
+unpinned.
+Reason: the model is already pinned with taskset -c 0,2,4,6,8,10,
+one logical core per physical core 0-5 (lscpu -e confirms the
+pairing). The recorder's own process had no affinity at all, so the
+scheduler was free to put it on one of those same physical cores,
+meaning the tool could compete for the resource it measures. Core 12
+sits on physical core 6, never touched by the model.
+
+2026-10-24 The cross-checks in report-systems.md (section 3) are
+recomputed from the currently committed official runs, not kept as
+originally written.
+Reason: a review found the Qwen3-8B major-fault number (21,218) did
+not match its own cited run (per_token.csv for that run averages
+19,448 faults/token over decode tokens). Bytes read was close (2,326
+actual vs 2,294 as written) and is kept with the corrected mean.
+Also found while checking: one token in that run (token 3) spiked to
+102,528 faults, about 5 times every other token, still unexplained.
+
+2026-10-24 Checked, and ruled out, whether llama.cpp's default
+warmup decode call is being recorded as token 0.
+Reason: warmup (common/common.cpp, params.warmup, on unless
+--no-warmup is passed, which neither runner script does) calls the
+exact llama_context::decode() method token_boundary hooks, with a
+1-2 token batch. If the recorder saw it, token 0 would be a near-
+empty warmup, not the real prompt prefill. Checked directly: per_
+token.csv's row count is exactly n_tokens + 1 on every run (101 rows
+for n_tokens: 100, 401 for n_tokens: 400), matching one prefill call
+plus the requested decode steps, with no extra row. The warmup call
+is not being captured at all, consistent with it finishing during
+the attach gap, before any probe is attached. No code change made.
+
+2026-10-24 Correction to the entry above: the warmup call is
+captured, as row 0, and the row count argument above was wrong.
+Reason: Yousef's merged PR checked this against llama.cpp's own
+reported call count directly, not row-count arithmetic alone: a
+TinyLlama run shows row 1 lasting 448 ms against llama.cpp's own
+printed prompt eval time of 450.70 ms for 2 tokens, and every run
+has exactly one row more than llama.cpp reports decode calls. Row 0
+is the warmup call, row 1 is the real prefill, labeled one row later
+than assumed above. The recorder now takes --warmup-calls (default
+1) and writes the start time, and the parser relabels older runs the
+same way. See docs/data-format.md's own changelog for the fix.
+
+2026-10-24 OLMoE's "8 of 64 experts means a smaller per-token
+working set" explanation (2026-10-23 entry above) is now checked
+against the recorder's own data, not left as an assumption from the
+model's known architecture.
+Reason: counted distinct page-cache offsets added per decode token,
+as a fraction of each model's own file size, on tokens 10 through 14
+of the --trace-pages runs. TinyLlama touched about 85% of its file
+on every one of those tokens, Qwen3-8B about 38%, OLMoE 3.5% to 7%,
+despite OLMoE's cap being proportionally tighter than either dense
+model's, which should push it toward touching more of its file per
+token under more pressure, not less.
+
+2026-10-24 OLMoE's 60% cap does not run at full speed. The earlier
+"barely any pressure" claim for that cap is wrong and is removed.
+Reason: that claim had no saved run behind it. Redone officially:
+48.92 tok/s genuinely uncapped (4,200 MiB cap, above the 4,018 MiB
+file), 6.75 tok/s at 62% of the file (2,508 MiB), already a 7-fold
+slowdown. 31% (1,254 MiB, the cap already committed to) is slower
+still, 2.97 and 2.36 tok/s across two runs. The pressure starts well
+before 31%, it does not begin there.
+
+2026-10-25 page_reads.csv.gz has a pfn column (3.S0), 0 on
+mmap_fault rows.
+Reason: the joint Phase 2 report found Linux evicting pages at two
+distinct ages instead of one, which plain LRU and MGLRU as written
+do not explain. The leading guess is the two memory zones (DMA32
+and Normal), each kept as its own list. mm_filemap_add_to_page_cache
+and mm_filemap_delete_from_page_cache both carry the page's pfn at
+offset 8, confirmed from their tracepoint format, not assumed.
+mm_filemap_fault does not have one. Zone ranges for this machine are
+in docs/setup.md, from /proc/zoneinfo.
+
+2026-10-26 The two eviction-age groups (2026-10-25 entry above) are
+not memory zones. Turning MGLRU off makes them disappear.
+Reason: zones were checked first and ruled out (every add and evict
+in the 3.S0 trace landed in the Normal zone, none in DMA32). TinyLlama,
+322 MiB, --trace-pages, with mglru_enabled: 0x0000 for the whole run
+(classic LRU restored to 0x0007 right after): the two groups collapse
+into one spike at about 276 MiB, matching the cache size, textbook
+single-generation LRU behavior. Points to MGLRU's own generation
+mechanism as the cause.
+
+2026-10-27 The pin order for 3.S1 is computed once in Python
+(controller/make_pin_list.py) and handed to the pinning code as a
+plain ordered list, not recomputed inside it.
+Reason: the ranking logic (use_rank, LAYER_ORDER) already exists and
+is trusted in analysis/pagetrace.py. Reimplementing it a second time
+inside a C++ patch risks the two silently drifting apart if layer
+order ever changes. The pinning code's job stays purely mechanical:
+read the list, mlock byte ranges from the top until --pin-mib is
+reached, stop.
+
+2026-10-27 The 3.S1 pinning code finds its own model mapping through
+/proc/self/maps rather than hooking into llama_mmap's internal
+bookkeeping, and is shipped as controller/pin-mlock.patch on top of
+the pinned llama.cpp commit, not a commit inside that clone.
+Reason: llama.cpp's own llama_mlock class only locks one contiguous,
+growing range from the start of a mapping, which fits --mlock's
+whole-model use case but not pinning a scattered set of tensors in
+use order. A self-contained patch keeps the change small and
+auditable. The clone is an external pinned dependency, not part of
+this repo's history, so the patch is what makes the change
+reproducible for anyone who checks out the pinned commit fresh.
+
+2026-10-27 llama.cpp maps the model file starting just after the
+GGUF header, not at file byte 0, confirmed by reading
+/proc/<pid>/maps directly rather than assumed.
+Reason: the first version of the pin patch required the mapping's
+file offset to be exactly 0 and found no match on every real run.
+tensor_map's file_offset values are absolute from byte 0. Fixed by
+shifting the mapping's real start address back by its own file
+offset to get the base address file_offset arithmetic expects.
+Verified for real: asked for 200 MiB, locked 203.3 MiB (whole
+tensors, not split mid-tensor), and /proc/<pid>/status's own VmLck
+showed 208,244 kB for the same run, not just a successful mlock()
+return code.
+
+2026-10-27 pilot_cap_sweep.sh's model-process detection waits for
+comm to move past systemd-run/taskset, not just for a pid to exist.
+Reason: the model process pid carries through systemd-run's and
+taskset's own execve calls (same pid the whole way), but that chain
+is not instant: systemd-run registers the scope with the user's
+systemd instance over D-Bus before execing into taskset. The old 2s
+wait sometimes ended before that finished, so the script read
+/proc/<pid>/io and reniced threads for systemd-run itself, giving
+real but meaningless near-zero read_mib (seen: 0 to 1 MiB on runs
+that really read 48,000+ MiB) with no error. Checked against the
+wrapper names, not the target's own name, since /proc/<pid>/comm
+truncates at 15 characters and llama-completion is 16.
+
+2026-10-27 The 3.S1 pin patch no longer uses setcap cap_ipc_lock on
+the llama-completion binary. The user's memlock limit is raised
+instead (/etc/security/limits.d).
+Reason: a file capability makes Linux treat the resulting process as
+non-dumpable, the same mechanism as a setuid binary, which blocks
+/proc/<pid>/io even for its own owner. This silently broke
+pilot_cap_sweep.sh's read_mib for every pinned run, confirmed
+directly (Permission denied, same user, no sudo). A plain resource
+limit does not trigger this.
+
+2026-10-27 3.S1 pilot, TinyLlama at the established 322 MiB cap,
+4 pin sizes, PEAK_MIB set so 100% reproduces exactly 322 MiB rather
+than a fresh approximate measurement:
+
+| Pin (MiB) | tok/s | major_faults | read_mib |
+|---|---|---|---|
+| 0   | 1.51 | 531,702 | 73,427 |
+| 80  | 1.68 | 505,601 | 67,196 |
+| 161 | 1.94 | 440,191 | 58,399 |
+| 242 | 2.29 | 361,477 | 48,693 |
+
+Monotonic on all three metrics, no exceptions: 52% faster, 32% fewer
+faults, 34% less read at 75% pinned versus unpinned. Real, not
+simulated. One run per setting (pilot, tagged dev). 3.S2 (3 reps per
+setting, all three established caps) is next.
+
+2026-10-28 OLMoE experts are usually evicted partially, not as whole
+units. 70.9% of expert-eviction events (grouped per token) evict
+only some of the expert's resident pages, median 76.1% of what was
+there, leaving the rest stranded. Only 25.6% are clean, full,
+atomic evictions.
+Reason: this is the real-data check for whether page-level reclaim
+wastes memory on structured, atomic-use-only regions like MoE
+experts, the premise behind a proposed "grouped, probability-
+annotated memory" kernel mechanism (thesis strategy notes, kept
+outside the repo). Linux does not treat experts as coherent units
+by accident. Measured on OLMoE, 1254 MiB cap, 120 tokens,
+dropped_events: 0 (experiments/page-traces/data/20261028_020714_..._r3).
+Script: analysis/expert_eviction_atomicity.py.
+
+2026-10-28 The 450 MiB pinning dip is a real, smooth trough, not an
+isolated glitch at 25%. Finer sweep, TinyLlama, 450 MiB cap, 10/20/
+30/40% pin added alongside the existing 0/25/50/75%, 3 reps each:
+
+| Pin % | Pin (MiB) | tok/s | major_faults | MiB read / token |
+|---|---|---|---|---|
+| 0  | 0   | 2.42 | 482,518 | 454.4 |
+| 10 | 45  | 2.10 | 479,423 | 553.5 |
+| 20 | 90  | 2.24 | 456,501 | 519.9 |
+| 25 | 113 | 2.34 | 431,592 | 492.2 |
+| 30 | 135 | 2.43 | 414,508 | 474.3 |
+| 40 | 180 | 2.64 | 384,729 | 449.0 |
+| 50 | 225 | 2.77 | 348,146 | 419.4 |
+| 75 | 338 | 3.74 | 259,596 | 308.7 |
+
+The worst point is 10%, not 25%: both tok/s and MiB read per token
+get monotonically worse from 0% to 10%, then monotonically better
+from 10% all the way to 75%, crossing back above the unpinned
+baseline somewhere between 25% and 30%.
+Reason: confirms the hypothesis already written down in
+experiments/simple-fixes/report-systems.md section 5. Pinning removes that
+many MiB from the dynamically-managed, reclaimable part of the same
+fixed cap. The pinned content was mostly going to stay hot under
+MGLRU anyway (it is the most-used tensors by construction), so a
+small pin buys little, while shrinking the adaptive pool by that
+same amount squeezes the rest of the working set and raises its own
+miss rate. The trade only turns net positive once the pinned
+fraction is large enough that guaranteeing those hits outweighs the
+squeeze, between 25% and 30% of this cap. Real, not simulated, 3
+reps per setting, tagged official (experiments/simple-fixes/data/20261028_03*).
+
+2026-10-28 The "squeeze the adaptive pool" explanation above is
+incomplete. Checked the real pin list instead of re-guessing: a 45
+MiB pin on TinyLlama (10% of the 450 MiB cap) locks 133 separate
+tensors, scattered from file offset 55 MB to past 532 MB in the 637
+MB file, not one contiguous region.
+Reason: a direct question (if the pinned content has near-zero
+eviction risk under the baseline, pinning it should be a no-op, not
+a cost) exposed that the squeeze framing's own arithmetic predicts a
+neutral result in that case, not the measured cost. The real
+mechanism is fragmentation: locking 133 scattered islands breaks the
+kernel's normal sequential readahead for the surrounding, non-pinned
+regions, forcing smaller, more frequent reads around every island.
+At a small pin size this fragmentation cost is paid almost
+everywhere in the file for very little real protection benefit,
+since that content was not at real risk of eviction. At a large pin
+size there is little unpinned file left to fragment, so the cost
+shrinks while the protection benefit grows. Not yet independently
+confirmed with a controlled test (pin an equal amount of the same
+tensors arranged to be more contiguous and compare). Worth doing
+before relying on this for the kernel mechanism's own group-size
+design.
+
+2026-10-29 process_madvise(MADV_PAGEOUT) and process_madvise(MADV_
+WILLNEED) both confirmed to work for real, against a separate, live
+llama-completion process, before building 3.S4 around them.
+Reason: this was the single open risk flagged for 3.S4 in the open
+items list, whether process_madvise actually moves real numbers, and
+matches a gotcha Yousef's keepdrop.py notes already flagged (MADV_
+DONTNEED on a shared file mapping only clears page table entries, it
+does not free the page from the cache). Built a standalone probe
+(controller/madvise_probe.c) that mmaps the model file itself to
+check residency with mincore(), separately from the target process,
+then calls process_madvise against the live target's mapping. On a
+1 MiB range of token_embd (the hottest tensor, reused every token)
+on a real running TinyLlama decode: 257/257 pages resident before,
+65/257 after MADV_PAGEOUT, 103/257 after MADV_WILLNEED right after.
+Neither reached 0% or 100%, read as real contention from the model's
+own 6 decode threads continuing to touch this tensor throughout the
+test, not a failure of either call. Confirms the mechanism 3.S4's
+design depends on.
+
+2026-10-29 recorder gets a --live-flush flag (LIVE_FLUSH=1 in
+runner/record_run.sh), off by default.
+Reason: per_token.csv's BufWriter only hits disk every ~160 rows in
+practice, confirmed directly (271 lines present after 46s of a run
+tailing it found zero new rows in). A live watcher tailing the file
+for token boundaries needs every row to land immediately. An explicit
+flush() per row costs one syscall per token, cheap, but no official
+run's speed number should carry that cost by default, hence the flag
+instead of making it the only behavior.
+
+2026-10-29 controller/dropbehind_watcher.c: the per_token.csv row a
+watcher reads reports a token that has already finished, so its own
+timestamp_ns is already stale by about one token's latency by the
+time the row is seen. Using it directly as "token start" put every
+position estimate near the end of the tensor order, confirmed
+directly: the first real run only ever acted on output_norm.weight
+and output.weight, never anything else, across 25 straight token
+boundaries.
+Reason: the recorder only writes a per_token row on TOKEN_END
+(matches recorder/recorder/src/main.rs), by design, since that is
+when it knows the token's latency. Fixed by using the watcher's own
+clock reading at the moment it observes the new row as "the next
+token is starting now" instead of trusting the row's own stale
+value. Confirmed fixed: a second run walked the full order (token_
+embd through blk.21 to output.weight) once per token boundary,
+resetting cleanly each time, matching controller/pin_list_
+tinyllama.csv's real order. Run with --keep-mib 0 (nothing pinned),
+so the ~0.5 to 0.65s token time seen is the watcher fighting the
+model's own near-term reuse, not yet a result to compare against
+anything.
+
+2026-10-29 controller/dropbehind_watcher.c gets a --margin-mib option
+(default 8), real pinning plus the watcher measured at the 450 MiB
+cap, 381 MiB pinned, two reps: 4.24 and 4.28 tok/s.
+Reason: a real run with pinning and the watcher together found the
+boundary tensor (blk.13.ffn_gate.weight, cum_mib 380.691 against a
+381 MiB pin budget) failing MADV_PAGEOUT with EINVAL on every single
+token, 304 times across 120 tokens, confirmed by isolating real
+madvise failures from the watcher's own informational lines (token
+boundary markers were being miscounted as errors too, a separate bug
+in the counting, not the watcher). The pin patch accumulates tensors
+until their running total crosses the requested budget, stopping on
+whatever tensor does that, not on a clean MiB boundary between
+tensors, so a tensor just under the requested keep_mib can still be
+the one actually locked. margin_mib skips anything within that fuzzy
+band instead of trying to replicate the patch's exact stopping
+tensor. Both reps ran before this fix landed. 4.24 and 4.28 are both
+above pinning alone at the same 381 MiB (3.83 and 4.13 on two
+separate runs, real spread already present without the watcher),
+above the official 75% pin point (338 MiB, 3.74 tok/s), and close to
+Yousef's keepdrop.py prediction for this exact setting (4.4 tok/s).
+Two reps only, not the project's 3-rep standard, and not yet
+re-verified with the margin fix in place, before this goes in any
+results table.
+
+2026-10-29 Correction to the entry above: 4.24 and 4.28 both predate
+the margin_mib fix (they still carried the 381 MiB boundary tensor's
+EINVAL, not yet understood as a mlock-budget edge case at the time),
+and their raw run folders were deleted by an rm -rf run between that
+entry and this one, before they were committed. They are not a valid
+matched set with a margin_mib-fixed run and are not relied on below.
+3.S4 official, TinyLlama, 450 MiB cap, 381 MiB pinned, with the
+margin_mib fix, 3 reps: 4.31, 4.21, 4.32 tok/s (mean 4.28), 30,943 /
+30,801 / 30,877 MiB read (mean 257.3 MiB/token). Pin-alone at the
+same 381 MiB budget, no watcher (the pin381mib_r1 run, the watcher
+failed to attach on that one, so it stands as a clean pin-only
+control): 4.05 tok/s, 32,286 MiB read (269.1 MiB/token). The watcher
+adds a real, consistent margin on top of pinning alone at the same
+budget, on top of the official 75% pin point from 3.S2 (338 MiB,
+3.74 tok/s), on top of the unpinned baseline (2.42 tok/s).
+Reason: one separate, unexplained rough edge found and left open
+rather than chased further, present in all three reps: output_norm.
+weight (8 KiB, file offset 668,779,904, far from the pin boundary)
+fails MADV_PAGEOUT with EINVAL on every token, while every other
+tensor of the same size succeeds throughout the same runs. Checked
+the address math directly, it page-aligns to a clean, valid 3-page
+range, nothing degenerate. Root cause not identified. Judged not
+worth further investigation: 8 KiB out of a 636 MiB order, and real
+tok/s stayed tight (4.21 to 4.32) across all three reps despite it
+happening every time in every one, real evidence it is cosmetic, not
+load-bearing.
+
+2026-10-29 3.S4 official, the watcher alone, nothing pinned (pin_mib
+0), TinyLlama, 450 MiB cap, 3 reps: 3.56, 3.49, 3.51 tok/s (mean
+3.52), 33,180 / 33,081 / 33,798 MiB read (mean 277.9 MiB/token).
+Reason: isolates what drop-behind/fetch-ahead contributes on its
+own, with no static locking at all. 3.52 tok/s is 45% faster than
+the unpinned baseline (2.42) with zero pinning involved, close to
+but a little under the official 75% pin point alone (338 MiB, 3.74
+tok/s). Combined with pinning (the 381 MiB entry above, 4.28 tok/s),
+the two together clearly beat either alone. A new, different failure
+mode here, not the margin or output_norm.weight ones: 6 real
+"Cannot allocate memory" failures per run (out of over 17,000 calls),
+always early in the order (blk.0.* tensors), consistent across all
+three reps. Read as the kernel refusing a WILLNEED prefetch when the
+cgroup's memory.max is already fully used at that instant, plausible
+since nothing is pinned here so the whole 450 MiB cap is genuinely in
+play at once, unlike the pinned runs. Rare enough (about 1 in 20
+tokens) and consistent across reps to treat as a real, minor, expected
+cost of managing the cache with no static floor, not a bug.
+
+2026-10-30 controller/dropbehind_watcher.c gets --adaptive: ahead_mib
+grows on a real stall, shrinks after a streak of ordinary tokens,
+instead of staying fixed. First version compared each token's latency
+against the single fastest token ever seen, 10% tolerance. Broken in
+practice: ordinary jitter alone exceeds 10%, so it kept misreading
+noise as stalls and grew all the way to its 64 MiB cap, a real
+instance of the same bufferbloat failure TCP's own congestion control
+is built to avoid, confirmed on a 381 MiB pin run that grew to 51.84
+MiB and came back slightly slower (4.19 tok/s) than the fixed 1 MiB
+version. Fixed by comparing against a smoothed recent average instead
+of one easily-beaten outlier, and widening the tolerance to 30%.
+Re-tested, same 381 MiB pin: settled near the floor (0.25 MiB) and
+matched or beat the fixed version (4.33 tok/s). Separately confirmed
+the opposite danger on pin_mib 0 (nothing pinned): grew to the 64 MiB
+cap on real, sustained stalls this time, not noise, and made things
+measurably worse (3.09 tok/s, 328 MiB/token, against 3.52 and 278 for
+the fixed 1 MiB case), because with nothing permanently protected the
+buffer itself competes for the same unprotected cache space and some
+of what it prefetches gets evicted before use. Real lesson, not yet
+fixed: the buffer's maximum needs to scale with the actual unpinned
+budget (cap minus keep_mib), not a fixed cap regardless of context.
+
+2026-10-30 controller/dropbehind_watcher.c: position now comes from
+the recorder's own live BYTES_SINCE_START counter (pinned at
+/sys/fs/bpf/pinwheel_bytes_<pid>, recorder/recorder/src/main.rs),
+read via BPF_MAP_LOOKUP_ELEM, not from a time-based guess. --token-
+time-s is gone, no longer needed anywhere.
+Reason: the time-based guess (elapsed since token start, divided by
+an assumed token duration) drifts whenever the real token is slower
+than assumed, which is exactly when a wrong guess costs the most. The
+counter is the same one already behind per_token.csv's bytes_read
+column, 0% measured overhead, just exposed continuously instead of
+only once per token. It only increases on a real page add, so it
+never moves while inside the pinned region, those pages are already
+resident. Position is tracked against a second cumulative table built
+over only the tensors this watcher actually manages
+(build_managed_cum_mib), not the full order. Re-tested, 381 MiB
+pinned, adaptive on: 4.38 tok/s, the best result so far. One
+widened version of the already-known output_norm.weight EINVAL
+rough edge: now 4 tensors near the very end of the order fail
+MADV_PAGEOUT a few times per token instead of 1, read as the live
+counter arriving in real bursts rather than a smooth trickle,
+occasionally revisiting the same boundary twice in one token. Same
+conclusion as before: cosmetic, does not affect the measured result.
+
+2026-10-30 This disk's real throughput depends heavily on how many
+reads are in flight at once, confirmed with controller/disk_bench.c
+on the real TinyLlama file, caches dropped before each point: 1,178
+MiB/s at 1 thread (close to the 1,300 MiB/s assumed throughout
+section 6 of thesis-master-plan.md, measured under ordinary
+single-stream mmap readahead), climbing to 2,299 MiB/s at 32 threads,
+flattening by 64.
+Reason: NVMe drives are commonly rated well above what a single
+request stream can pull from them, worth checking directly rather
+than trusting one single-stream measurement as "the" disk speed.
+Confirmed real here: parallel reads nearly double the achievable
+throughput on the exact same hardware. Recomputing the 450 MiB cap's
+speed limit with the real parallel number: 186 MiB / 2,299 MiB/s =
+0.081s/token, about 12.4 tok/s, against the 7.0 tok/s ceiling the
+single-stream assumption implied. The watcher does not yet exploit
+this: it issues one MADV_WILLNEED at a time, closer to the 1-thread
+case than the 32-thread one. Next: redesign the fetch-ahead side to
+keep several prefetch requests for different upcoming tensors
+in flight at once, not serialized.
+
+2026-10-30 Redesigned controller/dropbehind_watcher.c's fetch-ahead
+side around that finding: --fetch-threads worker threads (default 16),
+each staggered to its own point inside the ahead_mib window, each
+independently calling process_madvise(MADV_WILLNEED) for a different
+upcoming tensor, to try to capture the 1,178 to 2,299 MiB/s concurrency
+gain disk_bench measured. Confirmed working as designed: with 381 MiB
+pinned, ahead_mib 24, 8 threads, the log shows 69 distinct tensors
+fetched by name, spread realistically across all 8 thread slots, not
+collisions on one or two.
+Result: no real gain. 8 threads/24 MiB: 4.42 tok/s. Pushed hard, 32
+threads/64 MiB (the full spare budget, one diagnostic run only): 4.31
+tok/s, slightly worse. Effective aggregate read rate in both cases,
+1,118 and 1,089 MiB/s, sits in the same range as the plain serial
+baseline (1,137 MiB/s, the 4.38 tok/s run above), not anywhere near
+the 2,299 MiB/s multi-stream number. More threads and a wider window
+moved nothing.
+Reason, best explanation: disk_bench's parallelism came from
+independent file descriptors each doing their own pread() on disjoint
+regions. This watcher's threads all call process_madvise() against
+the same shared mmap of the same target process, and whatever that
+path does internally (readahead state tied to the file, page-cache
+insertion, or something else not confirmed by tracing) does not appear
+to dispatch genuinely concurrent block I/O the way separate pread()
+calls do, regardless of how many calling threads issue it. Not
+dug into with strace or kernel source, this is an inference from the
+measured numbers, not a confirmed root cause.
+Next: a page a model mmaps and a page read via pread() on the same
+file share the same page cache (per inode, not per access method), so
+the watcher could warm the cache ahead of time with its own pread()
+calls on its own file descriptor, discarding the bytes, instead of
+process_madvise(MADV_WILLNEED), reusing the exact mechanism disk_bench
+already confirmed scales. Pageout still needs process_madvise(MADV_
+PAGEOUT) against the target process, pread() cannot evict someone
+else's resident pages.
+
+2026-10-30 Built the pread()-based fetch-ahead from that idea. Worked,
+dramatically: 381 MiB pinned, ahead_mib 24, 8 fetch threads, 6.34 to
+6.55 tok/s, major_faults down to 65 to 71 thousand from 230 to 330
+thousand. Did not trust it: the watcher runs under plain sudo, not the
+model's own `systemd-run --scope -p MemoryMax=450M`, and cgroup v2
+charges a page to whichever cgroup faults it in first. If the watcher's
+own pread() got there first, those pages would be charged to its own
+unlimited cgroup, not the model's capped one, letting the model read
+them for free without the cap ever seeing them. Separately, each fetch
+thread's own scratch buffer was sized to this model's largest tensor
+(51 MiB, output.weight), so 8 threads held close to 400 MiB of the
+watcher's own heap, real memory outside the cap regardless of the page-
+cache question.
+Confirmed, not just suspected: moved the watcher's real pid into the
+model's own cgroup (cgroup.procs, runner/dropbehind_run.sh) so every
+byte it touches from that point counts against the same limit, same
+381 MiB pin, same 24 MiB window, 8 threads. Immediate OOM kill, exit
+code 137, cgroup_peak_mib hit 450 exactly, major_faults only 160 before
+it died. The earlier result was real speed, bought by quietly using
+more than the stated 450 MiB, not a legitimate win within it.
+Reason the margin is this tight: 381 MiB pin (locked, cannot be
+reclaimed) plus the watcher's own scratch heap (then 8 x 4 MiB = 32
+MiB, also unreclaimable, no swap, MemorySwapMax=0) plus the 8 MiB
+margin_mib band that can never be dropped leaves roughly 450 - 381 - 32
+- 8 = 29 MiB of real headroom for the actual dynamic working set, and
+the model's own non-weight runtime memory (KV cache, activations) was
+already drawing on whatever spare the cap had in every prior pin-only
+result too, just never tight enough before to notice. A 24 MiB fetch-
+ahead window on top of that had nowhere to fit.
+Fixed two things: fetch_worker now reads each tensor in fixed 1 MiB
+chunks instead of one malloc sized to the whole tensor (FETCH_CHUNK_
+BYTES, controller/dropbehind_watcher.c), bounding the watcher's own
+heap to fetch_threads MiB regardless of tensor size. dropbehind_run.sh
+now moves the watcher's real pid into the model's cgroup right after
+finding it, logging watcher_cgroup_colocated and cgroup_peak_mib (the
+cgroup's own memory.peak, ground truth for whether the combined
+footprint ever exceeded the cap) into run_card.txt so this cannot go
+unnoticed again. Re-tested with these fixes, deliberately conservative: ahead_mib 8,
+4 fetch threads (4 MiB watcher heap this time, not 32). Survived,
+exit code 0, but cgroup_peak_mib still landed exactly on 450, and the
+honest result is worse than doing nothing extra at all: 3.44 tok/s
+against the 4.38 plain baseline, total_read_mib 43,099 over 120
+tokens, 359 MiB/token, nearly double the 186 MiB/token theoretical
+minimum and well above the plain baseline's own ~258 MiB/token.
+Reason: the same failure already logged for pin_mib 0, an unprotected
+buffer competing with itself for cache space, just appearing here too
+now that the watcher's own memory genuinely shares the same tight
+budget as everything else. With 381 MiB locked and only tens of MiB of
+real spare left for both the model's own runtime overhead and any
+prefetch window, there is not enough room for the two to coexist
+without one evicting the other's pages before they get used, both
+sides end up re-reading the same bytes. Conclusion: parallel pread()-
+based fetch-ahead does not help at this pin level once properly
+budget-constrained, the margin is too thin for it to pay for itself.
+Tested both remaining angles. A thinner window at the same 381 MiB
+pin (4 MiB, 2 threads): 3.65 tok/s, slightly better than the 8 MiB/4
+thread attempt (3.44) but still worse than the 4.38 plain baseline,
+creeping toward it as the window shrinks toward zero, not past it, the
+signature of a mechanism with nowhere to actually help, not a tuning
+problem. A looser pin (300 MiB, 150 MiB of nominal spare instead of
+69, its own plain baseline first: 3.38 tok/s, 41,585 MiB read, 346
+MiB/token) with a correspondingly wider window (32 MiB, 4 threads):
+worse still, 2.75 tok/s, total_read_mib 52,337, 436 MiB/token,
+cgroup_peak_mib pinned at 450 again.
+Three honest, budget-correct tests now, two pin levels, all worse than
+doing nothing extra. Likely mechanism: once the watcher pushes the
+cgroup to its ceiling, the kernel's own reclaim, not this watcher's own
+MADV_PAGEOUT, starts evicting pages under pressure by plain LRU, with
+no idea which pages the watcher still intends to use, and can evict
+someth

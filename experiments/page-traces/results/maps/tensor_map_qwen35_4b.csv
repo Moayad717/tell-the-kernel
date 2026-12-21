@@ -1,0 +1,427 @@
+model,tensor,layer,file_offset,length,dtype,shape
+Qwen3.5-4B-Q4_K_M.gguf,output_norm.weight,,10968224,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,token_embd.weight,,10978464,521472000,Q6_K,2560 248320
+Qwen3.5-4B-Q4_K_M.gguf,blk.0.attn_gate.weight,0,532450464,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.0.attn_norm.weight,0,538348704,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.0.attn_qkv.weight,0,538358944,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.0.ffn_down.weight,0,552776864,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.0.ffn_gate.weight,0,572130464,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.0.ffn_up.weight,0,585401504,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.0.post_attention_norm.weight,0,598672544,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.0.ssm_a,0,598682784,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.0.ssm_alpha.weight,0,598682912,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.0.ssm_beta.weight,0,598769952,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.0.ssm_conv1d.weight,0,598856992,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.0.ssm_dt.bias,0,598988064,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.0.ssm_norm.weight,0,598988192,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.0.ssm_out.weight,0,598988704,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.1.attn_gate.weight,1,606197664,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.1.attn_norm.weight,1,612095904,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.1.attn_qkv.weight,1,612106144,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.1.ffn_down.weight,1,626524064,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.1.ffn_gate.weight,1,645877664,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.1.ffn_up.weight,1,659148704,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.1.post_attention_norm.weight,1,672419744,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.1.ssm_a,1,672429984,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.1.ssm_alpha.weight,1,672430112,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.1.ssm_beta.weight,1,672517152,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.1.ssm_conv1d.weight,1,672604192,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.1.ssm_dt.bias,1,672735264,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.1.ssm_norm.weight,1,672735392,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.1.ssm_out.weight,1,672735904,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.2.attn_gate.weight,2,679944864,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.2.attn_norm.weight,2,685843104,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.2.attn_qkv.weight,2,685853344,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.2.ffn_down.weight,2,700271264,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.2.ffn_gate.weight,2,719624864,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.2.ffn_up.weight,2,732895904,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.2.post_attention_norm.weight,2,746166944,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.2.ssm_a,2,746177184,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.2.ssm_alpha.weight,2,746177312,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.2.ssm_beta.weight,2,746264352,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.2.ssm_conv1d.weight,2,746351392,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.2.ssm_dt.bias,2,746482464,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.2.ssm_norm.weight,2,746482592,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.2.ssm_out.weight,2,746483104,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.3.attn_k.weight,3,753692064,1474560,Q4_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.3.attn_k_norm.weight,3,755166624,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.3.attn_norm.weight,3,755167648,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.3.attn_output.weight,3,755177888,5898240,Q4_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.3.attn_q.weight,3,761076128,11796480,Q4_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.3.attn_q_norm.weight,3,772872608,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.3.attn_v.weight,3,772873632,2150400,Q6_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.3.ffn_down.weight,3,775024032,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.3.ffn_gate.weight,3,794377632,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.3.ffn_up.weight,3,807648672,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.3.post_attention_norm.weight,3,820919712,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.4.attn_gate.weight,4,820929952,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.4.attn_norm.weight,4,826828192,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.4.attn_qkv.weight,4,826838432,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.4.ffn_down.weight,4,841256352,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.4.ffn_gate.weight,4,854527392,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.4.ffn_up.weight,4,867798432,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.4.post_attention_norm.weight,4,881069472,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.4.ssm_a,4,881079712,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.4.ssm_alpha.weight,4,881079840,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.4.ssm_beta.weight,4,881166880,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.4.ssm_conv1d.weight,4,881253920,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.4.ssm_dt.bias,4,881384992,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.4.ssm_norm.weight,4,881385120,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.4.ssm_out.weight,4,881385632,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.5.attn_gate.weight,5,888594592,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.5.attn_norm.weight,5,894492832,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.5.attn_qkv.weight,5,894503072,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.5.ffn_down.weight,5,908920992,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.5.ffn_gate.weight,5,922192032,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.5.ffn_up.weight,5,935463072,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.5.post_attention_norm.weight,5,948734112,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.5.ssm_a,5,948744352,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.5.ssm_alpha.weight,5,948744480,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.5.ssm_beta.weight,5,948831520,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.5.ssm_conv1d.weight,5,948918560,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.5.ssm_dt.bias,5,949049632,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.5.ssm_norm.weight,5,949049760,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.5.ssm_out.weight,5,949050272,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.6.attn_gate.weight,6,956259232,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.6.attn_norm.weight,6,962157472,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.6.attn_qkv.weight,6,962167712,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.6.ffn_down.weight,6,976585632,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.6.ffn_gate.weight,6,995939232,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.6.ffn_up.weight,6,1009210272,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.6.post_attention_norm.weight,6,1022481312,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.6.ssm_a,6,1022491552,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.6.ssm_alpha.weight,6,1022491680,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.6.ssm_beta.weight,6,1022578720,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.6.ssm_conv1d.weight,6,1022665760,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.6.ssm_dt.bias,6,1022796832,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.6.ssm_norm.weight,6,1022796960,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.6.ssm_out.weight,6,1022797472,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.7.attn_k.weight,7,1030006432,1474560,Q4_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.7.attn_k_norm.weight,7,1031480992,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.7.attn_norm.weight,7,1031482016,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.7.attn_output.weight,7,1031492256,5898240,Q4_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.7.attn_q.weight,7,1037390496,11796480,Q4_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.7.attn_q_norm.weight,7,1049186976,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.7.attn_v.weight,7,1049188000,2150400,Q6_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.7.ffn_down.weight,7,1051338400,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.7.ffn_gate.weight,7,1064609440,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.7.ffn_up.weight,7,1077880480,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.7.post_attention_norm.weight,7,1091151520,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.8.attn_gate.weight,8,1091161760,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.8.attn_norm.weight,8,1097060000,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.8.attn_qkv.weight,8,1097070240,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.8.ffn_down.weight,8,1111488160,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.8.ffn_gate.weight,8,1124759200,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.8.ffn_up.weight,8,1138030240,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.8.post_attention_norm.weight,8,1151301280,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.8.ssm_a,8,1151311520,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.8.ssm_alpha.weight,8,1151311648,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.8.ssm_beta.weight,8,1151398688,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.8.ssm_conv1d.weight,8,1151485728,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.8.ssm_dt.bias,8,1151616800,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.8.ssm_norm.weight,8,1151616928,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.8.ssm_out.weight,8,1151617440,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.9.attn_gate.weight,9,1158826400,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.9.attn_norm.weight,9,1164724640,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.9.attn_qkv.weight,9,1164734880,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.9.ffn_down.weight,9,1179152800,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.9.ffn_gate.weight,9,1198506400,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.9.ffn_up.weight,9,1211777440,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.9.post_attention_norm.weight,9,1225048480,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.9.ssm_a,9,1225058720,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.9.ssm_alpha.weight,9,1225058848,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.9.ssm_beta.weight,9,1225145888,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.9.ssm_conv1d.weight,9,1225232928,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.9.ssm_dt.bias,9,1225364000,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.9.ssm_norm.weight,9,1225364128,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.9.ssm_out.weight,9,1225364640,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.10.attn_gate.weight,10,1232573600,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.10.attn_norm.weight,10,1238471840,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.10.attn_qkv.weight,10,1238482080,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.10.ffn_down.weight,10,1252900000,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.10.ffn_gate.weight,10,1266171040,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.10.ffn_up.weight,10,1279442080,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.10.post_attention_norm.weight,10,1292713120,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.10.ssm_a,10,1292723360,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.10.ssm_alpha.weight,10,1292723488,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.10.ssm_beta.weight,10,1292810528,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.10.ssm_conv1d.weight,10,1292897568,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.10.ssm_dt.bias,10,1293028640,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.10.ssm_norm.weight,10,1293028768,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.10.ssm_out.weight,10,1293029280,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.11.attn_k.weight,11,1300238240,1474560,Q4_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.11.attn_k_norm.weight,11,1301712800,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.11.attn_norm.weight,11,1301713824,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.11.attn_output.weight,11,1301724064,5898240,Q4_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.11.attn_q.weight,11,1307622304,11796480,Q4_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.11.attn_q_norm.weight,11,1319418784,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.11.attn_v.weight,11,1319419808,2150400,Q6_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.11.ffn_down.weight,11,1321570208,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.11.ffn_gate.weight,11,1334841248,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.11.ffn_up.weight,11,1348112288,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.11.post_attention_norm.weight,11,1361383328,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.12.attn_gate.weight,12,1361393568,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.12.attn_norm.weight,12,1367291808,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.12.attn_qkv.weight,12,1367302048,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.12.ffn_down.weight,12,1381719968,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.12.ffn_gate.weight,12,1401073568,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.12.ffn_up.weight,12,1414344608,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.12.post_attention_norm.weight,12,1427615648,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.12.ssm_a,12,1427625888,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.12.ssm_alpha.weight,12,1427626016,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.12.ssm_beta.weight,12,1427713056,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.12.ssm_conv1d.weight,12,1427800096,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.12.ssm_dt.bias,12,1427931168,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.12.ssm_norm.weight,12,1427931296,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.12.ssm_out.weight,12,1427931808,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.13.attn_gate.weight,13,1435140768,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.13.attn_norm.weight,13,1441039008,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.13.attn_qkv.weight,13,1441049248,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.13.ffn_down.weight,13,1455467168,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.13.ffn_gate.weight,13,1468738208,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.13.ffn_up.weight,13,1482009248,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.13.post_attention_norm.weight,13,1495280288,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.13.ssm_a,13,1495290528,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.13.ssm_alpha.weight,13,1495290656,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.13.ssm_beta.weight,13,1495377696,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.13.ssm_conv1d.weight,13,1495464736,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.13.ssm_dt.bias,13,1495595808,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.13.ssm_norm.weight,13,1495595936,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.13.ssm_out.weight,13,1495596448,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.14.attn_gate.weight,14,1502805408,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.14.attn_norm.weight,14,1508703648,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.14.attn_qkv.weight,14,1508713888,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.14.ffn_down.weight,14,1523131808,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.14.ffn_gate.weight,14,1536402848,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.14.ffn_up.weight,14,1549673888,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.14.post_attention_norm.weight,14,1562944928,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.14.ssm_a,14,1562955168,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.14.ssm_alpha.weight,14,1562955296,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.14.ssm_beta.weight,14,1563042336,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.14.ssm_conv1d.weight,14,1563129376,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.14.ssm_dt.bias,14,1563260448,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.14.ssm_norm.weight,14,1563260576,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.14.ssm_out.weight,14,1563261088,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.15.attn_k.weight,15,1570470048,1474560,Q4_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.15.attn_k_norm.weight,15,1571944608,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.15.attn_norm.weight,15,1571945632,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.15.attn_output.weight,15,1571955872,5898240,Q4_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.15.attn_q.weight,15,1577854112,11796480,Q4_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.15.attn_q_norm.weight,15,1589650592,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.15.attn_v.weight,15,1589651616,2150400,Q6_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.15.ffn_down.weight,15,1591802016,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.15.ffn_gate.weight,15,1611155616,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.15.ffn_up.weight,15,1624426656,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.15.post_attention_norm.weight,15,1637697696,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.16.attn_gate.weight,16,1637707936,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.16.attn_norm.weight,16,1643606176,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.16.attn_qkv.weight,16,1643616416,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.16.ffn_down.weight,16,1658034336,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.16.ffn_gate.weight,16,1671305376,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.16.ffn_up.weight,16,1684576416,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.16.post_attention_norm.weight,16,1697847456,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.16.ssm_a,16,1697857696,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.16.ssm_alpha.weight,16,1697857824,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.16.ssm_beta.weight,16,1697944864,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.16.ssm_conv1d.weight,16,1698031904,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.16.ssm_dt.bias,16,1698162976,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.16.ssm_norm.weight,16,1698163104,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.16.ssm_out.weight,16,1698163616,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.17.attn_gate.weight,17,1705372576,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.17.attn_norm.weight,17,1711270816,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.17.attn_qkv.weight,17,1711281056,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.17.ffn_down.weight,17,1725698976,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.17.ffn_gate.weight,17,1738970016,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.17.ffn_up.weight,17,1752241056,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.17.post_attention_norm.weight,17,1765512096,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.17.ssm_a,17,1765522336,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.17.ssm_alpha.weight,17,1765522464,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.17.ssm_beta.weight,17,1765609504,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.17.ssm_conv1d.weight,17,1765696544,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.17.ssm_dt.bias,17,1765827616,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.17.ssm_norm.weight,17,1765827744,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.17.ssm_out.weight,17,1765828256,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.18.attn_gate.weight,18,1773037216,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.18.attn_norm.weight,18,1778935456,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.18.attn_qkv.weight,18,1778945696,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.18.ffn_down.weight,18,1793363616,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.18.ffn_gate.weight,18,1812717216,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.18.ffn_up.weight,18,1825988256,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.18.post_attention_norm.weight,18,1839259296,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.18.ssm_a,18,1839269536,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.18.ssm_alpha.weight,18,1839269664,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.18.ssm_beta.weight,18,1839356704,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.18.ssm_conv1d.weight,18,1839443744,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.18.ssm_dt.bias,18,1839574816,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.18.ssm_norm.weight,18,1839574944,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.18.ssm_out.weight,18,1839575456,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.19.attn_k.weight,19,1846784416,1474560,Q4_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.19.attn_k_norm.weight,19,1848258976,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.19.attn_norm.weight,19,1848260000,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.19.attn_output.weight,19,1848270240,5898240,Q4_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.19.attn_q.weight,19,1854168480,11796480,Q4_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.19.attn_q_norm.weight,19,1865964960,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.19.attn_v.weight,19,1865965984,1474560,Q4_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.19.ffn_down.weight,19,1867440544,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.19.ffn_gate.weight,19,1880711584,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.19.ffn_up.weight,19,1893982624,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.19.post_attention_norm.weight,19,1907253664,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.20.attn_gate.weight,20,1907263904,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.20.attn_norm.weight,20,1913162144,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.20.attn_qkv.weight,20,1913172384,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.20.ffn_down.weight,20,1927590304,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.20.ffn_gate.weight,20,1940861344,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.20.ffn_up.weight,20,1954132384,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.20.post_attention_norm.weight,20,1967403424,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.20.ssm_a,20,1967413664,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.20.ssm_alpha.weight,20,1967413792,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.20.ssm_beta.weight,20,1967500832,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.20.ssm_conv1d.weight,20,1967587872,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.20.ssm_dt.bias,20,1967718944,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.20.ssm_norm.weight,20,1967719072,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.20.ssm_out.weight,20,1967719584,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.21.attn_gate.weight,21,1974928544,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.21.attn_norm.weight,21,1980826784,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.21.attn_qkv.weight,21,1980837024,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.21.ffn_down.weight,21,1995254944,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.21.ffn_gate.weight,21,2014608544,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.21.ffn_up.weight,21,2027879584,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.21.post_attention_norm.weight,21,2041150624,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.21.ssm_a,21,2041160864,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.21.ssm_alpha.weight,21,2041160992,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.21.ssm_beta.weight,21,2041248032,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.21.ssm_conv1d.weight,21,2041335072,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.21.ssm_dt.bias,21,2041466144,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.21.ssm_norm.weight,21,2041466272,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.21.ssm_out.weight,21,2041466784,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.22.attn_gate.weight,22,2048675744,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.22.attn_norm.weight,22,2054573984,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.22.attn_qkv.weight,22,2054584224,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.22.ffn_down.weight,22,2069002144,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.22.ffn_gate.weight,22,2082273184,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.22.ffn_up.weight,22,2095544224,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.22.post_attention_norm.weight,22,2108815264,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.22.ssm_a,22,2108825504,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.22.ssm_alpha.weight,22,2108825632,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.22.ssm_beta.weight,22,2108912672,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.22.ssm_conv1d.weight,22,2108999712,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.22.ssm_dt.bias,22,2109130784,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.22.ssm_norm.weight,22,2109130912,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.22.ssm_out.weight,22,2109131424,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.23.attn_k.weight,23,2116340384,1474560,Q4_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.23.attn_k_norm.weight,23,2117814944,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.23.attn_norm.weight,23,2117815968,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.23.attn_output.weight,23,2117826208,5898240,Q4_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.23.attn_q.weight,23,2123724448,11796480,Q4_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.23.attn_q_norm.weight,23,2135520928,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.23.attn_v.weight,23,2135521952,1474560,Q4_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.23.ffn_down.weight,23,2136996512,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.23.ffn_gate.weight,23,2150267552,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.23.ffn_up.weight,23,2163538592,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.23.post_attention_norm.weight,23,2176809632,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.24.attn_gate.weight,24,2176819872,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.24.attn_norm.weight,24,2182718112,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.24.attn_qkv.weight,24,2182728352,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.24.ffn_down.weight,24,2197146272,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.24.ffn_gate.weight,24,2216499872,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.24.ffn_up.weight,24,2229770912,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.24.post_attention_norm.weight,24,2243041952,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.24.ssm_a,24,2243052192,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.24.ssm_alpha.weight,24,2243052320,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.24.ssm_beta.weight,24,2243139360,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.24.ssm_conv1d.weight,24,2243226400,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.24.ssm_dt.bias,24,2243357472,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.24.ssm_norm.weight,24,2243357600,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.24.ssm_out.weight,24,2243358112,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.25.attn_gate.weight,25,2250567072,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.25.attn_norm.weight,25,2256465312,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.25.attn_qkv.weight,25,2256475552,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.25.ffn_down.weight,25,2270893472,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.25.ffn_gate.weight,25,2284164512,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.25.ffn_up.weight,25,2297435552,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.25.post_attention_norm.weight,25,2310706592,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.25.ssm_a,25,2310716832,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.25.ssm_alpha.weight,25,2310716960,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.25.ssm_beta.weight,25,2310804000,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.25.ssm_conv1d.weight,25,2310891040,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.25.ssm_dt.bias,25,2311022112,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.25.ssm_norm.weight,25,2311022240,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.25.ssm_out.weight,25,2311022752,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.26.attn_gate.weight,26,2318231712,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.26.attn_norm.weight,26,2324129952,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.26.attn_qkv.weight,26,2324140192,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.26.ffn_down.weight,26,2338558112,13271040,Q4_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.26.ffn_gate.weight,26,2351829152,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.26.ffn_up.weight,26,2365100192,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.26.post_attention_norm.weight,26,2378371232,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.26.ssm_a,26,2378381472,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.26.ssm_alpha.weight,26,2378381600,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.26.ssm_beta.weight,26,2378468640,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.26.ssm_conv1d.weight,26,2378555680,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.26.ssm_dt.bias,26,2378686752,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.26.ssm_norm.weight,26,2378686880,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.26.ssm_out.weight,26,2378687392,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.27.attn_k.weight,27,2385896352,1474560,Q4_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.27.attn_k_norm.weight,27,2387370912,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.27.attn_norm.weight,27,2387371936,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.27.attn_output.weight,27,2387382176,5898240,Q4_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.27.attn_q.weight,27,2393280416,11796480,Q4_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.27.attn_q_norm.weight,27,2405076896,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.27.attn_v.weight,27,2405077920,2150400,Q6_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.27.ffn_down.weight,27,2407228320,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.27.ffn_gate.weight,27,2426581920,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.27.ffn_up.weight,27,2439852960,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.27.post_attention_norm.weight,27,2453124000,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.28.attn_gate.weight,28,2453134240,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.28.attn_norm.weight,28,2459032480,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.28.attn_qkv.weight,28,2459042720,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.28.ffn_down.weight,28,2473460640,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.28.ffn_gate.weight,28,2492814240,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.28.ffn_up.weight,28,2506085280,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.28.post_attention_norm.weight,28,2519356320,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.28.ssm_a,28,2519366560,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.28.ssm_alpha.weight,28,2519366688,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.28.ssm_beta.weight,28,2519453728,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.28.ssm_conv1d.weight,28,2519540768,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.28.ssm_dt.bias,28,2519671840,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.28.ssm_norm.weight,28,2519671968,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.28.ssm_out.weight,28,2519672480,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.29.attn_gate.weight,29,2526881440,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.29.attn_norm.weight,29,2532779680,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.29.attn_qkv.weight,29,2532789920,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.29.ffn_down.weight,29,2547207840,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.29.ffn_gate.weight,29,2566561440,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.29.ffn_up.weight,29,2579832480,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.29.post_attention_norm.weight,29,2593103520,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.29.ssm_a,29,2593113760,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.29.ssm_alpha.weight,29,2593113888,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.29.ssm_beta.weight,29,2593200928,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.29.ssm_conv1d.weight,29,2593287968,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.29.ssm_dt.bias,29,2593419040,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.29.ssm_norm.weight,29,2593419168,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.29.ssm_out.weight,29,2593419680,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.30.attn_gate.weight,30,2600628640,5898240,Q4_K,2560 4096
+Qwen3.5-4B-Q4_K_M.gguf,blk.30.attn_norm.weight,30,2606526880,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.30.attn_qkv.weight,30,2606537120,14417920,Q5_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.30.ffn_down.weight,30,2620955040,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.30.ffn_gate.weight,30,2640308640,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.30.ffn_up.weight,30,2653579680,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.30.post_attention_norm.weight,30,2666850720,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.30.ssm_a,30,2666860960,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.30.ssm_alpha.weight,30,2666861088,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.30.ssm_beta.weight,30,2666948128,87040,Q8_0,2560 32
+Qwen3.5-4B-Q4_K_M.gguf,blk.30.ssm_conv1d.weight,30,2667035168,131072,F32,4 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.30.ssm_dt.bias,30,2667166240,128,F32,32
+Qwen3.5-4B-Q4_K_M.gguf,blk.30.ssm_norm.weight,30,2667166368,512,F32,128
+Qwen3.5-4B-Q4_K_M.gguf,blk.30.ssm_out.weight,30,2667166880,7208960,Q5_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.31.attn_k.weight,31,2674375840,1474560,Q4_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.31.attn_k_norm.weight,31,2675850400,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.31.attn_norm.weight,31,2675851424,10240,F32,2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.31.attn_output.weight,31,2675861664,5898240,Q4_K,4096 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.31.attn_q.weight,31,2681759904,11796480,Q4_K,2560 8192
+Qwen3.5-4B-Q4_K_M.gguf,blk.31.attn_q_norm.weight,31,2693556384,1024,F32,256
+Qwen3.5-4B-Q4_K_M.gguf,blk.31.attn_v.weight,31,2693557408,1474560,Q4_K,2560 1024
+Qwen3.5-4B-Q4_K_M.gguf,blk.31.ffn_down.weight,31,2695031968,19353600,Q6_K,9216 2560
+Qwen3.5-4B-Q4_K_M.gguf,blk.31.ffn_gate.weight,31,2714385568,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.31.ffn_up.weight,31,2727656608,13271040,Q4_K,2560 9216
+Qwen3.5-4B-Q4_K_M.gguf,blk.31.post_attention_norm.weight,31,2740927648,10240,F32,2560

@@ -1,0 +1,26 @@
+0.00.002.971 I llama_completion: llama backend init
+0.00.004.927 I llama_completion: load the model and apply lora adapter, if any
+0.00.626.149 W cmn  common_pin_f: pin: locked 122 ranges, 333.2 MiB (requested 333.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_tinyllama_K.csv
+0.00.646.135 I cmn          init: llama threadpool init, n_threads = 6
+0.00.961.630 I 
+0.00.963.300 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.963.302 I 
+0.00.964.300 I sampler seed: 4294967295
+0.00.964.441 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.00.964.448 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.00.964.449 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 120, n_keep = 1
+0.00.964.449 I 
+ Write a short story about a lighthouse keeper who finds a message in a bottle. The story should be written in the third person and include vivid descriptions of the keepers' surroundings and the message they receive. The message should be a cryptic clue or warning, and the keepers must use their knowledge of the area to decipher it. The story should have a clear beginning, middle, and end, and should explore themes such as isolation, perseverance, and the power of human connection. The writing style should be descriptive and engaging, with a focus on creating a sense of atmosphere and tension. The story should be
+
+0.32.369.588 I common_perf_print:    sampling time =     223.80 ms
+0.32.369.591 I common_perf_print:    samplers time =      70.72 ms /   140 tokens
+0.32.370.189 I common_perf_print:        load time =     885.59 ms
+0.32.370.193 I common_perf_print: prompt eval time =     352.81 ms /    20 tokens (   17.64 ms per token,    56.69 tokens per second)
+0.32.370.194 I common_perf_print:        eval time =   30743.01 ms /   119 runs   (  258.34 ms per token,     3.87 tokens per second)
+0.32.370.195 I common_perf_print:       total time =   31408.83 ms /   139 tokens
+0.32.370.195 I common_perf_print: unaccounted time =      89.20 ms /   0.3 %      (total - sampling - prompt eval - eval) / (total)
+0.32.370.196 I common_perf_print:    graphs reused =        118

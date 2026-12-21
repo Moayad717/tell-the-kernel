@@ -1,0 +1,31 @@
+0.00.003.213 I llama_completion: llama backend init
+0.00.005.245 I llama_completion: load the model and apply lora adapter, if any
+0.04.708.336 I cmn          init: llama threadpool init, n_threads = 6
+0.06.661.129 I 
+0.06.662.825 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.06.662.827 I 
+0.06.663.861 I sampler seed: 4294967295
+0.06.663.998 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.06.664.007 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.06.664.007 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 40, n_keep = 0
+0.06.664.007 I 
+Explain how a hash table works and give a small example in Python.
+
+A hash table is a data structure that stores key‑value pairs and allows fast retrieval of a value given its key.
+
+**How it works**
+
+1. **Hash function** – When
+
+1.41.623.629 I common_perf_print:    sampling time =      68.97 ms
+1.41.623.632 I common_perf_print:    samplers time =      23.16 ms /    55 tokens
+1.41.624.410 I common_perf_print:        load time =    6141.07 ms
+1.41.624.413 I common_perf_print: prompt eval time =    2091.57 ms /    15 tokens (  139.44 ms per token,     7.17 tokens per second)
+1.41.624.414 I common_perf_print:        eval time =   92766.76 ms /    39 runs   ( 2378.63 ms per token,     0.42 tokens per second)
+1.41.624.415 I common_perf_print:       total time =   94963.55 ms /    54 tokens
+1.41.624.415 I common_perf_print: unaccounted time =      36.25 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+1.41.624.415 I common_perf_print:    graphs reused =         38

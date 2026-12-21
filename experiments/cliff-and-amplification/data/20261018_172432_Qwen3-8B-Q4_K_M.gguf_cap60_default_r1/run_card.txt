@@ -1,0 +1,18 @@
+machine: moayad-Dell-G15-5515
+kernel: 7.0.0-38-generic
+llama.cpp version: version: 0.6.0-dev (build 11532, commit 6184e92c5)
+model: /home/moayad/models/Qwen3-8B-Q4_K_M.gguf
+mode: default
+cap: 60
+cap_mib: 4974
+flags: taskset -c 0,2,4,6,8,10 /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/llama-completion -m /home/moayad/models/Qwen3-8B-Q4_K_M.gguf -p Write a detailed history of the printing press and its effects on European society. -n 100 --ignore-eos -no-cnv -t 6 -tb 6 -c 1024 --temp 0 --seed 1
+exit_code: 0
+read_mib: 11318
+n_tokens: 100
+tok_per_s: 0.29
+major_faults: 152429
+mglru_enabled: 0x0007
+nice_requested: 0
+nice: 0
+stress: 1
+stress_cmd: stress-ng --cpu 16 --cpu-method all --quiet

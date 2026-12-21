@@ -1,0 +1,5 @@
+# External build of the pin module against the 7.0.0 tree the real machine's
+# kernel was built from. Used by controller/build_for_real_kernel.sh.
+obj-m := rust_pinwheel_pin.o
+# that tree has the older Rust MiscDevice API (see the top of the module)
+rustflags-y += --cfg pinwheel_old_misc

@@ -1,0 +1,47 @@
+0.00.001.293 I llama_completion: llama backend init
+0.00.002.867 I llama_completion: load the model and apply lora adapter, if any
+0.00.251.866 W cmn  common_pin_f: pin: locked 0 ranges, 0.0 MiB (requested 0.0 MiB) from controller/pin_list_tinyllama.csv
+0.00.251.941 W cmn  common_pin_f: pin: dynamic window of 24.0 MiB enabled past the static set
+0.00.263.445 I cmn          init: llama threadpool init, n_threads = 6
+0.00.264.708 W cmn  pin_dynamic_: pin: dynamic thread sees first position, idx=200 cum_mib=636.18
+0.00.264.712 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=636.18 locked_beyond_static=0
+0.00.293.668 I 
+0.00.293.757 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.293.758 I 
+0.00.294.085 I sampler seed: 4294967295
+0.00.294.117 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.00.294.143 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.00.294.162 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 120, n_keep = 1
+0.00.294.180 I 
+ Write a detailed history of the printing press and its effects on European society. Include information about the invention, the early uses, the development of printing techniques, the rise of printing as a commercial enterprise, and the impact of printing0.00.899.485 W cmn  pin_dynamic_: pin: dynamic idx=172 cum_mib=511.02 locked_beyond_static=2
+0.00.900.576 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=636.18 locked_beyond_static=0
+ on literature, art, and society. Use a formal writing style0.01.113.899 W cmn  pin_dynamic_: pin: dynamic idx=66 cum_mib=212.07 locked_beyond_static=1
+0.01.114.972 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=636.18 locked_beyond_static=0
+ and provide examples and evidence to0.01.213.166 W cmn  pin_dynamic_: pin: dynamic idx=3 cum_mib=37.70 locked_beyond_static=1
+0.01.214.257 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=636.18 locked_beyond_static=0
+ support your arguments. Use proper0.01.325.127 W cmn  pin_dynamic_: pin: stats iterations=1000 sweep_total_ms=0.6 sweep_avg_us=0.6 lock_syscalls=8 lock_total_ms=0.1 entries_locked=22 unlock_syscalls=4 unlock_total_ms=0.1
+ citation and referencing practices to0.01.409.688 W cmn  pin_dynamic_: pin: dynamic idx=3 cum_mib=37.70 locked_beyond_static=1
+0.01.410.782 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=636.18 locked_beyond_static=0
+ ensure your work is properly credited. Your essay should be at least 1000.01.728.552 W cmn  pin_dynamic_: pin: dynamic idx=188 cum_mib=552.23 locked_beyond_static=3
+0.01.729.628 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=636.18 locked_beyond_static=0
+0 words in length and include0.01.839.443 W cmn  pin_dynamic_: pin: dynamic idx=138 cum_mib=413.06 locked_beyond_static=1
+0.01.840.521 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=636.18 locked_beyond_static=0
+ at least0.01.875.375 W cmn  pin_dynamic_: pin: dynamic idx=115 cum_mib=348.03 locked_beyond_static=1
+0.01.876.451 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=636.18 locked_beyond_static=0
+ 10 sources.0.01.967.275 W cmn  pin_dynamic_: pin: dynamic idx=32 cum_mib=117.08 locked_beyond_static=2
+0.01.968.356 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=636.18 locked_beyond_static=0
+ Use APA or MLA formatting for your citations. Your essay should be well-organized and0.02.381.372 W cmn  pin_dynamic_: pin: stats iterations=2000 sweep_total_ms=1.2 sweep_avg_us=0.6 lock_syscalls=24 lock_total_ms=0.3 entries_locked=62 unlock_syscalls=11 unlock_total_ms=0.1
+ easy to
+
+0.02.409.137 I common_perf_print:    sampling time =       6.74 ms
+0.02.409.158 I common_perf_print:    samplers time =       3.36 ms /   136 tokens
+0.02.409.181 I common_perf_print:        load time =     227.20 ms
+0.02.409.199 I common_perf_print: prompt eval time =      84.07 ms /    16 tokens (    5.25 ms per token,   190.32 tokens per second)
+0.02.409.218 I common_perf_print:        eval time =    2016.86 ms /   119 runs   (   16.95 ms per token,    59.00 tokens per second)
+0.02.409.236 I common_perf_print:       total time =    2115.52 ms /   135 tokens
+0.02.409.257 I common_perf_print: unaccounted time =       7.85 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)
+0.02.409.280 I common_perf_print:    graphs reused =        118

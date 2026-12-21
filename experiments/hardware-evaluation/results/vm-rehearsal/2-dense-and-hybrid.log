@@ -1,0 +1,18 @@
+# rehearsal 2026-12-05T23:15:52+02:00 commit 132ea79+uncommitted
+# module sha256 0d146714fa4d0a07  AC power: 1
+VM kernel=7.0.0-38-generic+pinwheel lru_gen=0x0007 cap_mib=1254 n_tokens=120 cpus=8
+RUN rep=1 arm=S0 rc=0 tok_s=3.14 steady_tokens=108 steady_tok_s=3.101 faults_tok=1974 model_mib_tok=355.8 ctl_mib_tok=0.0 oom_kill=0
+RUN rep=1 arm=P242 rc=0 tok_s=3.41 steady_tokens=108 steady_tok_s=3.342 faults_tok=1848 model_mib_tok=350.8 ctl_mib_tok=0.0 oom_kill=0 locked_ranges=146 locked_mib=241.4
+RUN rep=1 arm=P300 rc=0 tok_s=3.43 steady_tokens=108 steady_tok_s=3.375 faults_tok=1819 model_mib_tok=346.2 ctl_mib_tok=0.0 oom_kill=0 locked_ranges=194 locked_mib=298.4
+RUN rep=1 arm=H58 rc=0 tok_s=3.35 steady_tokens=108 steady_tok_s=3.313 faults_tok=1809 model_mib_tok=345.8 ctl_mib_tok=0.4 oom_kill=0 pins=203 released=0 pin_failures=0 ctl_tokens=119 max_pinned_mib=57.6 mean_pinned_mib=57 locked_mib=241.4
+RUN rep=2 arm=S0 rc=0 tok_s=3.12 steady_tokens=108 steady_tok_s=3.074 faults_tok=1999 model_mib_tok=357.5 ctl_mib_tok=0.0 oom_kill=0
+RUN rep=2 arm=P242 rc=0 tok_s=3.42 steady_tokens=108 steady_tok_s=3.352 faults_tok=1839 model_mib_tok=349.6 ctl_mib_tok=0.0 oom_kill=0 locked_ranges=146 locked_mib=241.4
+RUN rep=2 arm=P300 rc=0 tok_s=3.39 steady_tokens=108 steady_tok_s=3.342 faults_tok=1825 model_mib_tok=346.1 ctl_mib_tok=0.0 oom_kill=0 locked_ranges=194 locked_mib=298.4
+RUN rep=2 arm=H58 rc=0 tok_s=3.37 steady_tokens=108 steady_tok_s=3.320 faults_tok=1815 model_mib_tok=346.1 ctl_mib_tok=0.4 oom_kill=0 pins=203 released=0 pin_failures=0 ctl_tokens=119 max_pinned_mib=57.6 mean_pinned_mib=57 locked_mib=241.4
+RUN rep=3 arm=S0 rc=0 tok_s=3.15 steady_tokens=108 steady_tok_s=3.111 faults_tok=1998 model_mib_tok=356.6 ctl_mib_tok=0.0 oom_kill=0
+RUN rep=3 arm=P242 rc=0 tok_s=3.41 steady_tokens=108 steady_tok_s=3.343 faults_tok=1855 model_mib_tok=351.1 ctl_mib_tok=0.0 oom_kill=0 locked_ranges=146 locked_mib=241.4
+RUN rep=3 arm=P300 rc=0 tok_s=3.40 steady_tokens=108 steady_tok_s=3.330 faults_tok=1825 model_mib_tok=346.7 ctl_mib_tok=0.0 oom_kill=0 locked_ranges=194 locked_mib=298.4
+RUN rep=3 arm=H58 rc=0 tok_s=3.36 steady_tokens=108 steady_tok_s=3.310 faults_tok=1819 model_mib_tok=346.1 ctl_mib_tok=0.3 oom_kill=0 pins=203 released=0 pin_failures=0 ctl_tokens=119 max_pinned_mib=57.6 mean_pinned_mib=57 locked_mib=241.4
+=== DEBUG REPORTS ===
+=== VM-END ===
+rmmod-ok

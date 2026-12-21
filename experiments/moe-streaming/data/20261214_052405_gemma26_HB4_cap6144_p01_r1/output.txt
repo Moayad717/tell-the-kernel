@@ -1,0 +1,10 @@
+user
+Explain how a refrigerator works, step by step, for a curious teenager. Be thorough.
+model
+<|channel>thought
+<channel|>To understand how a refrigerator works, you must first understand a "secret" about physics: **Heat is not actually "created" or "destroyed"; it is simply moved.**
+
+A refrigerator doesn way of "making cold." It doesn't actually produce coldness; instead, it acts like a heat sponge. It goes inside the fridge, soaks up the heat from your food, and then squeezes that heat out into your kitchen.
+
+To do this, it uses a special substance called a **re refrigerant**. This liquid is a "magic" substance that turns from a liquid to a gas at very low temperatures, and it
+

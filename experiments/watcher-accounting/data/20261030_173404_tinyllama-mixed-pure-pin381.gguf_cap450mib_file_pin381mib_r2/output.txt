@@ -1,0 +1,26 @@
+0.00.003.427 I llama_completion: llama backend init
+0.00.005.375 I llama_completion: load the model and apply lora adapter, if any
+0.00.462.680 W cmn  common_pin_f: pin: locked 127 ranges, 386.9 MiB (requested 381.0 MiB) from controller/pin_list_tinyllama-mixed-pure.csv
+0.00.485.421 I cmn          init: llama threadpool init, n_threads = 6
+0.00.692.079 I 
+0.00.693.591 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.693.593 I 
+0.00.694.710 I sampler seed: 4294967295
+0.00.694.850 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.00.694.857 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.00.694.858 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 120, n_keep = 1
+0.00.694.859 I 
+ Write a detailed history of the printing press and its effects on European society. Use historical sources and analyze the ways in which the printing press transformed society, such as its ability to spread knowledge, facilitate trade, and promote literacy. Use a clear and engaging writing style, and use specific examples to illustrate your points. Make sure to include both the positive and negative effects of the printing press on society, and discuss how it helped or hindered the development of Europe. Use relevant historical terms and concepts to enhance your writing. Finally, provide a clear and coherent argument that explains why the printing press is still relevant today, and how it continues to impact
+
+0.17.597.308 I common_perf_print:    sampling time =     225.80 ms
+0.17.597.311 I common_perf_print:    samplers time =      65.87 ms /   136 tokens
+0.17.597.815 I common_perf_print:        load time =     613.80 ms
+0.17.597.818 I common_perf_print: prompt eval time =     284.81 ms /    16 tokens (   17.80 ms per token,    56.18 tokens per second)
+0.17.597.819 I common_perf_print:        eval time =   16316.41 ms /   119 runs   (  137.11 ms per token,     7.29 tokens per second)
+0.17.597.819 I common_perf_print:       total time =   16905.91 ms /   135 tokens
+0.17.597.820 I common_perf_print: unaccounted time =      78.89 ms /   0.5 %      (total - sampling - prompt eval - eval) / (total)
+0.17.597.820 I common_perf_print:    graphs reused =        118

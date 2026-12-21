@@ -1,0 +1,21 @@
+prompt_id,topic,text
+p00,history,Write a detailed history of the printing press and its effects on European society.
+p01,science,Explain how photosynthesis works in plants, from light absorption to the production of sugar.
+p02,code,Write a Python function that reads a CSV file and returns the average of every numeric column.
+p03,math,Solve step by step: a train leaves at 9:00 at 80 km/h and a second train leaves at 10:00 at 100 km/h on the same track. When does the second train catch up?
+p04,story,Write a short story about a lighthouse keeper who finds a message in a bottle.
+p05,medicine,Describe the main symptoms of type 2 diabetes and how it is usually treated.
+p06,law,Explain the difference between a contract and an agreement in simple terms.
+p07,cooking,Give a recipe for a traditional lentil soup with a list of ingredients and the steps.
+p08,geography,Describe the climate and main rivers of South America.
+p09,computing,Explain how virtual memory and page faults work in an operating system.
+p10,economics,What causes inflation and how do central banks try to control it?
+p11,dialogue,Write a conversation between a student and a teacher about choosing a university major.
+p12,physics,Explain Newton's three laws of motion with an everyday example for each.
+p13,poetry,Write a poem about the sea at night.
+p14,business,Write a short email to a client explaining that their order will arrive one week late.
+p15,biology,Describe the structure of a human cell and what each main part does.
+p16,sql,Write an SQL query that returns the ten customers who spent the most money last year and explain how it works.
+p17,sports,Summarize the rules of football (soccer) for someone who has never watched a match.
+p18,philosophy,What is the trolley problem and what does it tell us about ethics?
+p19,travel,Plan a three day trip to Rome with places to visit each day.

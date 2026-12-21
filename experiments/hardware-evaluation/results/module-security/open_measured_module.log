@@ -1,0 +1,15 @@
+VM kernel=7.0.0-38-generic+pinwheel
+== pin_security_test open: root registered group 7001 (slot 0); a child plays uid 65534 ==
+  F3  nobody reads (0) and overwrites root's slot 0                  -> allowed                KNOWN LIMIT (allowed)
+  F3b root sees its own slot 0 = 0xdead0000beef, written by nobody
+  F1  nobody unregisters a group registered by root                  -> allowed                VULNERABLE
+  F2  nobody switches the valve to counting pages                    -> allowed                VULNERABLE
+  C3  nobody sets the valve to the value it already has              -> allowed                ok (control)
+  C1  nobody registers and unregisters its own group                 -> allowed                ok (control)
+  C4  nobody unregisters an orphan (registering file closed)         -> allowed                ok (control)
+  F4  nobody pinned 1024 MiB before the device said no
+  F4  root pins 1 MiB after nobody filled the cap                    -> Disk quota exceeded    refused
+  C2  root (CAP_SYS_ADMIN) unregisters nobody's group                -> allowed                ok (control)
+exit: 0
+kernel log clean
+rmmod ok

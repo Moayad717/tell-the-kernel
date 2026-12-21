@@ -1,0 +1,9 @@
+# dense rehearsal 2026-12-06T19:44:57+02:00 commit 92fd581+uncommitted
+# model qwen3_1_7b file_mib 1056 cap_mib 739 lock_mib 554 lists_identical yes arms S0 K554
+RUN rep=1 arm=S0 rc=0 tok_s=1.24 faults_tok=7197 read_mib_tok=1029.2 oom_kill=0 locked_mib=0
+RUN rep=1 arm=K554 rc=0 tok_s=1.93 faults_tok=4537 read_mib_tok=602.5 oom_kill=0 locked_mib=558.7
+RUN rep=2 arm=S0 rc=0 tok_s=1.27 faults_tok=7062 read_mib_tok=1003.4 oom_kill=0 locked_mib=0
+RUN rep=2 arm=K554 rc=0 tok_s=1.88 faults_tok=4512 read_mib_tok=601.7 oom_kill=0 locked_mib=558.7
+RUN rep=3 arm=S0 rc=0 tok_s=1.23 faults_tok=7143 read_mib_tok=1020.8 oom_kill=0 locked_mib=0
+RUN rep=3 arm=K554 rc=0 tok_s=1.87 faults_tok=4499 read_mib_tok=600.9 oom_kill=0 locked_mib=558.7
+=== VM-END ===

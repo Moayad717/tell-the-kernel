@@ -1,0 +1,27 @@
+	Command being timed: "systemd-run --user --scope --quiet -p MemoryMax=6144M -p MemorySwapMax=0 -- taskset -c 0,2,4,6,8,10 /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/llama-completion -m /home/moayad/models/google_gemma-4-26B-A4B-it-Q4_K_M.gguf -p <|turn>user
+Write a Python function that checks whether a string is a palindrome, ignoring case and punctuation, then explain the code line by line and give five test cases.<turn|>
+<|turn>model
+<|channel>thought
+<channel|> -n 128 --ignore-eos -no-cnv -t 6 -tb 6 -c 1024 --temp 0 --seed 1 --no-repack --log-experts /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/moe-streaming/data/20261215_042301_google_gemma-4-26B-A4B-it-Q4_K_M.gguf_cap6144mib_file_r46/experts.csv --moe-map /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/page-traces/results/maps/expert_map_gemma4_26b.csv --pin-list /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_gemma4_26b_dense.csv --pin-mib 1802 --moe-hint --moe-bias 1"
+	User time (seconds): 122.39
+	System time (seconds): 28.75
+	Percent of CPU this job got: 314%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:48.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6281960
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 67497
+	Minor (reclaiming a frame) page faults: 723740
+	Voluntary context switches: 390086
+	Involuntary context switches: 31667
+	Swaps: 0
+	File system inputs: 71587296
+	File system outputs: 600
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

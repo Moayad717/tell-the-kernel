@@ -1,0 +1,80 @@
+0.00.005.525 I llama_completion: llama backend init
+0.00.008.533 I llama_completion: load the model and apply lora adapter, if any
+0.00.810.945 W cmn  common_pin_f: pin: locked 127 ranges, 386.9 MiB (requested 381.0 MiB) from controller/pin_list_tinyllama-mixed.csv
+0.00.811.905 W cmn  common_pin_f: pin: dynamic window of 8.0 MiB enabled past the static set
+0.00.851.748 I cmn          init: llama threadpool init, n_threads = 6
+0.00.854.884 W cmn  pin_dynamic_: pin: dynamic thread sees first position, idx=200 cum_mib=561.66
+0.00.854.892 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=561.66 locked_beyond_static=0
+0.01.301.541 I 
+0.01.304.117 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.304.121 I 
+0.01.305.931 I sampler seed: 4294967295
+0.01.306.151 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.01.306.167 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.01.306.168 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 120, n_keep = 1
+0.01.306.169 I 
+ Write a detailed history of the printing press and its effects on European society. Use historical0.01.999.381 W cmn  pin_dynamic_: pin: stats iterations=1000 sweep_total_ms=0.5 sweep_avg_us=0.5 lock_syscalls=0 lock_total_ms=0.0 entries_locked=0 unlock_syscalls=0 unlock_total_ms=0.0
+ sources and0.02.475.715 W cmn  pin_dynamic_: pin: dynamic idx=30 cum_mib=114.55 locked_beyond_static=1
+0.02.479.338 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=561.66 locked_beyond_static=0
+ scholarly0.03.109.391 W cmn  pin_dynamic_: pin: stats iterations=2000 sweep_total_ms=4.3 sweep_avg_us=2.2 lock_syscalls=3 lock_total_ms=0.0 entries_locked=7 unlock_syscalls=1 unlock_total_ms=2.2
+ research to provide a0.04.235.505 W cmn  pin_dynamic_: pin: stats iterations=3000 sweep_total_ms=4.8 sweep_avg_us=1.6 lock_syscalls=3 lock_total_ms=0.0 entries_locked=7 unlock_syscalls=1 unlock_total_ms=2.2
+ comprehensive analysis of its0.05.345.796 W cmn  pin_dynamic_: pin: stats iterations=4000 sweep_total_ms=5.3 sweep_avg_us=1.3 lock_syscalls=3 lock_total_ms=0.0 entries_locked=7 unlock_syscalls=1 unlock_total_ms=2.2
+ development, usage,0.06.447.083 W cmn  pin_dynamic_: pin: stats iterations=5000 sweep_total_ms=5.8 sweep_avg_us=1.2 lock_syscalls=3 lock_total_ms=0.0 entries_locked=7 unlock_syscalls=1 unlock_total_ms=2.2
+ and cultural impact. In0.07.546.626 W cmn  pin_dynamic_: pin: stats iterations=6000 sweep_total_ms=6.2 sweep_avg_us=1.0 lock_syscalls=3 lock_total_ms=0.0 entries_locked=7 unlock_syscalls=1 unlock_total_ms=2.2
+clude an analysis of the0.08.649.830 W cmn  pin_dynamic_: pin: stats iterations=7000 sweep_total_ms=6.7 sweep_avg_us=1.0 lock_syscalls=3 lock_total_ms=0.0 entries_locked=7 unlock_syscalls=1 unlock_total_ms=2.2
+ key innovations and0.09.767.133 W cmn  pin_dynamic_: pin: stats iterations=8000 sweep_total_ms=7.2 sweep_avg_us=0.9 lock_syscalls=3 lock_total_ms=0.0 entries_locked=7 unlock_syscalls=1 unlock_total_ms=2.2
+ technologies of0.10.285.044 W cmn  pin_dynamic_: pin: dynamic idx=23 cum_mib=93.44 locked_beyond_static=1
+0.10.286.148 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=561.66 locked_beyond_static=0
+ the0.10.508.929 W cmn  pin_dynamic_: pin: dynamic idx=58 cum_mib=188.72 locked_beyond_static=1
+0.10.510.058 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=561.66 locked_beyond_static=0
+ printing0.10.865.480 W cmn  pin_dynamic_: pin: stats iterations=9000 sweep_total_ms=8.5 sweep_avg_us=0.9 lock_syscalls=9 lock_total_ms=0.1 entries_locked=21 unlock_syscalls=3 unlock_total_ms=2.2
+ press0.10.983.128 W cmn  pin_dynamic_: pin: dynamic idx=120 cum_mib=365.78 locked_beyond_static=1
+0.10.984.232 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=561.66 locked_beyond_static=0
+, as well0.11.729.563 W cmn  pin_dynamic_: pin: dynamic idx=144 cum_mib=417.75 locked_beyond_static=3
+0.11.730.737 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=561.66 locked_beyond_static=0
+ as0.11.976.724 W cmn  pin_dynamic_: pin: stats iterations=10000 sweep_total_ms=21.6 sweep_avg_us=2.2 lock_syscalls=16 lock_total_ms=11.3 entries_locked=33 unlock_syscalls=7 unlock_total_ms=2.3
+ its role in the0.13.092.677 W cmn  pin_dynamic_: pin: stats iterations=11000 sweep_total_ms=22.1 sweep_avg_us=2.0 lock_syscalls=16 lock_total_ms=11.3 entries_locked=33 unlock_syscalls=7 unlock_total_ms=2.3
+ development of literature, religion0.14.196.684 W cmn  pin_dynamic_: pin: stats iterations=12000 sweep_total_ms=22.6 sweep_avg_us=1.9 lock_syscalls=16 lock_total_ms=11.3 entries_locked=33 unlock_syscalls=7 unlock_total_ms=2.3
+, and0.14.623.023 W cmn  pin_dynamic_: pin: dynamic idx=129 cum_mib=388.36 locked_beyond_static=1
+0.14.624.132 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=561.66 locked_beyond_static=0
+ politics.0.15.312.627 W cmn  pin_dynamic_: pin: stats iterations=13000 sweep_total_ms=25.1 sweep_avg_us=1.9 lock_syscalls=18 lock_total_ms=13.0 entries_locked=38 unlock_syscalls=8 unlock_total_ms=2.4
+ Use a clear and0.16.417.714 W cmn  pin_dynamic_: pin: stats iterations=14000 sweep_total_ms=25.5 sweep_avg_us=1.8 lock_syscalls=18 lock_total_ms=13.0 entries_locked=38 unlock_syscalls=8 unlock_total_ms=2.4
+ concise writing style,0.17.404.371 W cmn  pin_dynamic_: pin: dynamic idx=169 cum_mib=455.73 locked_beyond_static=2
+0.17.405.485 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=561.66 locked_beyond_static=0
+0.17.520.202 W cmn  pin_dynamic_: pin: stats iterations=15000 sweep_total_ms=27.9 sweep_avg_us=1.9 lock_syscalls=19 lock_total_ms=14.2 entries_locked=40 unlock_syscalls=9 unlock_total_ms=2.4
+ and provide examples and examples0.18.626.546 W cmn  pin_dynamic_: pin: stats iterations=16000 sweep_total_ms=28.4 sweep_avg_us=1.8 lock_syscalls=19 lock_total_ms=14.2 entries_locked=40 unlock_syscalls=9 unlock_total_ms=2.4
+ of how the printing press0.19.729.068 W cmn  pin_dynamic_: pin: stats iterations=17000 sweep_total_ms=28.8 sweep_avg_us=1.7 lock_syscalls=19 lock_total_ms=14.2 entries_locked=40 unlock_syscalls=9 unlock_total_ms=2.4
+ transformed society.0.20.472.810 W cmn  pin_dynamic_: pin: dynamic idx=43 cum_mib=147.04 locked_beyond_static=1
+0.20.473.919 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=561.66 locked_beyond_static=0
+ Finally0.20.838.900 W cmn  pin_dynamic_: pin: stats iterations=18000 sweep_total_ms=30.0 sweep_avg_us=1.7 lock_syscalls=22 lock_total_ms=14.2 entries_locked=47 unlock_syscalls=10 unlock_total_ms=2.4
+, provide a0.21.575.130 W cmn  pin_dynamic_: pin: dynamic idx=75 cum_mib=238.68 locked_beyond_static=1
+0.21.576.234 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=561.66 locked_beyond_static=0
+ clear0.21.966.221 W cmn  pin_dynamic_: pin: stats iterations=19000 sweep_total_ms=31.1 sweep_avg_us=1.6 lock_syscalls=25 lock_total_ms=14.2 entries_locked=54 unlock_syscalls=11 unlock_total_ms=2.4
+ and compelling argument0.23.075.777 W cmn  pin_dynamic_: pin: stats iterations=20000 sweep_total_ms=31.6 sweep_avg_us=1.6 lock_syscalls=25 lock_total_ms=14.2 entries_locked=54 unlock_syscalls=11 unlock_total_ms=2.4
+ for why the printing0.24.191.307 W cmn  pin_dynamic_: pin: stats iterations=21000 sweep_total_ms=32.1 sweep_avg_us=1.5 lock_syscalls=25 lock_total_ms=14.2 entries_locked=54 unlock_syscalls=11 unlock_total_ms=2.4
+ press is considered a0.25.304.487 W cmn  pin_dynamic_: pin: stats iterations=22000 sweep_total_ms=32.6 sweep_avg_us=1.5 lock_syscalls=25 lock_total_ms=14.2 entries_locked=54 unlock_syscalls=11 unlock_total_ms=2.4
+ significant cultural0.25.570.582 W cmn  pin_dynamic_: pin: dynamic idx=38 cum_mib=137.91 locked_beyond_static=1
+0.25.571.679 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=561.66 locked_beyond_static=0
+ and technological0.26.407.746 W cmn  pin_dynamic_: pin: stats iterations=23000 sweep_total_ms=33.5 sweep_avg_us=1.5 lock_syscalls=28 lock_total_ms=14.3 entries_locked=61 unlock_syscalls=12 unlock_total_ms=2.4
+ innov0.26.587.278 W cmn  pin_dynamic_: pin: dynamic idx=30 cum_mib=114.55 locked_beyond_static=1
+0.26.588.384 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=561.66 locked_beyond_static=0
+ation, and0.27.517.724 W cmn  pin_dynamic_: pin: stats iterations=24000 sweep_total_ms=34.8 sweep_avg_us=1.4 lock_syscalls=31 lock_total_ms=14.3 entries_locked=68 unlock_syscalls=13 unlock_total_ms=2.4
+ its0.27.560.058 W cmn  pin_dynamic_: pin: dynamic idx=12 cum_mib=64.30 locked_beyond_static=1
+0.27.561.327 W cmn  pin_dynamic_: pin: dynamic idx=200 cum_mib=561.66 locked_beyond_static=0
+ enduring impact on0.28.621.081 W cmn  pin_dynamic_: pin: stats iterations=25000 sweep_total_ms=36.3 sweep_avg_us=1.5 lock_syscalls=36 lock_total_ms=14.4 entries_locked=81 unlock_syscalls=14 unlock_total_ms=2.4
+ European society. Your0.29.728.276 W cmn  pin_dynamic_: pin: stats iterations=26000 sweep_total_ms=36.8 sweep_avg_us=1.4 lock_syscalls=36 lock_total_ms=14.4 entries_locked=81 unlock_syscalls=14 unlock_total_ms=2.4
+ essay should be well0.30.837.335 W cmn  pin_dynamic_: pin: stats iterations=27000 sweep_total_ms=37.2 sweep_avg_us=1.4 lock_syscalls=36 lock_total_ms=14.4 entries_locked=81 unlock_syscalls=14 unlock_total_ms=2.4
+-organ
+
+0.31.213.739 I common_perf_print:    sampling time =     345.97 ms
+0.31.213.746 I common_perf_print:    samplers time =     102.06 ms /   136 tokens
+0.31.214.509 I common_perf_print:        load time =    1154.01 ms
+0.31.214.516 I common_perf_print: prompt eval time =     335.97 ms /    16 tokens (   21.00 ms per token,    47.62 tokens per second)
+0.31.214.518 I common_perf_print:        eval time =   29101.85 ms /   119 runs   (  244.55 ms per token,     4.09 tokens per second)
+0.31.214.518 I common_perf_print:       total time =   29913.26 ms /   135 tokens
+0.31.214.520 I common_perf_print: unaccounted time =     129.47 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)
+0.31.214.520 I common_perf_print:    graphs reused =        118

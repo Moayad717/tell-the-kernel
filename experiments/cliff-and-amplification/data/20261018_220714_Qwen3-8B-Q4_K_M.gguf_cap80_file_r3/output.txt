@@ -1,0 +1,27 @@
+0.00.003.544 I llama_completion: llama backend init
+0.00.005.512 I llama_completion: load the model and apply lora adapter, if any
+0.00.689.783 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.04.261.147 I cmn          init: llama threadpool init, n_threads = 6
+0.08.330.620 I 
+0.08.332.084 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.08.332.089 I 
+0.08.333.031 I sampler seed: 4294967295
+0.08.333.087 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.08.333.152 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.08.333.196 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 100, n_keep = 0
+0.08.333.231 I 
+Write a detailed history of the printing press and its effects on European society. The history should include the invention of the printing press, its spread across Europe, the impact on the spread of knowledge, the role of the printing press in the Reformation, and the long-term effects on the development of modern society. The history should be written in a formal academic style, with proper citations and references. The history should be at least 1500 words.
+The history of the printing press is a pivotal chapter in the development of European society, marking a transformative shift in the
+
+9.01.094.362 I common_perf_print:    sampling time =     165.38 ms
+9.01.094.369 I common_perf_print:    samplers time =      44.37 ms /   115 tokens
+9.01.095.109 I common_perf_print:        load time =    7714.65 ms
+9.01.095.120 I common_perf_print: prompt eval time =    4973.26 ms /    15 tokens (  331.55 ms per token,     3.02 tokens per second)
+9.01.095.122 I common_perf_print:        eval time =  527469.36 ms /    99 runs   ( 5327.97 ms per token,     0.19 tokens per second)
+9.01.095.122 I common_perf_print:       total time =  532764.69 ms /   114 tokens
+9.01.095.123 I common_perf_print: unaccounted time =     156.68 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+9.01.095.123 I common_perf_print:    graphs reused =         98

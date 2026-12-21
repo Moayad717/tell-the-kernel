@@ -1,0 +1,32 @@
+{
+  "title": "Tell the Kernel, Don't Bypass It: code and data",
+  "upload_type": "software",
+  "description": "Code, run scripts, raw run data and analysis for the paper 'Tell the Kernel, Don't Bypass It: The Memory Cliff of Memory-Mapped LLM Inference'. It contains the llama.cpp patches, the eBPF recorder, the controller and kernel module, the run plans with their pre-written expected outcomes, and every run card and per-token counter behind the paper's numbers.",
+  "creators": [
+    {
+      "name": "Salloum, Moayad K.",
+      "affiliation": "Lebanese International University",
+      "orcid": "0009-0000-0800-512X"
+    },
+    {
+      "name": "Younis, Yousef R.",
+      "affiliation": "Lebanese International University",
+      "orcid": "0009-0003-2727-3025"
+    },
+    {
+      "name": "Ahmad, Abdel-Mehsen",
+      "affiliation": "Lebanese International University",
+      "orcid": "0000-0003-2796-4806"
+    }
+  ],
+  "keywords": [
+    "LLM inference",
+    "page cache",
+    "memory-mapped files",
+    "Linux",
+    "mixture of experts",
+    "memory locking"
+  ],
+  "license": "MIT",
+  "version": "1.0"
+}

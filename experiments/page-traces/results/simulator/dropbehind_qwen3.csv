@@ -1,0 +1,11 @@
+run,cache_mib,policy,ahead_mib,batch_mib,read_mib_per_token,est_tok_s
+4071,3841.8,real_linux,0,0,2191.0,0.56
+4071,3841.8,lru,0,0,4455.5,0.34
+4071,3841.8,opt,0,0,613.8,1.05
+4071,3841.8,dropbehind,0,0.125,613.8,1.05
+4071,3841.8,dropbehind,0,1.0,614.0,1.05
+4071,3841.8,dropbehind,0,8.0,616.0,1.05
+4071,3841.8,dropbehind,0,32.0,640.0,1.04
+4071,3841.8,dropbehind,1,1,614.0,1.6
+4071,3841.8,dropbehind,8,1,614.0,1.6
+4071,3841.8,dropbehind,32,1,614.0,1.6

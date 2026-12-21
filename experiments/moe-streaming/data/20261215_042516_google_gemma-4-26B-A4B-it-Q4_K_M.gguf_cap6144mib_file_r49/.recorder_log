@@ -1,0 +1,8 @@
+model file /home/moayad/models/google_gemma-4-26B-A4B-it-Q4_K_M.gguf: ino=11680372 dev=271581190
+found libllama at /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/libllama.so.0.6.0
+writing /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/moe-streaming/data/20261215_042516_google_gemma-4-26B-A4B-it-Q4_K_M.gguf_cap6144mib_file_r49/per_token.csv, run_id=20261215_042516_google_gemma-4-26B-A4B-it-Q4_K_M.gguf_cap6144mib_file_r49
+Recording tgid 348129. Waiting for Ctrl-C (exits on its own once that process exits)...
+tgid 348129 has exited, finishing up
+dropped_events: 0
+wrote /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/moe-streaming/data/20261215_042516_google_gemma-4-26B-A4B-it-Q4_K_M.gguf_cap6144mib_file_r49/run_card.txt
+Exiting...

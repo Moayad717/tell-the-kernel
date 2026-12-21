@@ -1,0 +1,43 @@
+# Recorder fields below (docs/data-format.md section 5). Machine, kernel,
+# model, flags, cap, policy etc. are the caller's job to add separately.
+format_version:  1
+recorder:        cd21198
+t0_ns:           97214790000000
+model_inode:     11680372
+model_dev:       271581190
+page_size:       4096
+trace_kinds:     none
+warmup_calls:    1
+timestamp_ns:    start
+dropped_events:  0
+machine: moayad-Dell-G15-5515
+kernel: 7.0.0-48-generic
+llama.cpp version: version: 0.6.0-dev (build 11532, commit 6184e92c5)
+model: /home/moayad/models/google_gemma-4-26B-A4B-it-Q4_K_M.gguf
+mode: file
+cap_mib: 6144
+prompt: <|turn>user
+Write a Python function that checks whether a string is a palindrome, ignoring case and punctuation, then explain the code line by line and give five test cases.<turn|>
+<|turn>model
+<|channel>thought
+<channel|>
+prompt_id: p02
+exit_code: 0
+read_mib: 46696
+n_tokens: 128
+tok_per_s: 4.11
+major_faults: 53701
+mglru_enabled: 0x0007
+pin_mib: none
+pin_list: none
+pin_ahead_mib: none
+gup_device: 0
+expert_log: 1
+arm: none
+budget_mib: none
+model_file_cached_before_mib: 0
+controller_cgroup_colocated: NA
+probe: 0
+neighbour: 0
+kernel_log_marker: lost
+kernel_log_release_lines: NA

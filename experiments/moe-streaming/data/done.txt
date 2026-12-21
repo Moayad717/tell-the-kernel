@@ -1,0 +1,109 @@
+speed S0 6144 p00 1
+speed S 6144 p00 1
+speed H 6144 p00 1
+speed K 6144 p00 1
+speed KH 6144 p00 1
+speed KHB1 6144 p00 1
+speed KHB2 6144 p00 1
+speed KHB4 6144 p00 1
+speed KHB8 6144 p00 1
+speed HB4 6144 p00 1
+speed S0 6144 p00 2
+speed S 6144 p00 2
+speed H 6144 p00 2
+speed K 6144 p00 2
+speed KH 6144 p00 2
+speed KHB1 6144 p00 2
+speed KHB2 6144 p00 2
+speed KHB4 6144 p00 2
+speed KHB8 6144 p00 2
+speed HB4 6144 p00 2
+speed S0 6144 p00 3
+speed S 6144 p00 3
+speed H 6144 p00 3
+speed K 6144 p00 3
+speed KH 6144 p00 3
+speed KHB1 6144 p00 3
+speed KHB2 6144 p00 3
+speed KHB4 6144 p00 3
+speed KHB8 6144 p00 3
+speed HB4 6144 p00 3
+speed S0 6144 p01 1
+speed S 6144 p01 1
+speed H 6144 p01 1
+speed K 6144 p01 1
+speed KH 6144 p01 1
+speed KHB1 6144 p01 1
+speed KHB2 6144 p01 1
+speed KHB4 6144 p01 1
+speed KHB8 6144 p01 1
+speed HB4 6144 p01 1
+speed S0 6144 p02 1
+speed S 6144 p02 1
+speed H 6144 p02 1
+speed K 6144 p02 1
+speed KH 6144 p02 1
+speed KHB1 6144 p02 1
+speed KHB2 6144 p02 1
+speed KHB4 6144 p02 1
+speed KHB8 6144 p02 1
+speed HB4 6144 p02 1
+speed S0 4096 p00 1
+speed S 4096 p00 1
+speed H 4096 p00 1
+speed K 4096 p00 1
+speed KH 4096 p00 1
+speed KHB1 4096 p00 1
+speed KHB2 4096 p00 1
+speed KHB4 4096 p00 1
+speed KHB8 4096 p00 1
+speed HB4 4096 p00 1
+speed S0 4096 p00 2
+speed S 4096 p00 2
+speed H 4096 p00 2
+speed K 4096 p00 2
+speed KH 4096 p00 2
+speed KHB1 4096 p00 2
+speed KHB2 4096 p00 2
+speed KHB4 4096 p00 2
+speed KHB8 4096 p00 2
+speed HB4 4096 p00 2
+trace S 6144 p00 1
+trace KHB4 6144 p00 1
+ref p00
+ref p01
+ref p02
+quality base 6144 p00 
+quality KH 6144 p00 
+quality KHB0.5 6144 p00 
+quality KHB1 6144 p00 
+quality KHB2 6144 p00 
+quality KHB4 6144 p00 
+quality KHB8 6144 p00 
+quality KHB2 4096 p00 
+quality KHB4 4096 p00 
+quality base 6144 p01 
+quality KH 6144 p01 
+quality KHB0.5 6144 p01 
+quality KHB1 6144 p01 
+quality KHB2 6144 p01 
+quality KHB4 6144 p01 
+quality KHB8 6144 p01 
+quality KHB2 4096 p01 
+quality KHB4 4096 p01 
+quality base 6144 p02 
+quality KH 6144 p02 
+quality KHB0.5 6144 p02 
+quality KHB1 6144 p02 
+quality KHB2 6144 p02 
+quality KHB4 6144 p02 
+quality KHB8 6144 p02 
+quality KHB2 4096 p02 
+quality KHB4 4096 p02 
+speed KHB0.5 6144 p00 1
+speed KHB0.5 6144 p00 2
+speed KHB0.5 6144 p00 3
+speed KHB0.5 6144 p01 1
+speed KHB0.5 6144 p02 1
+speed KHB0.5 4096 p00 1
+speed KHB0.5 4096 p00 2

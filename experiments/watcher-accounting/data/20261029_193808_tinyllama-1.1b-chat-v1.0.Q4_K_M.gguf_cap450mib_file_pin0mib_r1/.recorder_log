@@ -1,0 +1,8 @@
+model file /home/moayad/models/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf: ino=8819914 dev=271581190
+found libllama at /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/libllama.so.0.6.0
+writing /home/moayad/Documents/VSCode-Projects/pinwheel-llm/phases/phase-4/data/20261029_193808_tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf_cap450mib_file_pin0mib_r1/per_token.csv, run_id=20261029_193808_tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf_cap450mib_file_pin0mib_r1
+Recording tgid 102253. Waiting for Ctrl-C (exits on its own once that process exits)...
+tgid 102253 has exited, finishing up
+dropped_events: 0
+wrote /home/moayad/Documents/VSCode-Projects/pinwheel-llm/phases/phase-4/data/20261029_193808_tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf_cap450mib_file_pin0mib_r1/run_card.txt
+Exiting...

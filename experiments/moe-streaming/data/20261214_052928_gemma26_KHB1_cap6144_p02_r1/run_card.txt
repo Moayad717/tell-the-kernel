@@ -1,0 +1,18 @@
+run_id: 20261214_052928_gemma26_KHB1_cap6144_p02_r1
+arm: KHB1
+flags: --moe-map /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/page-traces/results/maps/expert_map_gemma4_26b.csv --pin-list /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_gemma4_26b_dense.csv --pin-mib 1802 --moe-hint --moe-bias 1
+cap_mib: 6144
+prompt_id: p02
+rep: 1
+trace: 0
+n_tokens: 128
+exit_code: 0
+tok_per_s: 6.22
+prompt_tok_per_s: 6.86
+major_faults: 34749
+model_cached_before_mib: 0
+disk_read_mib: 33747
+moe_line: moe: decode_tokens 127 decode_layer_steps 3810 picked 30480 picked_fully_cached 25873 changed_by_bias 5456 hinted_experts 4607 hinted_mib 17437.6 callback_ms_per_token 46.07 decode_read_mib_per_token 71.6
+kernel: 7.0.0-48-generic
+llama_bin: /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/llama-completion
+date: 2026-12-14T05:30:11+02:00

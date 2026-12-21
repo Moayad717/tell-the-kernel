@@ -1,0 +1,14 @@
+[1/9] 06:56:42 speed KHB0.5 6144 p00 1
+  KHB0.5 cap 6144  p00 r1  tok/s=5.23   decode MiB/token=100.7   cached_before=0 MiB exit=0
+[2/9] 06:57:29 speed KHB0.5 6144 p00 2
+  KHB0.5 cap 6144  p00 r2  tok/s=5.02   decode MiB/token=98.6    cached_before=0 MiB exit=0
+[3/9] 06:58:18 speed KHB0.5 6144 p00 3
+  KHB0.5 cap 6144  p00 r3  tok/s=5.13   decode MiB/token=99.4    cached_before=0 MiB exit=0
+[4/9] 06:59:05 speed KHB0.5 6144 p01 1
+  KHB0.5 cap 6144  p01 r1  tok/s=5.60   decode MiB/token=91.4    cached_before=0 MiB exit=0
+[5/9] 06:59:51 speed KHB0.5 6144 p02 1
+  KHB0.5 cap 6144  p02 r1  tok/s=5.33   decode MiB/token=96.1    cached_before=0 MiB exit=0
+[6/9] 07:00:38 speed KHB0.5 4096 p00 1
+  KHB0.5 cap 4096  p00 r1  tok/s=3.28   decode MiB/token=259.1   cached_before=0 MiB exit=0
+[7/9] 07:01:41 speed KHB0.5 4096 p00 2
+  KHB0.5 cap 4096  p00 r2  tok/s=3.31   decode MiB/token=260.6   cached_before=0 MiB exit=0

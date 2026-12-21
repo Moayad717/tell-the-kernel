@@ -1,0 +1,18 @@
+run_id: 20261219_014707_qwen30_S_cap6144_p01_r1
+arm: S
+flags: --moe-map /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/page-traces/results/maps/expert_map_qwen3_30b.csv
+cap_mib: 6144
+prompt_id: p01
+rep: 1
+trace: 0
+n_tokens: 128
+exit_code: 0
+tok_per_s: 2.73
+prompt_tok_per_s: 2.68
+major_faults: 311534
+model_cached_before_mib: 0
+disk_read_mib: 0
+moe_line: moe: decode_tokens 127 decode_layer_steps 6096 picked 48768 picked_fully_cached 32655 changed_by_bias 0 hinted_experts 0 hinted_mib 0.0 callback_ms_per_token 44.77 decode_read_mib_per_token 281.1
+kernel: 7.0.0-48-generic
+llama_bin: /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/llama-completion
+date: 2026-12-19T01:48:19+02:00

@@ -1,0 +1,23 @@
+model: allenai/OLMoE-1B-7B-0125
+dtype: float16
+device: cuda
+prompts: 20
+decode tokens per prompt: 128
+decode reuse: 38.7% of the experts at a token were also used by the previous token in the same layer (random would be 12.5%)
+layer, experts used at least once in decode, share of picks taken by the top 8 experts
+  0: 64 of 64, 28.0%
+  1: 64 of 64, 19.4%
+  2: 64 of 64, 18.8%
+  3: 64 of 64, 23.7%
+  4: 64 of 64, 26.7%
+  5: 64 of 64, 25.1%
+  6: 64 of 64, 28.5%
+  7: 64 of 64, 26.1%
+  8: 64 of 64, 25.6%
+  9: 64 of 64, 22.0%
+  10: 64 of 64, 20.7%
+  11: 64 of 64, 19.1%
+  12: 64 of 64, 20.1%
+  13: 64 of 64, 20.6%
+  14: 64 of 64, 18.8%
+  15: 64 of 64, 20.3%

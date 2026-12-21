@@ -1,0 +1,10 @@
+user
+Explain how a refrigerator works, step by step, for a curious teenager. Be thorough.
+model
+<|channel>thought
+<channel|>To understand how a refrigerator works, the first thing you have to un-learn is this: **Heat moves from hot objects to cold objects.** 
+
+In physics, heat is never "lazy." It always wants to go where it is currently more concentrated. If you touch a cold soda, the soda isn way colder than your hand—what happens is that the heat in your hand is rushing away from your skin to go into the soda. 
+
+A refrigerator doesn'**t** actually "create cold." It doesn'**t** "produce frost." What it actually does is **remove heat** from the inside of the box
+

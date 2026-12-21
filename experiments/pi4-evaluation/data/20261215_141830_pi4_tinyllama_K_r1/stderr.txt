@@ -1,0 +1,25 @@
+0.00.002.534 I llama_completion: llama backend init
+0.00.007.224 I llama_completion: load the model and apply lora adapter, if any
+0.11.841.075 W cmn  common_pin_f: pin: locked 122 ranges, 333.2 MiB (requested 333.0 MiB) from /home/moayad/pi-bundle/pin_list_tinyllama_K.csv
+0.11.921.667 I cmn          init: llama threadpool init, n_threads = 4
+0.16.973.390 I 
+0.16.973.757 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : NEON = 1 | ARM_FMA = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.16.973.760 I 
+0.16.974.366 I sampler seed: 4294967295
+0.16.974.420 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.16.974.448 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.16.974.452 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 97, n_keep = 1
+0.16.974.453 I 
+6.34.710.358 I common_perf_print:    sampling time =      36.71 ms
+6.34.710.361 I common_perf_print:    samplers time =      16.69 ms /   113 tokens
+6.34.710.369 I common_perf_print:        load time =   16638.16 ms
+6.34.710.372 I common_perf_print: prompt eval time =    4987.36 ms /    16 tokens (  311.71 ms per token,     3.21 tokens per second)
+6.34.710.376 I common_perf_print:        eval time =  372700.49 ms /    96 runs   ( 3882.30 ms per token,     0.26 tokens per second)
+6.34.710.378 I common_perf_print:       total time =  377736.99 ms /   112 tokens
+6.34.710.381 I common_perf_print: unaccounted time =      12.44 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+6.34.710.381 I common_perf_print:    graphs reused =         95
+pw_time: majflt=19254

@@ -1,0 +1,10 @@
+user
+Write a detailed history of the printing press and its effects on European society.
+model
+<|channel>thought
+<channel|>The invention of the printing press with movable type in mid-15thth century Europe is often cited as the most pivotal moment in the transition from the Middle Ages to the Modern era. It did not merely change how books were produced; it fundamentally rewired the DNA of European society, altering how people thought, how they believed, and how they governed.
+
+### I. The Technological Genesis: From Script to Press
+
+Before Johannes Gutenberg, the written word was a luxury of the elite. In the medieval period, books were "manuscripts"—hand-copied by monks in *scriptoria*. This process was agonizingly slow,
+

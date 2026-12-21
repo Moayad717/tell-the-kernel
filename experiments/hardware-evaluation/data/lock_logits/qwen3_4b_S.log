@@ -1,0 +1,12 @@
+0.00.289.855 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.511.931 I cmn          init: llama threadpool init, n_threads = 6
+0.00.582.368 I 
+0.00.582.498 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.607.748 I perplexity: saving all logits to /home/moayad/.cache/pinwheel-lock-logits/base_qwen3_4b.kld
+0.00.607.758 I perplexity: tokenizing the input ..
+0.00.623.029 I perplexity: tokenization took 15.268 ms
+0.00.623.042 I perplexity: calculating perplexity over 32 chunks, n_ctx=128, batch_size=128, n_seq=1
+0.02.437.087 I perplexity: 1.80 seconds per pass - ETA 0.95 minutes
+[1]23.5408,[2]27.9407,[3]31.0816,[4]38.9441,[5]52.5489,[6]58.9664,[7]54.5847,[8]51.9954,[9]54.3582,[10]51.3829,[11]47.8490,[12]46.9165,[13]46.9863,[14]46.7183,[15]49.0726,[16]48.9239,[17]46.2963,[18]45.6449,[19]46.7571,[20]46.9538,[21]47.2233,[22]46.3511,[23]48.4064,[24]48.1852,[25]48.0150,[26]49.0003,[27]47.7379,[28]45.7995,[29]45.8790,[30]46.5657,[31]46.8844,[32]47.6074,
+0.58.757.258 I Final estimate: PPL = 47.6074 +/- 4.02055
+

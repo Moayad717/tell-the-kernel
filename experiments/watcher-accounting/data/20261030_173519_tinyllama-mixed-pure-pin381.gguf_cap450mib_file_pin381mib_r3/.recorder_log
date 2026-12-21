@@ -1,0 +1,8 @@
+model file /home/moayad/models/mixed/tinyllama-mixed-pure-pin381.gguf: ino=11415512 dev=271581190
+found libllama at /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/libllama.so.0.6.0
+writing /home/moayad/Documents/VSCode-Projects/pinwheel-llm/phases/phase-4/data/20261030_173519_tinyllama-mixed-pure-pin381.gguf_cap450mib_file_pin381mib_r3/per_token.csv, run_id=20261030_173519_tinyllama-mixed-pure-pin381.gguf_cap450mib_file_pin381mib_r3
+Recording tgid 108198. Waiting for Ctrl-C (exits on its own once that process exits)...
+tgid 108198 has exited, finishing up
+dropped_events: 0
+wrote /home/moayad/Documents/VSCode-Projects/pinwheel-llm/phases/phase-4/data/20261030_173519_tinyllama-mixed-pure-pin381.gguf_cap450mib_file_pin381mib_r3/run_card.txt
+Exiting...

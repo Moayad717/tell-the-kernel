@@ -1,0 +1,18 @@
+run_id: 20261214_050220_gemma26_H_cap6144_p00_r2
+arm: H
+flags: --moe-map /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/page-traces/results/maps/expert_map_gemma4_26b.csv --moe-hint
+cap_mib: 6144
+prompt_id: p00
+rep: 2
+trace: 0
+n_tokens: 128
+exit_code: 0
+tok_per_s: 3.74
+prompt_tok_per_s: 3.84
+major_faults: 68856
+model_cached_before_mib: 0
+disk_read_mib: 47481
+moe_line: moe: decode_tokens 127 decode_layer_steps 3810 picked 30480 picked_fully_cached 20155 changed_by_bias 0 hinted_experts 10325 hinted_mib 39060.2 callback_ms_per_token 77.13 decode_read_mib_per_token 179.0
+kernel: 7.0.0-48-generic
+llama_bin: /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/llama-completion
+date: 2026-12-14T05:03:17+02:00

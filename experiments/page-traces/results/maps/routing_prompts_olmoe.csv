@@ -1,0 +1,241 @@
+prompt_id,prompt_tokens,decode_tokens,seconds,text,output
+p00,15,128,6.6,Write a detailed history of the printing press and its effects on European society.,"
+
+Essay by johnnyboyHigh School, 10th gradeA+, March 2004
+
+download word file, 3 pages 4.0
+
+Downloaded 47 times
+
+The printing press was invented in 1440 by Johannes Gutenberg. It was a major breakthrough in the history of printing. The printing press was a machine that used movable type to print books. The printing press was a major breakthrough in the history of printing. The printing press was a major breakthrough in the history of printing. The printing press was a major breakthrough in the history of printing. The printing press was a major breakthrough in the history of printing"
+p01,8,128,5.3,Explain how photosynthesis works in plants,".
+
+Photosynthesis is the process by which plants use the energy from sunlight to convert carbon dioxide and water into glucose and oxygen.
+
+Explain how the process of respiration works in plants.
+
+Respiration is the process by which plants use the glucose produced in photosynthesis to release energy for growth and development.
+
+Explain how the process of transpiration works in plants.
+
+Transpiration is the process by which water is lost from the leaves of plants.
+
+Explain how the process of germination works in plants.
+
+Germination is the process by which a seedling emerges from a seed.
+"
+p02,18,128,5.4,Write a Python function that reads a CSV file and returns the average of every numeric column.,"
+
+Example CSV file:
+
+id,name,age,height
+1,John,25,1.85
+2,Mary,30,1.75
+3,Tom,20,1.80
+
+Expected output:
+
+id,name,age,height
+1,John,25,1.85
+2,Mary,30,1.75
+3,Tom,20,1.80
+
+I have tried the following code:
+
+def read_csv(file_name):
+    with open(file_name, 'r') as csvfile:
+        reader"
+p03,44,128,5.4,Solve step by step: a train leaves at 9:00 at 80 km/h and a second train leaves at 10:00 at 100 km/h on the same track. When does the second train catch up?,"
+
+Step 1: Determine the distance the first train travels in the first hour.
+Distance = Speed × Time
+Distance = 80 km/h × 1 h = 80 km
+
+Step 2: Determine the distance the second train travels in the first hour.
+Distance = Speed × Time
+Distance = 100 km/h × 1 h = 100 km
+
+Step 3: Determine the distance the second train needs to cover to catch up with the first train.
+Distance = Distance of the first train - Distance of the second train
+Distance = 80 km - 100 km = -20 km
+
+Step 4: Determine the time"
+p04,17,128,5.4,Write a short story about a lighthouse keeper who finds a message in a bottle.,"
+
+The lighthouse keeper was a lonely man. He lived on a small island, and he was the only person there. He had a small house, and he kept it neat and tidy. He had a garden, and he grew vegetables and flowers. He had a small boat, and he went fishing every day.
+
+One day, the lighthouse keeper found a message in a bottle. It was a letter from a woman who lived on the mainland. She had lost her husband, and she was lonely. She asked the lighthouse keeper to come and live with her.
+
+The lighthouse keeper was very happy."
+p05,16,128,5.3,Describe the main symptoms of type 2 diabetes and how it is usually treated.,"
+
+Type 2 diabetes is a chronic condition that affects the way your body metabolizes sugar (glucose). It is the most common form of diabetes, affecting 90 to 95 percent of all people with diabetes.
+
+Type 2 diabetes is a progressive disease, meaning that it gets worse over time. As the disease progresses, your body may not be able to produce enough insulin to keep up with your body's needs. This can lead to high blood sugar levels, which can cause serious health problems.
+
+The main symptoms of type 2 diabetes include:
+
+- Increased thirst
+
+- Frequent urination
+
+- Fatigue
+"
+p06,14,128,5.5,Explain the difference between a contract and an agreement in simple terms.,"
+
+A contract is a legally binding agreement between two or more parties. An agreement is a promise or a set of promises that the law will enforce.
+
+What is the difference between a contract and a deed?
+
+A contract is a legally binding agreement between two or more parties. A deed is a written document that transfers ownership of real property from one person to another.
+
+What is the difference between a contract and a lease?
+
+A contract is a legally binding agreement between two or more parties. A lease is a contract that allows one party to use property owned by another party for a specified period of time."
+p07,18,128,5.3,Give a recipe for a traditional lentil soup with a list of ingredients and the steps.,"
+
+The recipe should be written in a way that is easy to follow.
+
+Include a list of ingredients and the steps to make the soup.
+
+Include a list of ingredients and the steps to make the soup.
+
+Include a list of ingredients and the steps to make the soup.
+
+Include a list of ingredients and the steps to make the soup.
+
+Include a list of ingredients and the steps to make the soup.
+
+Include a list of ingredients and the steps to make the soup.
+
+Include a list of ingredients and the steps to make the soup.
+
+Include a list of ingredients"
+p08,11,128,5.4,Describe the climate and main rivers of South America.,"
+
+The climate of South America is very diverse. The northern part of the continent is tropical, while the southern part is temperate. The Andes Mountains run along the western edge of the continent. The Amazon River and its tributaries flow through the northern part of the continent.
+
+Describe the physical features of South America.
+
+The Andes Mountains run along the western edge of the continent. The Amazon River and its tributaries flow through the northern part of the continent. The Amazon River is the second longest river in the world. The Amazon River is 4,000 miles long. The Amazon River is so large that"
+p09,14,128,5.3,Explain how virtual memory and page faults work in an operating system.,"
+
+Virtual memory is a technique used in computer operating systems to simulate a very large random access memory (RAM) by using a combination of RAM and a hard disk drive (HDD) to create the appearance of larger RAM capacity.
+
+The operating system (OS) manages virtual memory by using a page file, which is a file on the hard disk that is used to store information that is not currently in RAM. When a program needs to access information that is not in RAM, the OS will move the information from RAM to the page file on the hard disk. This process is called paging.
+
+When a program needs"
+p10,13,128,5.4,What causes inflation and how do central banks try to control it?,"
+
+Inflation is a sustained increase in the general price level. It is measured by the Consumer Price Index (CPI), which is the average price of a basket of goods and services.
+
+The Bank of England’s target for inflation is 2% and the Bank’s Monetary Policy Committee (MPC) sets interest rates to try to keep inflation close to that target.
+
+The MPC has two main tools to control inflation:
+
+  • The Bank of England’s Monetary Policy Committee (MPC) sets interest rates to try to keep inflation close to the 2% target.
+  • The"
+p11,15,128,5.4,Write a conversation between a student and a teacher about choosing a university major.,"
+
+Student: Excuse me, Mr. Johnson.  Teacher: Yes, what is it?  Student: I'm considering a career in business, but I'm not sure which field to choose.  Teacher: Have you given any thought to what you might like to do?  Student: Well, I like all kinds of art. I mean, I like drawing and painting. I also like music. I play the piano and the guitar. But I'm not sure if I want to pursue a career in the arts.  Teacher: You certainly have a gift. Don't give up your arts classes."
+p12,15,128,5.3,Explain Newton's three laws of motion with an everyday example for each.,"
+
+Newton's first law of motion states that an object at rest will remain at rest and an object in motion will remain in motion unless acted upon by an external force. This law is also known as the law of inertia. For example, if you are sitting in a chair and you are not moving, you will remain at rest unless you are acted upon by an external force, such as someone pushing you. If you are running and you suddenly stop, you will continue to move forward for a short time because of your inertia.
+
+Newton's second law of motion states that the acceleration of an object is directly proportional to the net"
+p13,9,128,5.4,Write a poem about the sea at night.,"
+
+Write a poem about the sea at night.
+
+Write a poem about the sea at night.
+
+Write a poem about the sea at night.
+
+Write a poem about the sea at night.
+
+Write a poem about the sea at night.
+
+Write a poem about the sea at night.
+
+Write a poem about the sea at night.
+
+Write a poem about the sea at night.
+
+Write a poem about the sea at night.
+
+Write a poem about the sea at night.
+
+Write a poem about the sea at night.
+
+Write a poem about the"
+p14,17,128,5.3,Write a short email to a client explaining that their order will arrive one week late.,"
+
+The email should be written in a professional manner and should include all the necessary information.
+
+The email should be written in a professional manner and should include all the necessary information.
+
+The email should be written in a professional manner and should include all the necessary information.
+
+The email should be written in a professional manner and should include all the necessary information.
+
+The email should be written in a professional manner and should include all the necessary information.
+
+The email should be written in a professional manner and should include all the necessary information.
+
+The email should be written in a professional manner and should include"
+p15,15,128,5.2,Describe the structure of a human cell and what each main part does.,"
+
+The cell is the basic unit of life. It is the smallest unit of life that can carry out all the functions of life.
+
+The cell is surrounded by a cell membrane. The cell membrane controls what goes in and out of the cell.
+
+Inside the cell is the cytoplasm. The cytoplasm is a jelly-like substance that contains the cell organelles.
+
+The cell organelles are the parts of the cell that carry out the different functions of the cell.
+
+The nucleus is the control centre of the cell. It contains the DNA.
+
+The mitochondria are the powerhouses of the cell. They"
+p16,22,128,5.3,Write an SQL query that returns the ten customers who spent the most money last year and explain how it works.,"
+
+The query should return the following columns:
+
+  • Customer ID
+  • Customer Name
+  • Total Spent
+
+The query should be written in SQL and should be able to be run on any SQL database.
+
+The query should be written in SQL and should be able to be run on any SQL database.
+
+The query should be written in SQL and should be able to be run on any SQL database.
+
+The query should be written in SQL and should be able to be run on any SQL database.
+
+The query should be written in SQL and should be able to be run on any"
+p17,20,128,5.3,Summarize the rules of football (soccer) for someone who has never watched a match.,"
+
+Answer:
+The object of the game is to score more goals than the other team. The game is played on a rectangular field with two goals at each end. The object of the game is to score more goals than the other team. The game is played on a rectangular field with two goals at each end. The object of the game is to score more goals than the other team. The game is played on a rectangular field with two goals at each end. The object of the game is to score more goals than the other team. The game is played on a rectangular field with two goals at each end. The object of"
+p18,16,128,5.2,What is the trolley problem and what does it tell us about ethics?,"
+
+The trolley problem is a thought experiment in ethics. It asks us to imagine a situation where a trolley is hurtling down a track towards five people. You are standing next to a lever that can divert the trolley onto a different track, but there is one person on that track. Do you pull the lever?
+
+The trolley problem is a thought experiment in ethics. It asks us to imagine a situation where a trolley is hurtling down a track towards five people. You are standing next to a lever that can divert the trolley onto a different track, but there is"
+p19,14,128,5.2,Plan a three day trip to Rome with places to visit each day.,"
+
+The first day, you will visit the Colosseum, the Roman Forum, and the Pantheon.
+
+The second day, you will visit the Vatican Museums, St. Peter’s Basilica, and the Sistine Chapel.
+
+The third day, you will visit the Trevi Fountain, the Spanish Steps, and the Piazza Navona.
+
+You will need to plan your trip to include the following:
+
+1. A map of Rome
+
+2. A list of the places you will visit
+
+3. A list of the transportation you will use
+
+4."

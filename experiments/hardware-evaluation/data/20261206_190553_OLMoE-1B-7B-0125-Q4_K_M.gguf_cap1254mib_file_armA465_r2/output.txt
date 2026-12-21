@@ -1,0 +1,36 @@
+0.00.002.942 I llama_completion: llama backend init
+0.00.004.609 I llama_completion: load the model and apply lora adapter, if any
+0.03.172.702 W cmn  common_exper: expert log: writing router choices to /home/moayad/Documents/VSCode-Projects/pinwheel-llm/phases/phase-5/data/20261206_190553_OLMoE-1B-7B-0125-Q4_K_M.gguf_cap1254mib_file_armA465_r2/experts.csv
+0.03.244.102 I cmn          init: llama threadpool init, n_threads = 6
+0.04.146.845 I 
+0.04.148.336 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.04.148.338 I 
+0.04.149.336 I sampler seed: 4294967295
+0.04.149.469 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.04.149.477 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.04.149.477 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 120, n_keep = 0
+0.04.149.477 I 
+Write a detailed history of the printing press and its effects on European society.
+
+Essay by johnny_boyHigh School, 10th gradeA+, January 2004
+
+download word file, 3 pages 4.0
+
+Downloaded 47 times
+
+The printing press was invented by Johannes Gutenberg in 1440. It was a revolutionary invention that changed the way people thought and acted. It was the first time that people could mass produce books and other written material. The printing press was a major factor in the Renaissance and the Reformation.
+
+The printing press was a major factor in the Renaissance. The printing press allowed people to read and write
+
+0.43.985.133 I common_perf_print:    sampling time =      16.61 ms
+0.43.985.172 I common_perf_print:    samplers time =       5.71 ms /   135 tokens
+0.43.985.970 I common_perf_print:        load time =    4049.44 ms
+0.43.986.001 I common_perf_print: prompt eval time =    2943.82 ms /    15 tokens (  196.25 ms per token,     5.10 tokens per second)
+0.43.986.025 I common_perf_print:        eval time =   36861.54 ms /   119 runs   (  309.76 ms per token,     3.23 tokens per second)
+0.43.986.050 I common_perf_print:       total time =   39839.29 ms /   134 tokens
+0.43.986.076 I common_perf_print: unaccounted time =      17.32 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.43.986.104 I common_perf_print:    graphs reused =        118

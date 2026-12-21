@@ -1,0 +1,4 @@
+model,tok_per_s
+tinyllama,5.78
+qwen3_1_7b,3.43
+qwen3_4b,1.52

@@ -1,0 +1,289 @@
+[1/72] 04:23:01 speed S0 6144 p00 1
+  S0     cap 6144  p00 r1  tok/s=3.18   decode MiB/token=NA      cached_before=0 MiB exit=0
+[2/72] 04:24:03 speed S 6144 p00 1
+  S      cap 6144  p00 r1  tok/s=2.96   decode MiB/token=225.4   cached_before=0 MiB exit=0
+STOP: not on AC power
+== 2026-12-14 04:50:50 on AC power, starting (attempt 1)
+[2/72] 04:52:51 speed S 6144 p00 1
+  S      cap 6144  p00 r1  tok/s=2.58   decode MiB/token=220.2   cached_before=0 MiB exit=0
+[3/72] 04:54:04 speed H 6144 p00 1
+  H      cap 6144  p00 r1  tok/s=3.24   decode MiB/token=183.7   cached_before=0 MiB exit=0
+[4/72] 04:55:06 speed K 6144 p00 1
+  K      cap 6144  p00 r1  tok/s=3.31   decode MiB/token=212.7   cached_before=0 MiB exit=0
+[5/72] 04:56:08 speed KH 6144 p00 1
+  KH     cap 6144  p00 r1  tok/s=3.85   decode MiB/token=171.9   cached_before=0 MiB exit=0
+[6/72] 04:57:04 speed KHB1 6144 p00 1
+  KHB1   cap 6144  p00 r1  tok/s=6.33   decode MiB/token=68.6    cached_before=0 MiB exit=0
+[7/72] 04:57:47 speed KHB2 6144 p00 1
+  KHB2   cap 6144  p00 r1  tok/s=7.85   decode MiB/token=37.0    cached_before=0 MiB exit=0
+[8/72] 04:58:26 speed KHB4 6144 p00 1
+  KHB4   cap 6144  p00 r1  tok/s=8.24   decode MiB/token=27.2    cached_before=0 MiB exit=0
+[9/72] 04:59:03 speed KHB8 6144 p00 1
+  KHB8   cap 6144  p00 r1  tok/s=8.63   decode MiB/token=22.3    cached_before=0 MiB exit=0
+[10/72] 04:59:41 speed HB4 6144 p00 1
+  HB4    cap 6144  p00 r1  tok/s=7.76   decode MiB/token=31.4    cached_before=0 MiB exit=0
+[11/72] 05:00:19 speed S0 6144 p00 2
+  S0     cap 6144  p00 r2  tok/s=3.45   decode MiB/token=NA      cached_before=0 MiB exit=0
+[12/72] 05:01:18 speed S 6144 p00 2
+  S      cap 6144  p00 r2  tok/s=3.18   decode MiB/token=229.2   cached_before=0 MiB exit=0
+[13/72] 05:02:20 speed H 6144 p00 2
+  H      cap 6144  p00 r2  tok/s=3.74   decode MiB/token=179.0   cached_before=0 MiB exit=0
+[14/72] 05:03:17 speed K 6144 p00 2
+  K      cap 6144  p00 r2  tok/s=3.52   decode MiB/token=210.9   cached_before=0 MiB exit=0
+[15/72] 05:04:15 speed KH 6144 p00 2
+  KH     cap 6144  p00 r2  tok/s=3.96   decode MiB/token=176.6   cached_before=0 MiB exit=0
+[16/72] 05:05:10 speed KHB1 6144 p00 2
+  KHB1   cap 6144  p00 r2  tok/s=6.19   decode MiB/token=66.0    cached_before=0 MiB exit=0
+[17/72] 05:05:53 speed KHB2 6144 p00 2
+  KHB2   cap 6144  p00 r2  tok/s=7.08   decode MiB/token=44.9    cached_before=0 MiB exit=0
+[18/72] 05:06:34 speed KHB4 6144 p00 2
+  KHB4   cap 6144  p00 r2  tok/s=8.47   decode MiB/token=24.6    cached_before=0 MiB exit=0
+[19/72] 05:07:12 speed KHB8 6144 p00 2
+  KHB8   cap 6144  p00 r2  tok/s=8.64   decode MiB/token=23.7    cached_before=0 MiB exit=0
+[20/72] 05:07:50 speed HB4 6144 p00 2
+  HB4    cap 6144  p00 r2  tok/s=7.33   decode MiB/token=38.2    cached_before=0 MiB exit=0
+[21/72] 05:08:28 speed S0 6144 p00 3
+  S0     cap 6144  p00 r3  tok/s=3.42   decode MiB/token=NA      cached_before=0 MiB exit=0
+[22/72] 05:09:28 speed S 6144 p00 3
+  S      cap 6144  p00 r3  tok/s=3.23   decode MiB/token=224.4   cached_before=0 MiB exit=0
+[23/72] 05:10:29 speed H 6144 p00 3
+  H      cap 6144  p00 r3  tok/s=3.80   decode MiB/token=184.5   cached_before=0 MiB exit=0
+[24/72] 05:11:26 speed K 6144 p00 3
+  K      cap 6144  p00 r3  tok/s=3.54   decode MiB/token=213.0   cached_before=0 MiB exit=0
+[25/72] 05:12:24 speed KH 6144 p00 3
+  KH     cap 6144  p00 r3  tok/s=3.95   decode MiB/token=172.9   cached_before=0 MiB exit=0
+[26/72] 05:13:19 speed KHB1 6144 p00 3
+  KHB1   cap 6144  p00 r3  tok/s=6.24   decode MiB/token=68.7    cached_before=0 MiB exit=0
+[27/72] 05:14:02 speed KHB2 6144 p00 3
+  KHB2   cap 6144  p00 r3  tok/s=7.80   decode MiB/token=37.9    cached_before=0 MiB exit=0
+[28/72] 05:14:41 speed KHB4 6144 p00 3
+  KHB4   cap 6144  p00 r3  tok/s=8.54   decode MiB/token=26.3    cached_before=0 MiB exit=0
+[29/72] 05:15:17 speed KHB8 6144 p00 3
+  KHB8   cap 6144  p00 r3  tok/s=8.08   decode MiB/token=24.0    cached_before=0 MiB exit=0
+[30/72] 05:15:56 speed HB4 6144 p00 3
+  HB4    cap 6144  p00 r3  tok/s=7.96   decode MiB/token=30.0    cached_before=0 MiB exit=0
+[31/72] 05:16:34 speed S0 6144 p01 1
+  S0     cap 6144  p01 r1  tok/s=3.36   decode MiB/token=NA      cached_before=0 MiB exit=0
+[32/72] 05:17:35 speed S 6144 p01 1
+  S      cap 6144  p01 r1  tok/s=3.16   decode MiB/token=230.9   cached_before=0 MiB exit=0
+[33/72] 05:18:37 speed H 6144 p01 1
+  H      cap 6144  p01 r1  tok/s=3.65   decode MiB/token=175.2   cached_before=0 MiB exit=0
+[34/72] 05:19:35 speed K 6144 p01 1
+  K      cap 6144  p01 r1  tok/s=3.48   decode MiB/token=215.6   cached_before=0 MiB exit=0
+[35/72] 05:20:34 speed KH 6144 p01 1
+  KH     cap 6144  p01 r1  tok/s=4.21   decode MiB/token=166.7   cached_before=0 MiB exit=0
+[36/72] 05:21:27 speed KHB1 6144 p01 1
+  KHB1   cap 6144  p01 r1  tok/s=6.30   decode MiB/token=63.4    cached_before=0 MiB exit=0
+[37/72] 05:22:11 speed KHB2 6144 p01 1
+  KHB2   cap 6144  p01 r1  tok/s=8.00   decode MiB/token=31.0    cached_before=0 MiB exit=0
+[38/72] 05:22:50 speed KHB4 6144 p01 1
+  KHB4   cap 6144  p01 r1  tok/s=8.40   decode MiB/token=24.3    cached_before=0 MiB exit=0
+[39/72] 05:23:28 speed KHB8 6144 p01 1
+  KHB8   cap 6144  p01 r1  tok/s=8.64   decode MiB/token=24.6    cached_before=0 MiB exit=0
+[40/72] 05:24:05 speed HB4 6144 p01 1
+  HB4    cap 6144  p01 r1  tok/s=7.91   decode MiB/token=31.0    cached_before=0 MiB exit=0
+[41/72] 05:24:43 speed S0 6144 p02 1
+  S0     cap 6144  p02 r1  tok/s=3.66   decode MiB/token=NA      cached_before=0 MiB exit=0
+[42/72] 05:25:41 speed S 6144 p02 1
+  S      cap 6144  p02 r1  tok/s=3.43   decode MiB/token=203.2   cached_before=0 MiB exit=0
+[43/72] 05:26:41 speed H 6144 p02 1
+  H      cap 6144  p02 r1  tok/s=3.81   decode MiB/token=169.9   cached_before=0 MiB exit=0
+[44/72] 05:27:38 speed K 6144 p02 1
+  K      cap 6144  p02 r1  tok/s=3.80   decode MiB/token=191.9   cached_before=0 MiB exit=0
+[45/72] 05:28:35 speed KH 6144 p02 1
+  KH     cap 6144  p02 r1  tok/s=4.34   decode MiB/token=157.2   cached_before=0 MiB exit=0
+[46/72] 05:29:28 speed KHB1 6144 p02 1
+  KHB1   cap 6144  p02 r1  tok/s=6.22   decode MiB/token=71.6    cached_before=0 MiB exit=0
+[47/72] 05:30:11 speed KHB2 6144 p02 1
+  KHB2   cap 6144  p02 r1  tok/s=7.78   decode MiB/token=36.0    cached_before=0 MiB exit=0
+[48/72] 05:30:51 speed KHB4 6144 p02 1
+  KHB4   cap 6144  p02 r1  tok/s=8.30   decode MiB/token=27.7    cached_before=0 MiB exit=0
+[49/72] 05:31:30 speed KHB8 6144 p02 1
+  KHB8   cap 6144  p02 r1  tok/s=8.45   decode MiB/token=26.2    cached_before=0 MiB exit=0
+[50/72] 05:32:08 speed HB4 6144 p02 1
+  HB4    cap 6144  p02 r1  tok/s=7.82   decode MiB/token=34.2    cached_before=0 MiB exit=0
+[51/72] 05:32:47 speed S0 4096 p00 1
+  S0     cap 4096  p00 r1  tok/s=1.65   decode MiB/token=NA      cached_before=0 MiB exit=0
+[52/72] 05:34:27 speed S 4096 p00 1
+  S      cap 4096  p00 r1  tok/s=1.62   decode MiB/token=552.3   cached_before=0 MiB exit=0
+[53/72] 05:36:10 speed H 4096 p00 1
+  H      cap 4096  p00 r1  tok/s=2.18   decode MiB/token=441.9   cached_before=0 MiB exit=0
+[54/72] 05:37:31 speed K 4096 p00 1
+  K      cap 4096  p00 r1  tok/s=1.99   decode MiB/token=511.4   cached_before=0 MiB exit=0
+[55/72] 05:38:59 speed KH 4096 p00 1
+  KH     cap 4096  p00 r1  tok/s=2.71   decode MiB/token=389.0   cached_before=0 MiB exit=0
+[56/72] 05:40:10 speed KHB1 4096 p00 1
+  KHB1   cap 4096  p00 r1  tok/s=4.00   decode MiB/token=173.7   cached_before=0 MiB exit=0
+[57/72] 05:41:05 speed KHB2 4096 p00 1
+  KHB2   cap 4096  p00 r1  tok/s=4.96   decode MiB/token=101.9   cached_before=0 MiB exit=0
+[58/72] 05:41:55 speed KHB4 4096 p00 1
+  KHB4   cap 4096  p00 r1  tok/s=5.23   decode MiB/token=81.6    cached_before=0 MiB exit=0
+[59/72] 05:42:43 speed KHB8 4096 p00 1
+  KHB8   cap 4096  p00 r1  tok/s=5.61   decode MiB/token=72.7    cached_before=0 MiB exit=0
+[60/72] 05:43:29 speed HB4 4096 p00 1
+  HB4    cap 4096  p00 r1  tok/s=4.49   decode MiB/token=92.4    cached_before=0 MiB exit=0
+[61/72] 05:44:20 speed S0 4096 p00 2
+  S0     cap 4096  p00 r2  tok/s=1.67   decode MiB/token=NA      cached_before=0 MiB exit=0
+[62/72] 05:46:00 speed S 4096 p00 2
+  S      cap 4096  p00 r2  tok/s=1.60   decode MiB/token=554.7   cached_before=0 MiB exit=0
+[63/72] 05:47:43 speed H 4096 p00 2
+  H      cap 4096  p00 r2  tok/s=2.30   decode MiB/token=422.9   cached_before=0 MiB exit=0
+[64/72] 05:49:01 speed K 4096 p00 2
+  K      cap 4096  p00 r2  tok/s=1.97   decode MiB/token=515.0   cached_before=0 MiB exit=0
+[65/72] 05:50:30 speed KH 4096 p00 2
+  KH     cap 4096  p00 r2  tok/s=2.74   decode MiB/token=391.1   cached_before=0 MiB exit=0
+[66/72] 05:51:40 speed KHB1 4096 p00 2
+  KHB1   cap 4096  p00 r2  tok/s=4.10   decode MiB/token=174.1   cached_before=0 MiB exit=0
+[67/72] 05:52:34 speed KHB2 4096 p00 2
+  KHB2   cap 4096  p00 r2  tok/s=4.86   decode MiB/token=98.1    cached_before=0 MiB exit=0
+[68/72] 05:53:24 speed KHB4 4096 p00 2
+  KHB4   cap 4096  p00 r2  tok/s=5.45   decode MiB/token=77.1    cached_before=0 MiB exit=0
+[69/72] 05:54:11 speed KHB8 4096 p00 2
+  KHB8   cap 4096  p00 r2  tok/s=5.38   decode MiB/token=77.3    cached_before=0 MiB exit=0
+[70/72] 05:54:58 speed HB4 4096 p00 2
+  HB4    cap 4096  p00 r2  tok/s=4.15   decode MiB/token=111.2   cached_before=0 MiB exit=0
+[71/72] 05:55:52 trace S 6144 p00 1
+  S      cap 6144  p00 r1  tok/s=3.23   decode MiB/token=220.8   cached_before=0 MiB exit=0
+[72/72] 05:56:54 trace KHB4 6144 p00 1
+  KHB4   cap 6144  p00 r1  tok/s=8.59   decode MiB/token=22.5    cached_before=0 MiB exit=0
+reference p00
+  reference /home/moayad/.cache/pinwheel-moe-kld/ref_p00/text.txt: answer 4198 chars
+reference p01
+  reference /home/moayad/.cache/pinwheel-moe-kld/ref_p01/text.txt: answer 3894 chars
+reference p02
+  reference /home/moayad/.cache/pinwheel-moe-kld/ref_p02/text.txt: answer 2823 chars
+[1/27] 06:06:28 quality base 6144 p00 
+  quality base   cap 6144  p00  ppl=1.1201   KLD=NA        top1=NA% exit=0
+[2/27] 06:09:11 quality KH 6144 p00 
+  quality KH     cap 6144  p00  ppl=1.120087 KLD=NA        top1=100.000% exit=0
+[3/27] 06:11:34 quality KHB0.5 6144 p00 
+  quality KHB0.5 cap 6144  p00  ppl=1.184039 KLD=0.048029  top1=94.118% exit=0
+[4/27] 06:13:33 quality KHB1 6144 p00 
+  quality KHB1   cap 6144  p00  ppl=1.314397 KLD=0.123221  top1=89.020% exit=0
+[5/27] 06:15:11 quality KHB2 6144 p00 
+  quality KHB2   cap 6144  p00  ppl=2.277023 KLD=0.677050  top1=76.078% exit=0
+[6/27] 06:16:29 quality KHB4 6144 p00 
+  quality KHB4   cap 6144  p00  ppl=3.595112 KLD=1.115964  top1=70.980% exit=0
+[7/27] 06:17:44 quality KHB8 6144 p00 
+  quality KHB8   cap 6144  p00  ppl=4.079181 KLD=1.249338  top1=65.882% exit=0
+[8/27] 06:18:55 quality KHB2 4096 p00 
+  quality KHB2   cap 4096  p00  ppl=1.827819 KLD=0.463357  top1=83.137% exit=0
+[9/27] 06:21:06 quality KHB4 4096 p00 
+  quality KHB4   cap 4096  p00  ppl=3.247413 KLD=1.001680  top1=75.294% exit=0
+[10/27] 06:23:07 quality base 6144 p01 
+  quality base   cap 6144  p01  ppl=1.1254   KLD=NA        top1=NA% exit=0
+[11/27] 06:25:38 quality KH 6144 p01 
+  quality KH     cap 6144  p01  ppl=1.125450 KLD=0.000001  top1=100.000% exit=0
+[12/27] 06:27:50 quality KHB0.5 6144 p01 
+  quality KHB0.5 cap 6144  p01  ppl=1.178724 KLD=0.046514  top1=94.510% exit=0
+[13/27] 06:29:34 quality KHB1 6144 p01 
+  quality KHB1   cap 6144  p01  ppl=1.269927 KLD=0.152145  top1=88.627% exit=0
+[14/27] 06:31:06 quality KHB2 6144 p01 
+  quality KHB2   cap 6144  p01  ppl=1.981142 KLD=0.549013  top1=83.922% exit=0
+[15/27] 06:32:30 quality KHB4 6144 p01 
+  quality KHB4   cap 6144  p01  ppl=3.119450 KLD=1.002322  top1=76.078% exit=0
+[16/27] 06:33:41 quality KHB8 6144 p01 
+  quality KHB8   cap 6144  p01  ppl=2.758289 KLD=0.905242  top1=73.725% exit=0
+[17/27] 06:34:50 quality KHB2 4096 p01 
+  quality KHB2   cap 4096  p01  ppl=1.954808 KLD=0.579973  top1=78.039% exit=0
+[18/27] 06:36:50 quality KHB4 4096 p01 
+  quality KHB4   cap 4096  p01  ppl=3.000014 KLD=0.986382  top1=76.078% exit=0
+[19/27] 06:38:41 quality base 6144 p02 
+  quality base   cap 6144  p02  ppl=1.0714   KLD=NA        top1=NA% exit=0
+[20/27] 06:41:26 quality KH 6144 p02 
+  quality KH     cap 6144  p02  ppl=1.071370 KLD=0.000000  top1=100.000% exit=0
+[21/27] 06:43:48 quality KHB0.5 6144 p02 
+  quality KHB0.5 cap 6144  p02  ppl=1.098832 KLD=0.014383  top1=97.255% exit=0
+[22/27] 06:45:40 quality KHB1 6144 p02 
+  quality KHB1   cap 6144  p02  ppl=1.101740 KLD=0.029528  top1=97.647% exit=0
+[23/27] 06:47:13 quality KHB2 6144 p02 
+  quality KHB2   cap 6144  p02  ppl=1.284480 KLD=0.162808  top1=91.765% exit=0
+[24/27] 06:48:29 quality KHB4 6144 p02 
+  quality KHB4   cap 6144  p02  ppl=1.441909 KLD=0.267136  top1=88.627% exit=0
+[25/27] 06:49:40 quality KHB8 6144 p02 
+  quality KHB8   cap 6144  p02  ppl=1.377144 KLD=0.246221  top1=91.373% exit=0
+[26/27] 06:50:49 quality KHB2 4096 p02 
+  quality KHB2   cap 4096  p02  ppl=1.214526 KLD=0.122460  top1=94.118% exit=0
+[27/27] 06:52:56 quality KHB4 4096 p02 
+  quality KHB4   cap 4096  p02  ppl=1.426065 KLD=0.240944  top1=90.980% exit=0
+## Speed, prompt p00 (3 repetitions at 6144 MiB, 2 at 4096)
+
+| Arm | Cap MiB | tok/s | spread | vs stock S0 | disk MiB/token | picked fully cached | picks changed |
+|---|---|---|---|---|---|---|---|
+| S0 | 6144 | 3.35 | 0.14 | 1.00 | n/a | n/a | 0% |
+| S | 6144 | 3.00 | 0.32 | 0.89 | 225 | 68% | 0% |
+| H | 6144 | 3.59 | 0.28 | 1.07 | 182 | 66% | 0% |
+| K | 6144 | 3.46 | 0.11 | 1.03 | 212 | 68% | 0% |
+| KH | 6144 | 3.92 | 0.05 | 1.17 | 174 | 65% | 0% |
+| KHB1 | 6144 | 6.25 | 0.07 | 1.87 | 68 | 85% | 20% |
+| KHB2 | 6144 | 7.58 | 0.38 | 2.26 | 40 | 91% | 32% |
+| KHB4 | 6144 | 8.42 | 0.15 | 2.51 | 26 | 94% | 40% |
+| KHB8 | 6144 | 8.45 | 0.28 | 2.52 | 23 | 94% | 45% |
+| HB4 | 6144 | 7.68 | 0.31 | 2.29 | 33 | 94% | 39% |
+| S0 | 4096 | 1.66 | 0.01 | 1.00 | n/a | n/a | 0% |
+| S | 4096 | 1.61 | 0.01 | 0.97 | 554 | 35% | 0% |
+| H | 4096 | 2.24 | 0.06 | 1.35 | 432 | 35% | 0% |
+| K | 4096 | 1.98 | 0.01 | 1.19 | 513 | 36% | 0% |
+| KH | 4096 | 2.73 | 0.02 | 1.64 | 390 | 36% | 0% |
+| KHB1 | 4096 | 4.05 | 0.05 | 2.44 | 174 | 65% | 25% |
+| KHB2 | 4096 | 4.91 | 0.05 | 2.96 | 100 | 77% | 37% |
+| KHB4 | 4096 | 5.34 | 0.11 | 3.22 | 79 | 80% | 43% |
+| KHB8 | 4096 | 5.50 | 0.12 | 3.31 | 75 | 81% | 45% |
+| HB4 | 4096 | 4.32 | 0.17 | 2.60 | 102 | 80% | 43% |
+
+Disk MiB per token: storage reads of the process from the first generated token on (/proc/self/io), measured by the engine, so S0 (no measurement) has none. Every arm except S0 carries the same measurement callback (sampling which picked experts are cached), and S against S0 shows what it costs. Ratios are against S0, so the callback's cost counts against every change tested.
+
+## Speed on the other prompts (6144 MiB, one run each)
+
+| Arm | p01 tok/s | p02 tok/s |
+|---|---|---|
+| S0 | 3.36 | 3.66 |
+| S | 3.16 | 3.43 |
+| H | 3.65 | 3.81 |
+| K | 3.48 | 3.80 |
+| KH | 4.21 | 4.34 |
+| KHB1 | 6.30 | 6.22 |
+| KHB2 | 8.00 | 7.78 |
+| KHB4 | 8.40 | 8.30 |
+| KHB8 | 8.64 | 8.45 |
+| HB4 | 7.91 | 7.82 |
+
+## Output identity (arms without a bias against S)
+
+- H cap 4096 p00: identical to S
+- H cap 6144 p00: identical to S
+- H cap 6144 p01: identical to S
+- H cap 6144 p02: identical to S
+- K cap 4096 p00: identical to S
+- K cap 6144 p00: identical to S
+- K cap 6144 p01: identical to S
+- K cap 6144 p02: identical to S
+- KH cap 4096 p00: identical to S
+- KH cap 6144 p00: identical to S
+- KH cap 6144 p01: identical to S
+- KH cap 6144 p02: identical to S
+- S cap 4096 p00: identical to S
+- S cap 6144 p00: identical to S
+- S cap 6144 p01: identical to S
+- S cap 6144 p02: identical to S
+- S0 cap 4096 p00: identical to S
+- S0 cap 6144 p00: identical to S
+- S0 cap 6144 p01: identical to S
+- S0 cap 6144 p02: identical to S
+
+## Quality: teacher-forced on the unchanged model's own answers (3 prompts, first 512 tokens, last 256 scored)
+
+| Arm | Cap MiB | mean KLD | KLD 99% | same top token | picks changed |
+|---|---|---|---|---|---|
+| KH | 6144 | 0.0000 | 0.000 | 100.0% | 0% |
+| KHB0.5 | 6144 | 0.0363 | 0.489 | 95.3% | 11% |
+| KHB1 | 6144 | 0.1016 | 1.562 | 91.8% | 18% |
+| KHB2 | 6144 | 0.4630 | 5.328 | 83.9% | 33% |
+| KHB4 | 6144 | 0.7951 | 7.212 | 78.6% | 41% |
+| KHB8 | 6144 | 0.8003 | 8.000 | 77.0% | 42% |
+| KHB2 | 4096 | 0.3886 | 4.451 | 85.1% | 37% |
+| KHB4 | 4096 | 0.7430 | 8.099 | 80.8% | 42% |
+
+KH has no bias, so its KLD should be about 0: it checks the method. For scale, Q4_K_M against the full-precision model is commonly a KLD of a few hundredths and 90 to 97% same top token.
+
+== 2026-12-14 06:54:55 all done

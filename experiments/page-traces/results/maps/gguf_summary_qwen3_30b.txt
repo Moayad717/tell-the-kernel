@@ -1,0 +1,20 @@
+model: Qwen_Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf
+gguf version: 3
+architecture: qwen3moe
+block_count: 48
+expert_count: 128
+expert_used_count: 8
+embedding_length: 2048
+feed_forward_length: 6144
+expert_feed_forward_length: 768
+tensors: 579
+data starts at byte: 5969920
+file size: 18632183808 bytes (17,769.0 MiB)
+header bytes fetched: 8388608 (8.0 MiB)
+tensor data: 17,763.3 MiB
+expert tensors per layer: down gate up
+expert data: 16,740.0 MiB (94.2% of tensor data)
+one expert, all parts, MiB: 2.531 2.918
+expert dtypes: down=Q4_K/Q6_K gate=Q4_K up=Q4_K
+tensor order in layer 0: attn_k.weight attn_k_norm.weight attn_norm.weight attn_output.weight attn_q.weight attn_q_norm.weight attn_v.weight ffn_down_exps.weight ffn_gate_exps.weight ffn_gate_inp.weight ffn_norm.weight ffn_up_exps.weight
+problems: none

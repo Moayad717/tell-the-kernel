@@ -1,0 +1,20 @@
+model: google_gemma-4-26B-A4B-it-Q4_K_M.gguf
+gguf version: 3
+architecture: gemma4
+block_count: 30
+expert_count: 128
+expert_used_count: 8
+embedding_length: 2816
+feed_forward_length: 2112
+expert_feed_forward_length: 704
+tensors: 658
+data starts at byte: 15824064
+file size: 17035039872 bytes (16,245.9 MiB)
+header bytes fetched: 16777216 (16.0 MiB)
+tensor data: 16,230.8 MiB
+expert tensors per layer: down gate_up
+expert data: 14,429.2 MiB (88.9% of tensor data)
+one expert, all parts, MiB: 3.427 4.136
+expert dtypes: down=Q5_0/Q8_0 gate_up=Q4_K
+tensor order in layer 0: attn_k.weight attn_k_norm.weight attn_norm.weight attn_output.weight attn_q.weight attn_q_norm.weight attn_v.weight ffn_down.weight ffn_down_exps.scale ffn_down_exps.weight ffn_gate.weight ffn_gate_inp.scale ffn_gate_inp.weight ffn_gate_up_exps.weight ffn_norm.weight ffn_up.weight layer_output_scale.weight post_attention_norm.weight post_ffw_norm.weight post_ffw_norm_1.weight post_ffw_norm_2.weight pre_ffw_norm_2.weight
+problems: none

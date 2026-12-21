@@ -1,0 +1,1482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive explanation of a master's thesis on running language models when memory is too small.">
+<title>The shelf that is too small</title>
+<style>
+:root{
+  --bg:#0b0d12; --bg2:#10131b; --panel:#141824; --ink:#f2ecdf; --muted:#9a9788; --line:#262b3a;
+  --accent:#58c4ff; --accent2:#ff7a45; --good:#4ade9b; --bad:#ff6b57; --warn:#ffc857; --disk:#2a3042; --evict:#b98cff;
+  --glow:rgba(88,196,255,.18); --shadow:0 20px 60px rgba(0,0,0,.35); --herocv:.55;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f5f0e6; --bg2:#ece5d6; --panel:#fffdf7; --ink:#1d1a14; --muted:#6c6657; --line:#ddd3bf;
+    --accent:#0b6bcb; --accent2:#d9480f; --good:#1f9a62; --bad:#d6402c; --warn:#c98a00; --disk:#d8d0bd; --evict:#7a3fd1;
+    --glow:rgba(11,107,203,.14); --shadow:0 18px 48px rgba(60,40,10,.12); --herocv:.9;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f5f0e6; --bg2:#ece5d6; --panel:#fffdf7; --ink:#1d1a14; --muted:#6c6657; --line:#ddd3bf;
+  --accent:#0b6bcb; --accent2:#d9480f; --good:#1f9a62; --bad:#d6402c; --warn:#c98a00; --disk:#d8d0bd; --evict:#7a3fd1;
+  --glow:rgba(11,107,203,.14); --shadow:0 18px 48px rgba(60,40,10,.12); --herocv:.9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 var(--sans);overflow-x:hidden}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.88em;background:var(--glow);padding:2px 7px;border-radius:6px}
+#progress{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--evict),var(--accent2));z-index:60}
+nav.top{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:1px;align-items:center;
+  background:color-mix(in srgb,var(--panel) 80%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow);max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
+nav.top::-webkit-scrollbar{display:none}
+nav.top a{color:var(--muted);text-decoration:none;font-size:13px;padding:7px 11px;border-radius:999px;white-space:nowrap;transition:.2s}
+nav.top a:hover{color:var(--ink)}
+nav.top a.on{background:var(--ink);color:var(--bg)}
+nav.top button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:15px;padding:6px 10px;border-radius:999px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{position:relative;padding:110px 0 20px}
+.k{font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.k::after{content:"";height:1px;width:60px;background:var(--accent);opacity:.5}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.025em}
+h2{font-size:clamp(34px,5vw,62px);line-height:1.04;margin:0 0 22px;max-width:20ch;text-wrap:balance}
+h3{font-size:22px;margin:0 0 8px}
+p{margin:0 0 16px;max-width:64ch}
+.lead{font-size:clamp(19px,2.2vw,24px);color:var(--muted);max-width:44ch;line-height:1.5}
+.note{color:var(--muted);font-size:15px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.term{border-bottom:1.5px dotted var(--accent);cursor:help}
+#tip{position:fixed;z-index:70;max-width:290px;background:var(--ink);color:var(--bg);padding:10px 13px;border-radius:12px;font-size:14px;line-height:1.45;pointer-events:none;opacity:0;transition:opacity .12s}
+.ev{color:var(--evict)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:0;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:var(--herocv)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at var(--mx,30%) var(--my,40%),transparent,var(--bg) 78%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding-top:90px;padding-bottom:70px}
+.hero h1{font-size:clamp(54px,11vw,150px);line-height:.92;margin:0 0 26px;letter-spacing:-.045em}
+.hero h1 em{font-style:italic;color:var(--accent2)}
+.stats{display:flex;gap:34px 48px;flex-wrap:wrap;margin-top:40px}
+@media(min-width:861px){.stats{display:grid;grid-template-columns:repeat(3,max-content);gap:34px 56px}}
+.stats b{display:block;font:600 clamp(34px,4.6vw,56px)/1 var(--serif);letter-spacing:-.03em}
+.stats span.d{display:block;color:var(--muted);font-size:14.5px;max-width:20ch;margin-top:6px}
+.cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted);font:12px var(--mono);letter-spacing:.2em;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.mini3 .card{padding:20px}
+.mini3 .n{font:600 12px var(--mono);letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+.mini3 p{font-size:16px;margin:0;color:var(--muted)}
+
+/* scrolly */
+.scrolly{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
+.stick{position:sticky;top:84px}
+.stick canvas{width:100%;aspect-ratio:1/1;max-height:60vh;display:block;border-radius:22px;background:var(--bg2);border:1px solid var(--line)}
+.hud4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.hud4>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.hud4 b{display:block;font:600 28px/1.1 var(--serif);letter-spacing:-.02em}
+.hud4 span{font-size:11.5px;color:var(--muted);line-height:1.2;display:block}
+.hud4 .evb b{color:var(--evict)}
+.hudcap{font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:12px 0 0}
+.meter{height:6px;background:var(--bg2);border-radius:6px;margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .5s}
+.ticker{margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font:12.5px/1.5 var(--mono);color:var(--muted)}
+.ticker .th{font-size:11.5px;margin-bottom:3px}
+.ticker .th b{color:var(--ink)}
+.ticker ul{margin:0;padding:0;list-style:none;min-height:5.2em}
+.ticker li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker li i{font-style:normal;color:var(--bad)}
+.ticker li u{text-decoration:none;color:var(--evict)}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+.step{min-height:78vh;display:flex;align-items:center}
+.step .card{opacity:.28;transform:scale(.97);transition:.5s}
+.step.on .card{opacity:1;transform:none}
+.step h3{font-size:28px}
+@media(max-width:860px){
+  .scrolly{grid-template-columns:1fr}.stick{top:64px;z-index:5;background:var(--bg);padding-bottom:6px}
+  .stick canvas{max-height:26vh;aspect-ratio:auto;height:26vh}
+  .hud4{gap:5px;margin-top:6px}.hud4>div{padding:5px 8px}.hud4 b{font-size:21px}.hud4 span{font-size:10px}
+  .hudcap,.ticker{display:none}.legend{font-size:10.5px;gap:3px 10px;margin-top:6px}
+  .step{min-height:56vh}
+}
+
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin:0 0 16px;font-size:15px}
+.ctl label{display:flex;align-items:center;gap:9px}
+input[type=range]{accent-color:var(--accent);width:150px}
+select,.btn{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:12px;padding:8px 13px;font:inherit;font-size:14.5px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.reader canvas{width:100%;aspect-ratio:1/1;display:block;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.meters div{background:var(--bg2);border-radius:12px;padding:8px 10px}
+.meters b{display:block;font:600 22px/1.1 var(--serif)}
+.meters div.evb b{color:var(--evict)}
+.meters span{font-size:11.5px;color:var(--muted);line-height:1.2;display:block}
+@media(max-width:620px){.meters{grid-template-columns:repeat(2,1fr)}}
+
+/* step-through */
+.hood .lane{margin:14px 0}
+.hood .lane h4{margin:0 0 8px;font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tiles{display:flex;gap:8px;flex-wrap:wrap}
+.tile{width:54px;height:54px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:600 18px var(--serif);background:var(--disk);color:var(--muted);border:2px solid transparent;transition:background .25s,border-color .25s,transform .25s}
+.tile.sh{background:var(--good);color:#06130c}
+.tile.lk{background:var(--accent);color:#04111c}
+.tile.cur{border-color:var(--warn);transform:translateY(-5px)}
+.tile.gone{border-color:var(--evict)}
+.slots{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;padding-top:24px}
+.slotbox{width:54px;height:54px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:600 18px var(--serif);border:2px dashed var(--line);color:var(--muted);position:relative}
+.slotbox.full{border:2px solid var(--good);background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--ink)}
+.slotbox.lock{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink)}
+.slotbox.victim{border-color:var(--evict);box-shadow:0 0 0 3px color-mix(in srgb,var(--evict) 35%,transparent)}
+.slotbox.victim::after{content:"next out";position:absolute;top:-19px;left:50%;transform:translateX(-50%);font:600 10px var(--mono);color:var(--evict);white-space:nowrap}
+.slotbox.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.slots .sep{width:2px;align-self:stretch;background:var(--line);margin:0 4px}
+.outbox{margin-left:14px;border:2px dashed var(--evict);color:var(--evict);border-radius:12px;padding:6px 12px;font:600 13px var(--mono);align-self:flex-end;opacity:.35;transition:opacity .3s}
+.outbox.on{opacity:1}
+.axisnote{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px;max-width:620px}
+.log{list-style:none;margin:0;padding:0;font-size:15px}
+.log li{padding:7px 12px;border-left:3px solid var(--line);margin-bottom:5px;background:var(--bg2);border-radius:0 10px 10px 0;color:var(--muted)}
+.log li:first-child{color:var(--ink)}
+.log li.hit{border-color:var(--good)}.log li.fetch{border-color:var(--bad)}.log li.evict{border-color:var(--evict)}.log li.lock{border-color:var(--accent)}
+.counts{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.counts div{background:var(--bg2);border-radius:12px;padding:7px 14px;min-width:96px}
+.counts b{display:block;font:600 24px/1.1 var(--serif)}
+.counts span{font-size:12px;color:var(--muted)}
+.counts .e b{color:var(--evict)}
+table.mini{border-collapse:collapse;width:100%;font-size:15.5px}
+table.mini td,table.mini th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.mini th{font:600 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}
+
+/* routing */
+.route{display:flex;gap:26px;flex-wrap:wrap;margin:6px 0 4px}
+.cellgrid{display:grid;gap:4px}
+.cellgrid i{display:block;width:17px;height:17px;border-radius:5px;background:var(--disk);transition:background .2s,box-shadow .2s}
+.cellgrid.core i{background:var(--accent)}
+.cellgrid.exp i{background:color-mix(in srgb,var(--accent2) calc(var(--h,0)*65%),var(--disk))}
+.cellgrid.exp i.on{background:var(--accent2);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent2) 40%,transparent)}
+.route h4{margin:0 0 8px;font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* bars */
+.barrow{display:grid;grid-template-columns:minmax(140px,270px) 1fr 84px;gap:12px;align-items:center;margin:9px 0;font-size:15px}
+.trk{background:var(--bg2);border-radius:8px;height:24px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:8px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.val{font:600 14.5px var(--mono);text-align:right}
+@media(max-width:620px){.barrow{grid-template-columns:1fr 70px;gap:4px}.barrow .trk{grid-column:1/3}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:8px 16px;font:inherit;font-size:14.5px;cursor:pointer;transition:.2s}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* method */
+.spread .row{position:relative;height:34px;margin:10px 0;background:var(--bg2);border-radius:10px}
+.spread .rb{position:absolute;top:8px;height:18px;border-radius:9px;background:var(--accent);opacity:.8;min-width:5px}
+.spread .rb.b{background:var(--accent2)}
+.spread .rb i{position:absolute;left:50%;top:-5px;bottom:-5px;width:3px;background:var(--ink);border-radius:2px}
+.spread .lab{position:absolute;left:10px;top:6px;font:600 11px var(--mono);color:var(--muted)}
+.verdict{margin-top:10px;font-size:16px}
+
+/* quiz */
+.q{padding:18px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border:0}
+.q .opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.q .opts button{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:12px;padding:10px 15px;font:inherit;font-size:15.5px;cursor:pointer;transition:.2s}
+.q .opts button:hover{border-color:var(--accent)}
+.q .opts .right{background:color-mix(in srgb,var(--good) 22%,transparent);border-color:var(--good)}
+.q .opts .wrong{background:color-mix(in srgb,var(--bad) 22%,transparent);border-color:var(--bad)}
+.q .why{max-height:0;overflow:hidden;transition:max-height .5s,margin .5s;color:var(--muted);font-size:15.5px}
+.q.done .why{max-height:240px;margin-top:12px}
+.score{font:600 14px var(--mono);color:var(--muted);margin-top:14px}
+
+/* fails, timeline, faq */
+.fails{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.fails{grid-template-columns:1fr}}
+.fail{position:relative;overflow:hidden}
+.fail::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bad)}
+.fail h3{font-size:20px}
+.fail p{font-size:16px;color:var(--muted);margin:0}
+.arms .card{padding:20px}
+.arms h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.arms h3 code{font-size:12px}
+.arms p{font-size:15.5px;color:var(--muted);margin:0}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details summary{cursor:pointer;font:600 20px var(--serif);list-style:none;display:flex;justify-content:space-between;gap:16px}
+details summary::after{content:"+";color:var(--accent);font:400 26px/1 var(--sans);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:12px 0 0;color:var(--muted);font-size:16.5px}
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:6px 36px}
+@media(max-width:860px){.gloss{grid-template-columns:1fr}}
+.gloss div{padding:10px 0;border-bottom:1px solid var(--line)}
+.gloss b{font-family:var(--serif);font-size:18px}
+.gloss span{display:block;color:var(--muted);font-size:15.5px}
+/* links, why, recorder, calculator */
+.linkrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+a.btn{display:inline-block;text-decoration:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:var(--bg2)}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.hist canvas{width:100%;height:280px;display:block;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.histnote{min-height:5.2em;margin:14px 0 0;color:var(--muted);font-size:16px}
+.histnote b{color:var(--ink)}
+.facts .card{padding:20px}
+.facts b.big{display:block;font:600 40px/1 var(--serif);letter-spacing:-.03em;margin-bottom:6px;color:var(--evict)}
+.facts p{font-size:15.5px;color:var(--muted);margin:0}
+.xr{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;align-items:start}
+@media(max-width:900px){.xr{grid-template-columns:1fr}}
+.layer{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--panel);margin-bottom:8px}
+.layer h4{margin:0 0 8px;font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.layer h4 span{letter-spacing:0;text-transform:none;font-weight:400}
+.layer.ssd{background:var(--disk);border-style:dashed}
+.arrowr{text-align:center;color:var(--muted);font:12px var(--mono);margin:-2px 0 6px}
+.probe{display:inline-flex;gap:8px;align-items:baseline;font:12.5px var(--mono);padding:5px 9px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);margin:3px 4px 3px 0;transition:background .15s,border-color .15s,box-shadow .15s,color .15s;cursor:help}
+.probe b{color:var(--accent);font-weight:600}
+.probe{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+.probe.fire{background:color-mix(in srgb,var(--accent) 24%,var(--bg2));border-color:var(--accent);color:var(--ink);box-shadow:0 0 16px var(--glow)}
+.term2{background:#080a0f;color:#cfd8e6;border:1px solid #1d2230;border-radius:16px;font:12.5px/1.6 var(--mono);padding:14px 16px;height:372px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow)}
+.term2 .hd{color:#7d8aa3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.term2 .ln{white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.xr>div{min-width:0}
+.term2 .ln em{font-style:normal;color:#58c4ff}
+.term2 .ln.tk{color:#ffc857}.term2 .ln.fa{color:#ff8f7e}.term2 .ln.ad{color:#4ade9b}.term2 .ln.dl{color:#b98cff}.term2 .ln.ds{color:#7d8aa3}
+.term2 .ln.tk em{color:#ffc857}
+.xrc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.xrc .counts{margin:0}
+.conf td:first-child{width:34%}
+.pill{display:inline-block;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-right:6px}
+.pill.s{background:color-mix(in srgb,var(--good) 22%,transparent);color:var(--good)}
+.pill.u{background:color-mix(in srgb,var(--warn) 24%,transparent);color:var(--warn)}
+.pill.m{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad)}
+.calc .ctl label{flex-direction:column;align-items:flex-start;gap:4px;font-size:14px;color:var(--muted)}
+.calc .ctl label b{color:var(--ink);font:600 15px var(--mono)}
+.calc input[type=range]{width:210px}
+.calc .presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.calcout{margin-top:6px}
+#cBars .barrow{grid-template-columns:minmax(140px,290px) 1fr 120px}
+.calcverdict{font:600 24px/1.25 var(--serif);margin:10px 0 14px;letter-spacing:-.01em}
+.calcverdict.bad{color:var(--bad)}.calcverdict.good{color:var(--good)}
+footer{padding:50px 24px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);margin-top:90px}
+/* chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 15px;font:inherit;font-size:14px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* pi race */
+.lanes{display:grid;gap:12px}
+.lane2{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:13px 16px;transition:border-color .4s,box-shadow .4s}
+.lane2.done{border-color:color-mix(in srgb,var(--good) 60%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 14%,transparent)}
+.lane2 .lh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lane2 .lh b{font:600 20px var(--serif);letter-spacing:-.02em;color:var(--ink);text-transform:none}
+.lane2 .txt{font:16.5px/1.55 var(--serif);min-height:3.1em;margin:8px 0 10px}
+.caret{display:inline-block;width:8px;height:1em;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lane2 .bar{height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.lane2 .bar i{display:block;height:100%;width:0;border-radius:5px}
+.lane2 .lf{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:12px var(--mono);color:var(--muted);margin-top:7px}
+.lane2.done .st{color:var(--good);font-weight:600}
+.raceclock{display:flex;gap:18px;align-items:baseline;margin-left:auto;font:600 13px var(--mono);color:var(--muted)}
+.raceclock b{font:600 26px var(--serif);color:var(--ink);letter-spacing:-.02em}
+/* forecast reveal */
+.pmods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.pmods{grid-template-columns:1fr}}
+.pmod{background:var(--bg2);border-radius:16px;padding:14px 16px}
+.pmod h4{margin:0 0 4px;font:600 17px var(--serif)}
+.prow{display:grid;grid-template-columns:44px 1fr 50px;gap:10px;align-items:center;margin:14px 0;font-size:13.5px;color:var(--muted)}
+.ptrk{position:relative;height:22px;border-bottom:1px dashed var(--line)}
+.ptrk .pp,.ptrk .pm{position:absolute;top:50%;width:15px;height:15px;border-radius:50%;transform:translate(-50%,-50%);transition:left 1.2s cubic-bezier(.2,.8,.2,1),opacity .4s;z-index:2}
+.ptrk .pp{border:2px dashed var(--muted);background:var(--bg2)}
+.ptrk .pm{opacity:0;background:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,currentColor 18%,transparent)}
+.ptrk .pm.ok{background:var(--good);color:var(--good)}.ptrk .pm.no{background:var(--bad);color:var(--bad)}
+.ptrk .pline{position:absolute;top:50%;height:3px;border-radius:2px;transform:translateY(-50%);width:0;background:var(--line);transition:all 1.2s cubic-bezier(.2,.8,.2,1)}
+.pe{font:600 13px var(--mono);text-align:right;opacity:0;transition:opacity .4s .9s}
+.prat{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.prat .m{opacity:0;transition:opacity .4s .9s}
+.rev .pm,.rev .pe,.rev .prat .m{opacity:1}
+/* moe dial */
+.dial{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:start}
+@media(max-width:860px){.dial{grid-template-columns:1fr}}
+#bias{width:100%}
+.stops{display:flex;justify-content:space-between;font:600 12px var(--mono);color:var(--muted);margin-top:2px}
+.readout{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+.readout div{background:var(--bg2);border-radius:14px;padding:10px 14px}
+.readout b{display:block;font:600 30px/1.1 var(--serif);letter-spacing:-.02em;transition:color .3s}
+.readout span{font-size:12px;color:var(--muted);line-height:1.25;display:block}
+.qgrid{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}
+.qgrid i{aspect-ratio:1;border-radius:4px;background:color-mix(in srgb,var(--good) 55%,var(--bg2));transition:background .35s,transform .35s,box-shadow .35s}
+.qgrid i.l{background:var(--bad);transform:scale(1.1)}
+.qgrid i.g{background:var(--accent);transform:scale(1.1)}
+.qgrid i.w{background:var(--disk)}
+.qgrid i.h{box-shadow:inset 0 0 0 2px var(--warn)}
+#dialSvg,#forestSvg{width:100%;height:auto;display:block;background:var(--bg2);border-radius:16px}
+#dialSvg text,#forestSvg text{font:12px var(--mono);fill:var(--muted)}
+#forestSvg .ci{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease}
+#forestSvg.go .ci{stroke-dashoffset:0}
+#forestSvg .dot{opacity:0;transition:opacity .5s ease .8s}
+#forestSvg.go .dot{opacity:1}
+.fstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.fstats div{background:var(--bg2);border-radius:14px;padding:12px 14px}
+.fstats b{display:block;font-size:24px}
+.fstats span{font-size:13px;color:var(--muted)}
+@media (max-width:700px){.fstats{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#forestSvg .ci{transition:none;stroke-dashoffset:0}#forestSvg .dot{transition:none;opacity:1}}
+#dialSvg .pt{transition:r .35s,opacity .35s}
+.dverdict{border-left:3px solid var(--accent);padding:6px 0 6px 14px;margin-top:14px;font-size:16px}
+.dverdict.good{border-color:var(--good)}.dverdict.bad{border-color:var(--bad)}
+</style>
+</head>
+<body>
+<div id="progress"></div><div id="tip"></div>
+<nav class="top" id="nav">
+  <a href="#top">Start</a><a href="#scan">Scan</a><a href="#hood">Step</a><a href="#race">Race</a><a href="#why">Why</a><a href="#slots">Experts</a><a href="#guess">Guess</a><a href="#xray">Recorder</a><a href="#method">Method</a><a href="#results">Results</a><a href="#pi">Pi</a><a href="#moe">26B</a><a href="#calc">Try it</a><a href="#wrong">Failures</a><a href="#end">Wrap-up</a><a href="#faq">FAQ</a>
+  <button id="theme" title="Switch theme" aria-label="Switch theme">◐</button>
+</nav>
+
+<section class="hero" id="top">
+  <canvas id="heroCv"></canvas>
+  <div class="wrap">
+    <div class="k">A master's thesis, explained</div>
+    <h1>A shelf that<br>is <em>too small.</em></h1>
+    <p class="lead">A language model reads almost its whole file to write a single word. What happens when the computer cannot keep that file in memory? We spent a semester finding out. Most of what we tried did not work.</p>
+    <div class="stats">
+      <div><b><span class="cnt" data-to="1.6" data-dec="1">1.6</span> to <span class="cnt" data-to="1.9" data-dec="1">1.9</span>×</b><span class="d">faster on six models without experts, from one simple rule</span></div>
+      <div><b><span class="cnt" data-to="1.6" data-dec="1">1.6</span> to <span class="cnt" data-to="2.9" data-dec="1">2.9</span>×</b><span class="d">on a Raspberry Pi 4 with a USB stick, three models</span></div>
+      <div><b><span class="cnt" data-to="1.8" data-dec="1">1.8</span>×</b><span class="d">on a 26-billion-weight expert model in 6 GiB, with no measured accuracy loss</span></div>
+      <div><b>+<span class="cnt" data-to="8" data-dec="0">8</span>%</b><span class="d">on the one model with experts (OLMoE)</span></div>
+      <div><b>None</b><span class="d">gain from the clever kernel machinery we built</span></div>
+    </div>
+    <div class="linkrow"><a class="btn pri" href="#scan">Start the tour ↓</a><a class="btn" href="report.md">Read the full report</a><a class="btn" href="research-log.md">Research log</a><a class="btn" href="reproducibility.md">Reproduce it</a></div>
+  </div>
+  <div class="cue">SCROLL</div>
+</section>
+
+<section id="problem"><div class="wrap">
+  <div class="grid2">
+    <div class="rv">
+      <div class="k">1 · The problem</div>
+      <h2>One word costs one full read.</h2>
+      <p>A chat model writes one <span class="term" data-t="token">token</span> at a time, about one word. To make each one it multiplies against the <b>weights</b>, the numbers in the model file. Nearly all of them, every time.</p>
+      <p>The dense models here are 0.6 to 5.7 GB, and the largest expert model is 17 GB. Our laptop has 14.8 GB, so they fit. Phones, small boards and shared servers do not have that to spare, so we pretend: a <span class="term" data-t="cgroup">memory cap</span> says how much the model may keep.</p>
+      <p>What does not fit sits on the <span class="term" data-t="ssd">SSD</span>, and every token has to fetch it again. The SSD is far slower than memory, and the speed falls off a cliff.</p>
+    </div>
+    <div class="card rv">
+      <h3>Measured: Qwen3-4B at a 70% cap</h3>
+      <div id="p1"></div>
+      <p class="note" style="margin:14px 0 0">Stock Linux fetches about 2,116 MiB from the SSD for every token (mean of 5 runs), out of a 2,382 MiB file. That is 89% of the model, every word. Locking cuts it to 1,205.</p>
+    </div>
+  </div>
+  <div class="grid3 mini3" style="margin-top:34px">
+    <div class="card rv"><div class="n">In 30 seconds · the problem</div><p>The file does not fit in the memory we allow. Every token scans the whole file in the same order, so the part that does not fit is fetched again and again.</p></div>
+    <div class="card rv"><div class="n">The rule</div><p>Tell the kernel to <b>keep</b> the tensors every token reads, up to most of the allowance. Leave the rest to Linux. That is all.</p></div>
+    <div class="card rv"><div class="n">The catch</div><p>The gains are real but at slow speeds, on one laptop. Everything cleverer that we built did not beat the simple rule.</p></div>
+  </div>
+</div></section>
+
+<section id="scan"><div class="wrap">
+  <div class="k">2 · The scan</div>
+  <h2>Scroll. Watch what a full shelf does.</h2>
+  <div class="scrolly">
+    <div class="stick">
+      <canvas id="scanCv"></canvas>
+      <div class="hudcap">Per full pass over the 100 books</div>
+      <div class="hud4">
+        <div><b id="hudMiss">0</b><span>fetched from the SSD</span></div>
+        <div class="evb"><b id="hudEvict">0</b><span>pushed out of the shelf</span></div>
+        <div><b id="hudHit">0</b><span>already on the shelf</span></div>
+        <div><b id="hudSpeed">100</b><span>toy speed</span><div class="meter"><i id="hudBar"></i></div></div>
+      </div>
+      <div class="ticker"><div class="th">Live: <b id="tickTot">nothing yet</b></div><ul id="tick"></ul></div>
+      <div class="legend"><span><i class="sw" style="background:var(--accent)"></i>locked</span><span><i class="sw" style="background:var(--good)"></i>on the shelf</span><span><i class="sw" style="background:var(--disk)"></i>only on the SSD</span><span><i class="sw" style="background:var(--bad)"></i>fetched now</span><span><i class="sw" style="background:var(--evict)"></i>pushed out now</span><span><i class="sw" style="background:var(--warn)"></i>being read</span></div>
+    </div>
+    <div id="steps">
+      <div class="step" data-i="0"><div class="card"><div class="k" style="margin-bottom:10px">Scene 1</div><h3>Room for everything.</h3><p>Each square is a book of the model. A token reads all 100, in order, then starts over. The shelf holds 100. After the first pass nothing is fetched and nothing is pushed out.</p></div></div>
+      <div class="step" data-i="1"><div class="card"><div class="k" style="margin-bottom:10px">Scene 2</div><h3>Shrink it to 80.</h3><p>Now 20 books must go. Each time a book is fetched into a full shelf, one book is <b class="ev">pushed out</b>: the one used longest ago. But the reader is about to need that oldest book again. Every book is pushed out just before it is wanted, so every pass fetches all 100 and pushes out 100.</p><p class="note">The toy charges 12 reads for one SSD fetch. On the laptop, stock Linux fetched 89% of the file per token.</p></div></div>
+      <div class="step" data-i="2"><div class="card"><div class="k" style="margin-bottom:10px">Scene 3</div><h3>Push out the newest.</h3><p>The opposite rule, the intuitive one: drop what was just read, since it will not be needed for a while. Fetches and pushes fall from 100 to 20. We built a watcher that does this. It beat stock Linux, and locking beat the watcher.</p></div></div>
+      <div class="step" data-i="3"><div class="card"><div class="k" style="margin-bottom:10px">Scene 4</div><h3>Or lock 60.</h3><p>Pick 60 books and tell the kernel never to push them out. Only 40 can ever be fetched. This is the thesis in one picture. On six real models it gave 1.6 to 1.9 times the speed of stock.</p><p class="note">Locking does not make the shelf bigger. It decides which books get the room, and that is enough.</p></div></div>
+      <div class="step" data-i="4"><div class="card"><div class="k" style="margin-bottom:10px">Scene 5</div><h3>Both together?</h3><p>On paper, lock 60 and push out the newest of the rest: about 20 fetches. On the laptop we tried a moving window over the unlocked part. It matched plain locking and no better.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="hood"><div class="wrap hood">
+  <div class="k">3 · Under the hood</div>
+  <h2>One book at a time.</h2>
+  <p>Ten books, a shelf that holds six. <b>Step</b> reads one book at a time and the log explains each read. After a pass or two the pattern from the scan appears: Linux keeps pushing out the book that is needed next.</p>
+  <div class="card rv">
+    <div class="ctl">
+      <label>Shelf holds <input type="range" id="hSlots" min="3" max="10" value="6"><b id="hSlotsV">6</b></label>
+      <label>Locked <input type="range" id="hLock" min="0" max="6" value="0"><b id="hLockV">0</b></label>
+      <label>Push out <select id="hPol"><option value="oldest">the oldest (Linux)</option><option value="newest">the newest</option></select></label>
+    </div>
+    <div class="ctl">
+      <button class="btn pri" id="hStep">Step ▸</button><button class="btn" id="hPass">Run a pass</button><button class="btn" id="hPlay">Auto</button><button class="btn" id="hReset">Reset</button>
+      <span class="note">Presets:</span>
+      <button class="btn" data-pre="linux">Linux, 6 slots</button><button class="btn" data-pre="newest">Push out newest</button><button class="btn" data-pre="lock">Lock 4</button><button class="btn" data-pre="fits">Everything fits</button>
+    </div>
+    <div class="lane"><h4>The model file · the reader goes 0 → 9, then starts over</h4><div class="tiles" id="hTiles"></div></div>
+    <div class="lane"><h4>The shelf · memory</h4><div class="slots" id="hShelf"></div>
+      <div class="axisnote" id="hAxis"></div></div>
+    <div class="grid2">
+      <div>
+        <div class="lane"><h4>What just happened</h4><ul class="log" id="hLog"></ul></div>
+      </div>
+      <div>
+        <div class="lane"><h4>Totals</h4>
+          <div class="counts"><div><b id="cHit">0</b><span>on the shelf</span></div><div><b id="cFetch">0</b><span>fetched</span></div><div class="e"><b id="cEvict">0</b><span>pushed out</span></div></div></div>
+        <div class="lane"><h4>Per pass</h4><div id="hPasses"></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="race"><div class="wrap">
+  <div class="k">4 · Race</div>
+  <h2>Now you pick the rules.</h2>
+  <p>Two readers, one shelf size. Each has its own lock count and push-out rule. Violet flashes are books being pushed out, red flashes are fetches. A suggested setup: A as Linux, B with 60 locked, then switch A to newest-out.</p>
+  <div class="card rv">
+    <div class="ctl">
+      <label>Shelf holds <input type="range" id="ram" min="10" max="100" value="80"><b id="ramv">80</b></label>
+      <label>Speed <input type="range" id="spd" min="1" max="10" value="5"></label>
+      <button class="btn pri" id="play">Start the race</button><button class="btn" id="reset">Reset</button>
+    </div>
+    <div class="grid2">
+      <div class="reader" id="ra"></div><div class="reader" id="rb"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <div class="k">5 · Why it is worse than the textbook</div>
+  <h2>Linux is not even doing plain LRU.</h2>
+  <p>The textbook rule evicts a page once it has gone unused for as long as the cache can hold, so every page leaves at the same age. We recorded every single eviction on a real run and measured how much data had been read since each page was last used. The cache here holds 279 MiB.</p>
+  <div class="card rv hist">
+    <div class="ctl"><div class="seg" id="histSeg"><button class="on" data-m="on">Linux as shipped</button><button data-m="off">Multi-gen LRU off</button></div>
+      <span class="note">TinyLlama, cap 322 MiB (about half the file), 110 decode tokens.</span></div>
+    <canvas id="histCv"></canvas>
+    <p class="histnote" id="histNote"></p>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card rv">
+      <h3>A small lock can be worse than none</h3>
+      <p class="note">TinyLlama at a 450 MiB cap. Data read per token against how much is locked (mean of 3 runs each, traced runs left out). Red is worse than locking nothing.</p>
+      <div id="dipChart"></div>
+      <p class="note" style="margin:12px 0 0">Locked tensors sit scattered through the file and break readahead for the rest of it, and the lock removes pages Linux used to keep for free. A traced run at a 45 MiB lock split the extra reads into 48 MiB of readahead waste and 71 MiB of pages no longer kept. Locking only pays off from about 40% of the cap.</p>
+    </div>
+    <div class="card rv">
+      <h3>What the model of two lists says</h3>
+      <p>Replaying the real order of use, textbook LRU and the multi-gen rules as written both re-read the whole model every token. A model of <b>two LRU lists of fixed size</b>, where a new page joins one at random, gets close.</p>
+      <table class="mini"><tr><th></th><th>Real read</th><th>Two lists</th><th>Error</th></tr>
+        <tr><td>TinyLlama, 577 MiB</td><td>355</td><td>362</td><td>2%</td></tr>
+        <tr><td>TinyLlama, 450 MiB</td><td>442</td><td>485</td><td>10%</td></tr>
+        <tr><td>TinyLlama, 322 MiB</td><td>601</td><td>601</td><td>0%</td></tr>
+        <tr><td>Qwen3-8B, 4,071 MiB</td><td>2,191</td><td>2,206</td><td>1%</td></tr></table>
+      <p class="note" style="margin:10px 0 0">MiB read per token. The model fitted on one run does not reproduce the eviction ages of Qwen3-8B.</p>
+    </div>
+  </div>
+  <div class="grid3 facts" style="margin-top:22px">
+    <div class="card rv"><b class="big">16–23%</b><p>of what Linux reads on TinyLlama is evicted before the model uses it (20% on Qwen3-8B). It is readahead around each fault, for tensors the model already finished.</p></div>
+    <div class="card rv"><b class="big">99.8%+</b><p>of evictions are done by the model's own six threads, in the middle of their own page faults. The background kernel thread does almost none.</p></div>
+    <div class="card rv"><b class="big">≤0.02%</b><p>of steps go back to an earlier layer between faults, on all five traces. Decode reads in order of use, not in file order, so the file's first tensor is used last.</p></div>
+  </div>
+</div></section>
+
+<section id="slots"><div class="wrap">
+  <div class="k">6 · Which slot is worth more</div>
+  <h2>Experts are books you open now and then.</h2>
+  <p>Some models, <span class="term" data-t="moe">mixture of experts</span>, have a core that every token reads plus a pool of experts of which a token uses only a few. Here the core is 40 books and the pool is 64 experts, 8 per token. A lock costs one slot. Where should the locks go?</p>
+  <div class="card rv" style="margin-bottom:22px">
+    <h3>Roll a token</h3>
+    <p class="note">A router picks 8 of the 64 experts for each token. Every token reads the whole core. Rolling many tokens shows how much each token repeats the one before it.</p>
+    <div class="ctl"><button class="btn pri" id="rRoll">Roll a token</button><button class="btn" id="rRoll20">Roll 20</button><button class="btn" id="rReset">Clear</button>
+      <label>Predictable experts <input type="range" id="eskew" min="0" max="15" value="0"><b id="eskewv">not at all</b></label></div>
+    <div class="route">
+      <div><h4>Core · read every token</h4><div class="cellgrid core" id="rCore" style="grid-template-columns:repeat(8,17px)"></div></div>
+      <div><h4>Experts · lit = used by this token, shading = how often so far</h4><div class="cellgrid exp" id="rExp" style="grid-template-columns:repeat(16,17px)"></div></div>
+    </div>
+    <p id="rText" style="margin:12px 0 0">Press Roll.</p>
+  </div>
+  <div class="card rv">
+    <h3>Spend the locks</h3>
+    <div class="ctl">
+      <label>Shelf holds <input type="range" id="eram" min="30" max="104" value="44"><b id="eramv">44</b> of 104</label>
+      <label>Locks <input type="range" id="elock" min="0" max="40" value="16"><b id="elockv">16</b></label>
+    </div>
+    <div id="slotbars"></div>
+    <p id="slottext" style="margin:14px 0 0"></p>
+    <p class="note">Toy numbers from a small simulation, not measurements. The expert locks go to the most popular experts, the best case for them. In the real runs the routing was close to unpredictable (slider at the left), and choosing experts from other prompts or live added nothing. At 52 slots, locking experts takes the room that kept the core in memory.</p>
+  </div>
+</div></section>
+
+<section id="guess"><div class="wrap">
+  <div class="k">7 · Guess first</div>
+  <h2>Nine questions before the numbers.</h2>
+  <div class="card rv"><div id="quiz"></div><div class="score" id="score">Pick an answer.</div></div>
+</div></section>
+
+<section id="xray"><div class="wrap">
+  <div class="k">8 · How we watched</div>
+  <h2>Every page, every token.</h2>
+  <p>To explain a speed you have to see what the memory did. We wrote a recorder in Rust that loads small <span class="term" data-t="ebpf">eBPF</span> programs into the running Linux kernel. They fire when a page is added to the cache, evicted or faulted in, count in kernel memory, and tell us where in the model's loop each event happened. The recorder changes nothing in the kernel or in llama.cpp, it only watches.</p>
+  <div class="xr rv">
+    <div>
+      <div class="layer"><h4>llama.cpp <span>user space</span></h4>
+        <span class="probe" data-p="enter" title="uprobe on the C++ function that decodes one token: marks where a token starts"><b>uprobe</b> llama_context::decode</span>
+        <span class="probe" data-p="exit" title="uretprobe on the same function: marks where the token ends, and reads the counters"><b>uretprobe</b> llama_context::decode</span></div>
+      <div class="arrowr">▼ reads weights through memory-mapped pages ▲</div>
+      <div class="layer"><h4>Linux page cache <span>kernel</span></h4>
+        <span class="probe" data-p="fault" title="tracepoint: every page fault on the model file, hit or miss"><b>tracepoint</b> filemap:mm_filemap_fault</span>
+        <span class="probe" data-p="major" title="kprobe: only called when a fault has to read from the SSD, so it counts true major faults"><b>kprobe</b> do_sync_mmap_readahead</span>
+        <span class="probe" data-p="add" title="tracepoint: a page of the model arrives in the cache"><b>tracepoint</b> filemap:mm_filemap_add_to_page_cache</span>
+        <span class="probe" data-p="del" title="tracepoint: a page of the model is evicted"><b>tracepoint</b> filemap:mm_filemap_delete_from_page_cache</span></div>
+      <div class="arrowr">▼ miss ▲ 4 KiB to 128 KiB pages</div>
+      <div class="layer ssd"><h4>NVMe SSD <span>about a hundred times slower than memory</span></h4><span class="note">The model file, 637 MiB for TinyLlama.</span></div>
+      <p class="note" style="margin-top:12px">Six probes. Counters live in kernel memory, so <code>per_token.csv</code> costs almost nothing. The full page trace, <code>page_reads.csv.gz</code>, is optional and written on its own thread. Hover a probe for what it marks.</p>
+    </div>
+    <div>
+      <div class="term2" id="xterm"><div class="hd">$ sudo recorder --trace-pages -- llama-completion -m tinyllama.gguf -n 120</div></div>
+      <div class="xrc">
+        <button class="btn" id="xrPlay">Pause</button>
+        <div class="counts"><div><b id="xrTok">0</b><span>tokens seen</span></div><div><b id="xrAdd">0</b><span>MiB added</span></div><div class="e"><b id="xrEv">0</b><span>MiB evicted</span></div></div>
+      </div>
+      <p class="note" style="margin:10px 0 0">The token lines are real rows from a traced TinyLlama run at 322 MiB. The page lines in between are samples of the real event format with made-up offsets; a real token has thousands.</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:26px">
+    <div class="card rv"><h3>Watching costs nothing measurable</h3><p>With the page trace off, TinyLlama at a 60% cap ran at 2.43 tokens per second with the recorder against 2.41 without. With it on, decode is 20 to 28% slower, but the data read per token stays the same as in the untraced runs (355, 442 and 601 MiB against 355, 448 and 607). No events were dropped in any run.</p></div>
+    <div class="card rv"><h3>What it let us find</h3><p>That Linux holds a third to a half of the model but evicts in two groups, that a fifth of its reads are wasted readahead, that decode follows the order of use, and that the model's own threads do the evicting. Without page-level data each of these would have been a guess.</p></div>
+  </div>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <div class="k">9 · How we measured</div>
+  <h2>Rules that let a result fail.</h2>
+  <p>A speed number means little if the run was warm, noisy or chosen after the fact. Every measurement here follows the same rules, and the plan with its expected outcomes was written before the run.</p>
+  <div class="grid3 rv" style="margin-bottom:30px">
+    <div class="card"><h3>A cold file</h3><p class="note">Before every run the page cache is emptied. A run counts only if 64 MiB or less of the model file is cached at the start. A warm start fooled us once, see Failures.</p></div>
+    <div class="card"><h3>A fixed ceiling</h3><p class="note">The model runs inside a cgroup whose memory limit is the cap, with swap off. Everything it uses, the lock included, counts against that limit.</p></div>
+    <div class="card"><h3>Same everything else</h3><p class="note">Fixed prompt, temperature 0, seed 1, 6 threads on 6 physical cores, context 1024, laptop on AC power. The scripts refuse to run otherwise.</p></div>
+    <div class="card"><h3>A recorder</h3><p class="note">A Rust program with eBPF probes logs every page the run reads, so a speed change can be traced to reads and not guessed. See the section above.</p></div>
+    <div class="card"><h3>Valid or discarded</h3><p class="note">A run counts only if the exit code is 0, a speed line was printed, the kernel log is clean and the file was cold. The sweep stops at the first failure.</p></div>
+    <div class="card"><h3>Repetitions on the outside</h3><p class="note">Settings are cycled round by round, so a slow minute on the machine hits every setting, not one. Plans and verdict rules are written first.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card rv spread">
+      <h3>When does a gap count?</h3>
+      <p class="note">Our rule: a difference counts only if the gap between two means is larger than the larger of the two spreads (max minus min of the runs). The sliders change the example.</p>
+      <div class="ctl"><label>B mean <input type="range" id="spB" min="2.6" max="4.4" step="0.02" value="3.46"><b id="spBv"></b></label>
+        <label>A spread <input type="range" id="spSA" min="0.02" max="1" step="0.02" value="0.15"><b id="spSAv"></b></label>
+        <label>B spread <input type="range" id="spSB" min="0.02" max="1" step="0.02" value="0.2"><b id="spSBv"></b></label></div>
+      <div class="row"><span class="lab">A · mean 3.20</span><div class="rb" id="barA"><i></i></div></div>
+      <div class="row"><span class="lab">B</span><div class="rb b" id="barB"><i></i></div></div>
+      <div class="verdict" id="spVerdict"></div>
+      <p class="note" style="margin-top:8px">Example numbers, the bars are drawn as mean ± half the spread.</p>
+    </div>
+    <div class="card rv">
+      <h3>A rehearsal before the hardware</h3>
+      <p>Everything was first rehearsed in a virtual machine running the same kernel image. The rehearsal predicted the speed ratios of the real runs within 0.02 on the expert model and 0.08 on dense models. Absolute speeds do not carry over, only comparisons inside one session do.</p>
+      <p>That is why the hardware sweeps could be run once, carefully, with the expectations already written down.</p>
+    </div>
+  </div>
+  <h3 style="margin:40px 0 14px">The contestants</h3>
+  <div class="grid3 arms">
+    <div class="card rv"><h3>Stock <code>S</code></h3><p>Do nothing. The kernel decides what stays in memory, approximately by recent use.</p></div>
+    <div class="card rv"><h3>Lock the core <code>K / P</code></h3><p>Lock the tensors every token reads, in the order they are used, up to a share of the cap (75% unless stated). The winner.</p></div>
+    <div class="card rv"><h3>Lock experts <code>D / H</code></h3><p>For the expert model, also lock experts chosen from other prompts, or live by a decayed count. Never beat locking the core alone.</p></div>
+    <div class="card rv"><h3>The watcher</h3><p>A background process tells the kernel to drop pages just read and fetch the next ones. Its first result was withdrawn, see Failures.</p></div>
+    <div class="card rv"><h3>The valve <code>G / A</code></h3><p>A Rust kernel module that pins groups of pages and gives them back under memory pressure, lowest priority first. Safe, never faster than stock.</p></div>
+    <div class="card rv"><h3>Bypass <code>B</code></h3><p>The program reads the file itself with direct I/O into private memory and skips the kernel's page cache. Tested for what it gives up.</p></div>
+  </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <div class="k">10 · Measured</div>
+  <h2>What the laptop said.</h2>
+  <p>Dell G15, Ryzen 7 5800H, 14.8 GB, a normal NVMe drive. Unless a tab says otherwise, each number is the mean of 5 runs with the model file cold at the start. Before running anything we wrote down what we expected, so a result could fail. Several did.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="card" id="panel"></div>
+</div></section>
+
+<section id="pi"><div class="wrap">
+  <div class="k">11 · A second machine</div>
+  <h2>Same rule, on a Raspberry Pi.</h2>
+  <p class="lead">A laptop is one machine. So we took a board that costs less than a phone, wrote down what we expected, and ran the same test there.</p>
+  <div class="grid3 mini3 rv" style="margin:26px 0 22px">
+    <div class="card"><div class="n">The board</div><p>Raspberry Pi 4, 8 GB, four small ARM cores. Raspberry Pi OS, stock kernel.</p></div>
+    <div class="card"><div class="n">The drive</div><p>A USB stick at about 75 MiB/s. The laptop's drive reads about 1,300. Every miss costs far more here.</p></div>
+    <div class="card"><div class="n">The rules</div><p>Same patch, cap at 70% of the file, 75% of the cap locked, cold file, 3 runs each, 18 runs in all.</p></div>
+  </div>
+  <div class="card rv" style="margin-bottom:22px">
+    <h3>Race them</h3>
+    <p class="note">Measured speeds on the Pi, sped up so the stock lane finishes in under half a minute. All three lanes write the same words, because the lock does not change the output (checked on every Pi run). Words stand in for tokens.</p>
+    <div class="ctl" style="margin-top:12px">
+      <div class="chips" id="piModels" style="margin:0"><button class="chip" data-m="tinyllama">TinyLlama 1.1B</button><button class="chip" data-m="q17">Qwen3-1.7B</button><button class="chip on" data-m="q4">Qwen3-4B</button></div>
+      <button class="btn pri" id="piGo">Start</button>
+      <div class="raceclock"><span id="piSpeed"></span><span>Pi time <b id="piClock">0 s</b></span></div>
+    </div>
+    <div class="lanes" id="piLanes"></div>
+  </div>
+  <div class="card rv">
+    <h3>We guessed first</h3>
+    <p class="note">Before any Pi run we predicted each speed from the laptop's reads per token and the stick's measured speed, and fixed the rule: within 25% counts as a hit. Dashed ring: our forecast. Press the button to see where the runs landed.</p>
+    <div class="ctl" style="margin-top:12px"><button class="btn pri" id="predGo">Show what happened</button></div>
+    <div class="pmods" id="predRows"></div>
+    <p class="note" id="predNote" style="margin:16px 0 0"></p>
+  </div>
+</div></section>
+
+<section id="moe"><div class="wrap">
+  <div class="k">12 · A big expert model</div>
+  <h2>17 GB of model, 6 GB of memory.</h2>
+  <p class="lead">Gemma-4-26B-A4B has 128 experts in each of its 30 layers and uses 8 per token. Its file is 17 GB. We gave it 6 GiB, what an 8 GB machine has left after the system, and then 4 GiB.</p>
+  <div class="grid3 mini3 rv" style="margin:26px 0 22px">
+    <div class="card"><div class="n">Lock · K</div><p>Keep the 1,802 MiB that every token reads (attention, shared layers, router) in memory, as on the dense models.</p></div>
+    <div class="card"><div class="n">Hint · H</div><p>The moment the router picks, ask Linux to start reading the picked experts that are missing, from 8 helper threads. Output unchanged.</p></div>
+    <div class="card"><div class="n">Bonus · B</div><p>Let the router lean towards experts already in memory, by a set amount. Fewer reads, but <b>the output changes</b>, so we measured accuracy.</p></div>
+  </div>
+  <div class="card rv" style="margin-bottom:22px">
+    <h3>Stack the changes</h3>
+    <div class="chips" id="moeCap"><button class="chip on" data-c="6">Gemma-26B · 6 GiB</button><button class="chip" data-c="4">Gemma-26B · 4 GiB</button><button class="chip" data-c="q6">Qwen3-30B · 6 GiB</button><button class="chip" data-c="q4">Qwen3-30B · 4 GiB</button></div>
+    <div id="moeBars"></div>
+    <div class="legend"><span><i class="sw" style="background:var(--disk)"></i>stock</span><span><i class="sw" style="background:var(--accent)"></i>output unchanged</span><span><i class="sw" style="background:var(--accent2)"></i>output changes</span></div>
+    <p class="note" id="moeNote" style="margin:12px 0 0"></p>
+  </div>
+  <div class="card rv">
+    <h3>Turn the dial</h3>
+    <p class="note">How strong a bonus is worth it? 100 GSM8K school maths questions per setting, lock and hint always on, 6 GiB, greedy decoding. Each square below is one question.</p>
+    <div class="dial" style="margin-top:14px">
+      <div>
+        <label class="note" for="bias" style="display:block;margin-bottom:6px">Router bonus</label>
+        <input type="range" id="bias" min="0" max="4" step="1" value="2">
+        <div class="stops"><span>0</span><span>0.5</span><span>1</span><span>2</span><span>4</span></div>
+        <div class="readout">
+          <div><b id="dSpeed"></b><span>speed while answering, against no bonus</span></div>
+          <div><b id="dAcc"></b><span>questions right, of 100</span></div>
+          <div><b id="dSwap"></b><span>expert picks changed by the bonus</span></div>
+          <div><b id="dRead"></b><span>read from the drive per token</span></div>
+        </div>
+        <div class="qgrid" id="qgrid"></div>
+        <div class="legend"><span><i class="sw" style="background:color-mix(in srgb,var(--good) 55%,var(--bg2))"></i>right</span><span><i class="sw" style="background:var(--bad)"></i>lost: right without the bonus</span><span><i class="sw" style="background:var(--accent)"></i>gained</span><span><i class="sw" style="background:var(--disk)"></i>wrong either way</span><span><i class="sw" style="box-shadow:inset 0 0 0 2px var(--warn)"></i>ran out of tokens</span></div>
+      </div>
+      <div>
+        <svg id="dialSvg" viewBox="0 0 520 330" role="img" aria-label="Accuracy against speed for five bonus settings"></svg>
+        <div class="dverdict" id="dVerdict"></div>
+      </div>
+    </div>
+    <p class="note" style="margin:16px 0 0">Speeds here are measured while answering and shown against no bonus. During these runs a server setting we had missed, a prompt cache that grows in memory, slowed both arms by about a quarter. A remeasure with it off gave the same ratio for bonus 1 (1.64 before and after), so the dial shows ratios, not tokens per second. Changed picks and drive reads come from the 128-token test at 6 GiB.</p>
+  </div>
+  <div class="card rv" style="margin-top:22px">
+    <h3>Does bonus 1 really cost nothing?</h3>
+    <p class="note">100 questions could hide a loss of a few points. So, with the outcomes written down first: 200 more maths questions, all 164 coding problems of HumanEval (each answer run against its own tests), and the whole thing again on a second model. The bar we set: no more than 2 points worse, and no significant difference. Each line is the 95% range for bonus 1 minus no bonus.</p>
+    <svg id="forestSvg" viewBox="0 0 900 300" role="img" aria-label="Accuracy difference of bonus 1 against no bonus on three tests, with 95% intervals"></svg>
+    <div class="fstats">
+      <div><b>94.3 vs 93.7%</b><span>Gemma-26B, 300 maths questions: 3 lost, 5 gained (p = 0.73). 1.6× the speed of no bonus.</span></div>
+      <div><b>157 = 157</b><span>Gemma-26B, 164 coding problems: the very same problems pass and fail. 1.6× the speed.</span></div>
+      <div><b>93.0 vs 94.5%</b><span>Qwen3-30B, 200 maths questions: 3 lost, 0 gained (p = 0.25). 1.9× while answering, 1.4× in the speed test.</span></div>
+    </div>
+    <p class="note" style="margin:14px 0 0">Gemma passes on both tasks. Qwen keeps accuracy within the bar, but all three questions that differ went against the bonus, so a small loss is possible, and in the 128-token speed test bonus 1 is 1.42 times lock and hint, just under the 1.5 we asked for. Both are reported as measured.</p>
+  </div>
+</div></section>
+
+<section id="calc"><div class="wrap">
+  <div class="k">13 · Try it</div>
+  <h2>Would your machine fall off the cliff?</h2>
+  <p>Put in a model, the memory it may use and a drive. This is the rule of thumb from the <b>Why it works</b> tab turned into a calculator: when the cache is too small, Linux re-reads most of the file for every token, and a lock leaves only the unlocked part to re-read. A guide, not a thesis result.</p>
+  <div class="card rv calc">
+    <div class="presets">
+      <button class="btn" data-pre="0">Our test: Qwen3-4B, 70% of the file</button>
+      <button class="btn" data-pre="1">8B model with 3.3 GiB to spare</button>
+      <button class="btn" data-pre="2">70B model, 32 GiB, fast SSD</button>
+    </div>
+    <div class="ctl">
+      <label>Model file <b id="cfv"></b><input type="range" id="cf" min="0.5" max="48" step="0.1"></label>
+      <label>Memory it may use <b id="cmv"></b><input type="range" id="cm" min="0.5" max="64" step="0.1"></label>
+      <label>Drive, effective read <b id="cdv"></b><input type="range" id="cd" min="100" max="7000" step="50"></label>
+      <label>Speed with everything in memory <b id="csv"></b><input type="range" id="cs" min="0.5" max="100" step="0.5"></label>
+    </div>
+    <div class="calcout"><div class="calcverdict" id="cVerdict"></div><div id="cBars"></div><p class="note" id="cNote" style="margin:12px 0 0"></p></div>
+    <details style="margin-top:16px"><summary style="font-size:17px">How good is this rule, on our own models?</summary>
+      <div class="tw"><table class="mini" style="margin-top:12px"><tr><th>Model</th><th>Touched per token</th><th>Locked</th><th>Rule: unlocked pages</th><th>Measured read</th><th>Above the rule</th></tr>
+        <tr><td>TinyLlama 1.1B</td><td>601</td><td>339</td><td>274</td><td>279</td><td>+2%</td></tr>
+        <tr><td>Qwen3-1.7B</td><td>1,050</td><td>559</td><td>516</td><td>585</td><td>+13%</td></tr>
+        <tr><td>Qwen3-4B</td><td>2,376</td><td>1,252</td><td>1,151</td><td>1,205</td><td>+5%</td></tr>
+        <tr><td>Qwen3.5-4B</td><td>2,604</td><td>1,384</td><td>1,245</td><td>1,311</td><td>+5%</td></tr>
+        <tr><td>Qwen3-8B</td><td>4,455</td><td>2,524</td><td>1,949</td><td>2,141</td><td>+10%</td></tr>
+        <tr><td>Qwen3.5-9B</td><td>4,861</td><td>2,870</td><td>2,003</td><td>2,202</td><td>+10%</td></tr></table></div>
+      <p class="note" style="margin-top:10px">MiB per token, cap at 70% of the file and 75% of the cap locked. The rule: a token reads again every page it touches that is not locked, because Linux keeps almost none of that part. Replaying each model page by page gives these figures, and hardware always reads a little more (2 to 13%). The calculator above has no tensor map, so it uses the file size as the pages a token touches. That is within 11% of the truth on these models (90 to 100% of the file) and puts the rule between 14% below and 16% above the measured read. Speed follows reads divided by drive speed. With 1,300 MiB/s, about what this laptop's drive delivered (1,100 to 1,600 depending on the model), the predicted speed is within 40% of the measured one on all six models and within 10% on three. Stock Linux read between 59% and 95% of the file at that cap, so stock is shown as a range.</p>
+    </details>
+    <p class="note" style="margin:12px 0 0">Outside what we tested: caps below half the file, models above 9 billion weights, other drives and other machines. Speeds with a 90% lock or above were not measured.</p>
+  </div>
+</div></section>
+
+<section id="wrong"><div class="wrap">
+  <div class="k">14 · What went wrong</div>
+  <h2>The parts that did not survive.</h2>
+  <div class="fails">
+    <div class="card fail rv"><h3>A result we withdrew</h3><p>A background watcher looked faster than locking, 4.38 against 4.19 tokens per second. Its own reads had not been counted against the memory cap. Counted properly it ran at 3.68, behind locking.</p></div>
+    <div class="card fail rv"><h3>A doubling we do not count</h3><p>One early run nearly doubled the speed, 2.69 to 5.22 tokens per second. It started with 2 to 3 GB of the file already in memory, and it was never repeated. A lead is not a result, so it is not in the numbers.</p></div>
+    <div class="card fail rv"><h3>A leak that was not there</h3><p>A spy program, running as an ordinary user, guessed which experts a token used from read timings: 19.7% right against 12.5% by chance. Repeated 40 times from a cold start: 12.4% against 12.6%. That is chance. The first test had a warm cache.</p></div>
+    <div class="card fail rv"><h3>A kernel module that never beat stock</h3><p>It gives pinned memory back under pressure, lowest priority first. It does that exactly as designed and limits the damage from pinning too much. It never got above stock.</p></div>
+    <div class="card fail rv"><h3>Our own prediction missed</h3><p>The simulator said the 930 MiB valve arm would cause about 1.8 times stock's page faults. Measured: 1.33. The valve helped less than the simulation said, and the thesis says so.</p></div>
+    <div class="card fail rv"><h3>A logging bug</h3><p>We believed the expert log flushed after every row. It flushed at exit. We found it when the controller saw nothing, fixed it, and recorded the correction.</p></div>
+    <div class="card fail rv"><h3>Expectations that missed</h3><p>Before the lock-size sweep it was written down that 85% locked would be no better than 75%. On TinyLlama it was better. Two smaller predictions also missed, one by a single run and one by 0.01. Each is recorded with its numbers.</p></div>
+    <div class="card fail rv"><h3>Our Pi forecast for stock</h3><p>We predicted stock on the Pi from the laptop's reads and the stick's speed. All three missed by 40% or more. On the Pi, stock reads 13 to 24% more per token than on the laptop, and its many small reads get only 52 to 55 MiB/s from the stick, against 72 to 84 for the lock. The lock forecast hit on two of three models.</p></div>
+    <div class="card fail rv"><h3>A cache we did not know about</h3><p>The question server keeps every finished request in memory by default, up to 8 GiB. Under our 6 GiB limit it crowded out the model, slowed each block of questions as it went, and got the server killed twice in one night. The answers were fine and the job resumed where it stopped, but every speed logged while answering was about a quarter too low. With the cache off, the bonus ratio came out the same: 1.64 before and after.</p></div>
+    <div class="card fail rv"><h3>A quality score that looked fine</h3><p>Per token, bonus 4 kept the model's top choice 78.6% of the time, so we expected 5 to 15 points lost on maths. It lost 37. Small changes add up over a 250-token answer, and 22 answers wandered until they hit the token limit. The bonus is now judged by task accuracy, not by per-token scores.</p></div>
+  </div></section>
+
+<section id="end"><div class="wrap">
+  <div class="k">15 · Where it ends</div>
+  <h2>What this shows, and what it does not.</h2>
+  <div class="grid2">
+    <div class="card rv"><h3>It shows</h3>
+      <p>When the model does not fit, <b>lock the tensors every token reads</b> and leave the rest to the kernel. It is simple, needs no kernel changes, and works on six models from three families (Llama, Qwen3 and Qwen3.5), four prompts each, and on one more that already fits. It held on a second machine too: a Raspberry Pi 4 reading from a USB stick, 1.6 to 2.9 times stock.</p>
+      <p>Locking experts, in every way we tried, does not beat that. On a 26-billion-weight expert model in 6 GiB, the lock plus a read-ahead hint gives 1.23 times stock with identical output, and a gentle router bonus 1.8 times, with the same accuracy on 300 maths questions and the same 157 of 164 coding problems passed. A strong bonus is faster still and clearly worse. A second expert model, Qwen3-30B-A3B, gave the same picture: 1.23 and 1.74 times stock, accuracy within 1.5 points.</p></div>
+    <div class="card rv"><h3>It does not show</h3>
+      <p>Anything about phones. Two machines is not many: one laptop and one Raspberry Pi 4. Dense models above 9 billion weights. Whether bonus 1 costs one to three points: 300 questions on Gemma and 200 on Qwen cannot rule it out, and on Qwen the three questions that differed all went against it. Two expert models is not many. Small effects, such as the +8% on the expert model, which are unconfirmed. Whether a smarter kernel policy would help. Locking closed 53 to 71% of the gap to a perfect policy in our early tests, so there is room, and nobody has built that policy.</p>
+      <p>The biggest gains are at about 0.5 to 2 tokens per second. That is slow. This is a study of the worst case, not of comfortable use.</p></div>
+  </div>
+  <div class="grid3 rv" style="margin-top:26px">
+    <div class="card"><h3><a href="report.md">The report</a></h3><p class="note">The whole project in one document: method, every experiment with its tables, the negative results and the limitations.</p></div>
+    <div class="card"><h3><a href="research-log.md">The research log</a></h3><p class="note">One dated entry per decision, correction or retracted result, in the order they happened.</p></div>
+    <div class="card"><h3><a href="reproducibility.md">Reproduce it</a></h3><p class="note">The machine, versions and hashes, and one command for each result. The plans with expected outcomes are in <code>experiments/hardware-evaluation/plans/</code>.</p></div>
+  </div>
+  <p class="note" style="margin-top:18px">Code, run folders and the plans written before each experiment are in the repository, one folder per experiment under <code>experiments/</code>.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="k">16 · Questions people ask</div>
+  <h2>FAQ and glossary.</h2>
+  <div class="rv">
+    <details><summary>Why not just buy more memory?</summary><p>That is the right answer when you can. The setting here is where you cannot: phones, small boards, or many models sharing one machine. We tested a laptop with an artificial limit and do not claim phone numbers.</p></details>
+    <details><summary>Does locking change what the model writes?</summary><p>No. Locking decides what stays in memory, not what is computed. With temperature 0 the text was identical across the settings we compared (the identity check is in <code>docs/research-log.md</code>, entry of 2026-12-07). On TinyLlama and Qwen3-4B we also compared the full scores for every possible next token: identical, mean KL divergence 0 (the <b>Same logits</b> tab). The router bonus on the expert model is the one change that does alter the output, on purpose, which is why it was tested for accuracy.</p></details>
+    <details><summary>Does locking starve other programs?</summary><p>In the one test we ran, a neighbour reading a 2.4 GB file in a loop read at 674 MiB/s against 686 MiB/s without our lock, 2% slower, and the locked model still beat stock beside it. One test, so treat it as a first look.</p></details>
+    <details><summary>Is 1.9 times faster a big deal at one token per second?</summary><p>Honestly, it is a worst-case study. Qwen3-4B went from 0.58 to 1.12 tokens per second at a 70% cap. Better, still slow. The finding is about what to do when memory is short, not about comfortable speeds.</p></details>
+    <details><summary>Why a laptop and a Raspberry Pi?</summary><p>The laptop carries the main study. The Pi checks that the result is not a property of one machine: another CPU type (ARM), another kernel, a much slower drive and a smaller memory. The cliff and the lock held on all three models we ran there. We also cross-checked with a virtual machine that predicted the laptop's speed ratios. Phones were not tested.</p></details>
+    <details><summary>Is the router bonus cheating?</summary><p>It changes which experts compute each token, so the answers can change. That is why it was not judged by speed alone: every setting answered the same 100 maths questions. A bonus of 1 kept accuracy (94 against 92) at 1.58 times the speed, so it went on to 300 maths questions (94.3 against 93.7%), 164 coding problems (the same 157 passed) and a second model (93.0 against 94.5% on 200). Stronger bonuses were faster and clearly worse. The lock and the hint never change the output.</p></details>
+    <details><summary>Can a higher CPU priority fix it?</summary><p>No. On Qwen3-8B with 16 busy background workers, <code>nice -20</code> on every model thread recovered 88% of the undisturbed speed with plenty of memory, but only 38% at an 80% cap, and the number of page faults per token did not go down. Priority helps when the CPU is the bottleneck, not when the disk is.</p></details>
+    <details><summary>What is eBPF, and does watching slow the model down?</summary><p>eBPF lets a program run inside the Linux kernel when something happens, after the kernel has checked that it is safe. The recorder uses it to count page events in kernel memory. With the full page trace off it cost nothing measurable (2.43 against 2.41 tokens per second). With it on, decode was 20 to 28% slower, but the data read per token matched the untraced runs, so the traces describe the real behaviour. See the Recorder section.</p></details>
+    <details><summary>Why can a small lock make things slower?</summary><p>Scattered locked tensors break readahead for the rest of the file, and the lock removes pages Linux used to keep for free. At a 450 MiB cap a 10% lock read 554 MiB per token against 454 with no lock. It breaks even at about 40% of the cap. See the section "Why it is worse than the textbook".</p></details>
+    <details><summary>Where are the full numbers?</summary><p>In <a href="report.md">the report</a>, which has every table with the folder that holds the runs, and in <a href="research-log.md">the research log</a>. The "How sure" tab in the results sorts every claim by how much weight it can carry.</p></details>
+    <details><summary>Could the kernel just do this itself?</summary><p>Possibly. Linux pushes out the book it needs next because a scan over a file larger than memory is the worst case for a recent-use rule. A kernel policy that detects such scans is real engineering and was not built here. Related work, cited in the paper, goes in that direction.</p></details>
+  </div>
+  <h3 style="margin:44px 0 12px">Glossary</h3>
+  <div class="gloss rv">
+    <div><b>Token</b><span>A piece of text, about three quarters of a word. The model writes one at a time.</span></div>
+    <div><b>Weights</b><span>The numbers that make up the model. They are what sits in the model file.</span></div>
+    <div><b>Page cache</b><span>The part of memory Linux uses to keep recently read pieces of files, in 4 KiB pages. The shelf in this page.</span></div>
+    <div><b>Eviction</b><span>Throwing a page out of memory to make room. If it is needed again, it has to be fetched from the SSD again.</span></div>
+    <div><b>LRU</b><span>Least recently used. The rule that pushes out the page touched longest ago. Good for most programs, bad for a loop over a file larger than memory.</span></div>
+    <div><b>Thrashing</b><span>Pages being pushed out and fetched again over and over, so most reads go to the SSD.</span></div>
+    <div><b>Lock (mlock)</b><span>A request that tells Linux to keep certain pages in memory and never push them out. Locked pages count against the memory limit.</span></div>
+    <div><b>cgroup</b><span>A Linux feature that limits what a group of programs may use. Our memory cap is a cgroup limit.</span></div>
+    <div><b>Cold cache</b><span>Starting a run with none of the model file in memory, so every run starts from the same place.</span></div>
+    <div><b>Tok/s</b><span>Tokens per second, the speed of the model.</span></div>
+    <div><b>Mixture of experts</b><span>A model with many small sub-networks, called experts. A router picks a few for each token. OLMoE and Gemma-4-26B-A4B are the ones we tested.</span></div>
+    <div><b>Router bonus</b><span>A nudge added to the router's score for experts that are already in memory, so it picks them more often. Faster, but it changes the output.</span></div>
+    <div><b>Read-ahead hint</b><span>A call (<code>madvise WILLNEED</code>) that asks Linux to start reading part of a file before the program touches it.</span></div>
+    <div><b>KL divergence</b><span>A measure of how far two sets of next-token scores are apart. 0 means identical.</span></div>
+    <div><b>GSM8K</b><span>A public set of school maths word problems with one numeric answer each, used to check that a change does not make the model worse.</span></div>
+    <div><b>Spread</b><span>The difference between the fastest and slowest run of a setting. Our noise measure.</span></div>
+    <div><b>SSD / NVMe</b><span>The laptop's drive. Reading from it is roughly a hundred times slower than reading from memory.</span></div>
+    <div><b>eBPF</b><span>A way to run small, checked programs inside the Linux kernel when an event happens. The recorder uses it to watch page events cheaply.</span></div>
+    <div><b>Multi-gen LRU</b><span>Newer Linux page-reclaim code that sorts pages into generations by age instead of keeping one list. It explains the two eviction groups.</span></div>
+    <div><b>Readahead</b><span>Linux reading more of a file than the program asked for, in the hope it is needed next. Useful for a scan, wasted when the extra pages are evicted before use.</span></div>
+    <div><b>Major fault</b><span>A page fault that has to read the page from the drive. A minor fault is satisfied from memory.</span></div>
+    <div><b>Optimal policy</b><span>Belady's rule: with perfect knowledge of the future, always evict the page whose next use is furthest away. The best any policy can do, used as a ceiling.</span></div>
+    <div><b>Direct I/O</b><span>Reading a file without going through the page cache. The program keeps its own copy.</span></div>
+  </div>
+</div></section>
+<footer>Numbers come from the run results in the repository and the dated entries in <code>docs/research-log.md</code>. The eviction-age chart, the lock-size chart and the recorder's token lines are real data from the repository. The MGLRU-off curve is drawn around its recorded position, and the page-event lines in the recorder are samples of the real format. The scan, race, stepper, routing and slot games are simulations written for this page, and the two calculators are back-of-envelope rules, not thesis results. The Raspberry Pi race replays measured speeds, sped up, and the bonus dial shows the real answer to each of the 100 questions. Last updated 2026-12-19.</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- glossary tooltips ----------
+const GLOSS={
+ token:"A piece of text, about three quarters of a word. The model writes one at a time.",
+ cgroup:"A Linux feature that puts a ceiling on how much memory a group of programs may use. We use it to pretend the laptop is small.",
+ ssd:"The laptop's drive. Reading from it is roughly a hundred times slower than reading from memory.",
+ ebpf:"A way to run small, checked programs inside the Linux kernel when an event happens, such as a page being added to the cache, without changing the kernel. Used here to count and log page events cheaply.",
+ moe:"Mixture of experts. The model has many small sub-networks, called experts, and a router picks a few for each token.",
+ bonus:"A nudge to the router towards experts already in memory. Fewer reads, but the output changes.",
+ gsm8k:"A public set of school maths word problems, each with one numeric answer."
+};
+const tip=$('#tip');
+function showTip(t,e){tip.textContent=GLOSS[t.dataset.t]||'';tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-310)+'px';tip.style.top=(e.clientY+18)+'px'}
+document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('.term');if(t)showTip(t,e)});
+document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('.term');if(t&&tip.style.opacity==='1')showTip(t,e)});
+document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('.term'))tip.style.opacity=0});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.term');if(t){showTip(t,e);setTimeout(()=>tip.style.opacity=0,3500)}});
+
+// ---------- theme, progress, reveal, nav ----------
+let COL={};
+function palette(){const cs=getComputedStyle(document.documentElement);const g=n=>cs.getPropertyValue(n).trim();
+  COL={locked:g('--accent'),cached:g('--good'),disk:g('--disk'),miss:g('--bad'),now:g('--warn'),evict:g('--evict')}}
+palette();
+$('#theme').onclick=()=>{const r=document.documentElement;const dark=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b0d12';r.dataset.theme=dark?'light':'dark';palette();shelves.forEach(s=>s.draw())};
+addEventListener('scroll',()=>{
+  const h=document.documentElement;$('#progress').style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%';
+  let cur='top';$$('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+  if(cur==='problem')cur='top';
+  $$('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+cur;a.classList.toggle('on',on);if(on&&a.scrollIntoView&&$('#nav').scrollWidth>$('#nav').clientWidth)$('#nav').scrollLeft=a.offsetLeft-80})
+},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(x=>io.observe(x));
+function countUp(el){const to=+el.dataset.to,dec=+el.dataset.dec,t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/1100),v=to*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec);if(k<1)requestAnimationFrame(f)})(t0)}
+if(!REDUCE)$$('.cnt').forEach(countUp);
+
+// ---------- bars, updated in place so nothing flashes ----------
+function bars(el,rows,opt={}){
+  const max=opt.max||Math.max(...rows.map(r=>r.v));
+  const sig=rows.map(r=>r.c).join('|');
+  if(el.children.length!==rows.length||el.dataset.sig!==sig){
+    el.dataset.sig=sig;
+    el.innerHTML=rows.map(r=>`<div class="barrow"><div class="lab"></div><div class="trk"><div class="fill" style="background:${r.c||'var(--accent)'}"></div></div><div class="val"></div></div>`).join('');
+  }
+  [...el.children].forEach((row,i)=>{
+    const r=rows[i];row.querySelector('.lab').textContent=r.l;
+    const dd=opt.dec??2;row.querySelector('.val').textContent=r.v.toLocaleString('en-US',{minimumFractionDigits:dd,maximumFractionDigits:dd})+(opt.unit||'');
+    const f=row.querySelector('.fill');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>f.style.width=Math.min(100,100*r.v/max).toFixed(1)+'%'));
+  });
+}
+const GREY='var(--disk)',BLUE='var(--accent)',RED='var(--bad)';
+bars($('#p1'),[{l:'Stock Linux',v:0.58,c:GREY},{l:'Lock what every token reads',v:1.12,c:BLUE}],{unit:' tok/s',max:1.3});
+
+// ---------- cache model ----------
+class Cache{
+  constructor(cap,policy){this.cap=cap;this.policy=policy;this.order=[];this.set=new Set();this.evicted=-1}
+  access(id){
+    this.evicted=-1;
+    if(this.set.has(id)){const i=this.order.indexOf(id);this.order.splice(i,1);this.order.push(id);return true}
+    if(this.cap<=0)return false;
+    if(this.order.length>=this.cap){const out=this.policy==='newest'?this.order.pop():this.order.shift();this.set.delete(out);this.evicted=out}
+    this.order.push(id);this.set.add(id);return false;
+  }
+}
+const MISS_COST=12;
+
+// ---------- shelf renderer ----------
+class Shelf{
+  constructor(cv,o={}){this.cv=cv;this.ctx=cv.getContext('2d');this.n=o.n||100;this.cols=o.cols||10;this.rate=o.rate||90;this.vis=false;this.soft=o.soft||false;this.cur=-1;
+    this.cfg={ram:o.ram??100,lock:o.lock??0,policy:o.policy||'oldest'};this.reset();this.fit()}
+  fit(){const d=Math.min(devicePixelRatio||1,2),r=this.cv.getBoundingClientRect();this.cv.width=Math.max(1,Math.round(r.width*d));this.cv.height=Math.max(1,Math.round(r.height*d));this.d=d}
+  reset(cfg,warm){
+    if(cfg)Object.assign(this.cfg,cfg);
+    const {ram,lock,policy}=this.cfg;this.lock=Math.min(lock,ram);
+    this.cache=new Cache(ram-this.lock,policy);
+    if(warm)for(let i=this.lock;i<this.n;i++)this.cache.access(i);
+    this.pos=this.lock;this.t=0;this.busy=0;this.cur=-1;
+    this.flash=new Float32Array(this.n);this.evFlash=new Float32Array(this.n);
+    this.passMiss=0;this.passEvict=0;this.passTime=0;this.lastMiss=null;this.lastEvict=null;this.lastTime=null;this.passes=0;
+    this.tot={fetch:0,evict:0,hit:0};this.log=[];this.logv=0}
+  step(units){
+    this.t+=units;let guard=0;
+    while(this.t>=this.busy&&guard++<600){
+      const id=this.pos,hit=this.cache.access(id),cost=hit?1:MISS_COST;
+      if(!hit){
+        this.flash[id]=1;this.passMiss++;this.tot.fetch++;
+        const ev=this.cache.evicted;
+        if(ev>=0){this.evFlash[ev]=1;this.passEvict++;this.tot.evict++}
+        this.log.unshift({id,ev});if(this.log.length>5)this.log.pop();this.logv++;
+      }else this.tot.hit++;
+      this.passTime+=cost;this.busy+=cost;this.cur=id;this.pos++;
+      if(this.pos>=this.n){this.pos=this.lock;this.passes++;this.lastMiss=this.passMiss;this.lastEvict=this.passEvict;this.lastTime=this.passTime+this.lock;this.passMiss=0;this.passEvict=0;this.passTime=0}
+    }
+    if(guard>=600)this.busy=this.t;
+    const dec=units/(MISS_COST*2.2);
+    for(let i=0;i<this.n;i++){if(this.flash[i]>0)this.flash[i]=Math.max(0,this.flash[i]-dec);if(this.evFlash[i]>0)this.evFlash[i]=Math.max(0,this.evFlash[i]-dec)}
+  }
+  draw(){
+    const c=this.ctx,W=this.cv.width,H=this.cv.height,cols=this.cols,rows=Math.ceil(this.n/cols);
+    c.clearRect(0,0,W,H);
+    const gap=this.soft?4*this.d:Math.max(3,W/cols*.12),cw=(W-gap*(cols+1))/cols,ch=(H-gap*(rows+1))/rows;
+    for(let i=0;i<this.n;i++){
+      const x=gap+(i%cols)*(cw+gap),y=gap+Math.floor(i/cols)*(ch+gap),rad=Math.min(cw,ch)*.22;
+      const col=i<this.lock?COL.locked:this.cache.set.has(i)?COL.cached:COL.disk;
+      c.globalAlpha=this.soft?.8:1;c.fillStyle=col;rr(c,x,y,cw,ch,rad);c.fill();
+      if(this.flash[i]>0){c.globalAlpha=this.flash[i];c.fillStyle=COL.miss;rr(c,x,y,cw,ch,rad);c.fill()}
+      if(this.evFlash[i]>0){c.globalAlpha=Math.min(1,this.evFlash[i]*1.2);c.fillStyle=COL.evict;rr(c,x,y,cw,ch,rad);c.fill();
+        c.globalAlpha=this.evFlash[i];c.strokeStyle=COL.evict;c.lineWidth=2*this.d;rr(c,x-2,y-2,cw+4,ch+4,rad*1.2);c.stroke()}
+      if(i===this.cur){c.globalAlpha=1;c.strokeStyle=COL.now;c.lineWidth=2.5*this.d;rr(c,x-1,y-1,cw+2,ch+2,rad*1.1);c.stroke()}
+    }
+    c.globalAlpha=1;
+  }
+}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+
+// one shared loop, 30 fps, only for shelves that are on screen
+const shelves=[];let last=performance.now(),acc=0;
+function track(s){shelves.push(s);new IntersectionObserver(es=>es.forEach(e=>s.vis=e.isIntersecting)).observe(s.cv)}
+function frame(t){
+  requestAnimationFrame(frame);
+  acc+=t-last;last=t;if(acc<33)return;
+  const sec=Math.min(acc,100)/1000;acc=0;
+  if(document.hidden)return;
+  for(const s of shelves)if(s.vis&&s.running!==false){s.step(s.rate*sec);s.draw();if(s.onframe)s.onframe()}
+}
+requestAnimationFrame(frame);
+addEventListener('resize',()=>shelves.forEach(s=>{s.fit();s.draw()}));
+
+// hero
+const hero=new Shelf($('#heroCv'),{n:260,cols:26,ram:200,policy:'oldest',rate:260,soft:true});if(REDUCE)hero.running=false;track(hero);
+$('#top').addEventListener('mousemove',e=>{const r=$('#top').getBoundingClientRect();$('#top').style.setProperty('--mx',(100*(e.clientX-r.left)/r.width)+'%');$('#top').style.setProperty('--my',(100*(e.clientY-r.top)/r.height)+'%')});
+
+// ---------- scan (scroll story) ----------
+const SCENES=[{ram:100,lock:0,policy:'oldest'},{ram:80,lock:0,policy:'oldest'},{ram:80,lock:0,policy:'newest'},{ram:80,lock:60,policy:'oldest'},{ram:80,lock:60,policy:'newest'}];
+const scan=new Shelf($('#scanCv'),{rate:75});track(scan);
+const tickLis=[];for(let i=0;i<5;i++){const li=document.createElement('li');$('#tick').appendChild(li);tickLis.push(li)}
+let lastLogv=-1;
+scan.onframe=()=>{
+  if(scan.logv===lastLogv)return;lastLogv=scan.logv;
+  scan.log.forEach((e,i)=>{tickLis[i].innerHTML=`<i>fetch ${e.id}</i>`+(e.ev>=0?` · <u>push out ${e.ev}</u>`:' · shelf had room')});
+  for(let i=scan.log.length;i<5;i++)tickLis[i].textContent='';
+  $('#tickTot').textContent=`${scan.tot.fetch} fetched · ${scan.tot.evict} pushed out · ${scan.tot.hit} hits`};
+function passStats(cfg,n=100){
+  const lock=Math.min(cfg.lock,cfg.ram),c=new Cache(cfg.ram-lock,cfg.policy);let miss=0,ev=0,time=0;
+  for(let p=0;p<3;p++){miss=0;ev=0;time=0;for(let i=lock;i<n;i++){const hit=c.access(i);if(!hit){miss++;if(c.evicted>=0)ev++}time+=hit?1:MISS_COST}time+=lock}
+  return{miss,ev,hit:n-miss,time}}
+function setScene(i){
+  const cfg=SCENES[i],st=passStats(cfg),sp=10000/st.time;
+  scan.reset(cfg,true);lastLogv=-1;$('#tickTot').textContent='nothing yet';tickLis.forEach(l=>l.textContent='');
+  $('#hudMiss').textContent=st.miss;$('#hudEvict').textContent=st.ev;$('#hudHit').textContent=st.hit;
+  $('#hudSpeed').textContent=sp.toFixed(0);$('#hudBar').style.width=Math.min(100,sp)+'%'}
+setScene(0);
+$$('.step').forEach(x=>{new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+  $$('.step').forEach(y=>y.classList.remove('on'));x.classList.add('on');
+  setScene(+x.dataset.i)}}),{rootMargin:'-42% 0px -42% 0px'}).observe(x)});
+
+// ---------- step-through ----------
+const H={N:10,pos:0,cache:null,cfg:{slots:6,lock:0,policy:'oldest'},tot:{hit:0,fetch:0,evict:0},row:{hit:0,fetch:0,evict:0},passes:[],log:[],cur:-1,out:-1,timer:null,vis:false,shown:''};
+function hoodLayout(){
+  $('#hTiles').innerHTML=Array.from({length:H.N},(_,i)=>`<div class="tile">${i}</div>`).join('');
+  const c=H.cfg,cap=c.slots-c.lock;
+  $('#hShelf').innerHTML=(c.lock?Array.from({length:c.lock},()=>'<div class="slotbox lock"></div>').join('')+'<div class="sep"></div>':'')+
+    Array.from({length:cap},()=>'<div class="slotbox"></div>').join('')+'<div class="outbox" id="hOut">pushed out: -</div>';
+  $('#hAxis').innerHTML=cap>0?(c.policy==='oldest'?'<span>← oldest, goes first</span><span>newest →</span>':'<span>← oldest</span><span>newest, goes first →</span>'):'';
+}
+function hoodReset(keepLayout){
+  const c=H.cfg;c.lock=Math.min(c.lock,c.slots);
+  H.cache=new Cache(c.slots-c.lock,c.policy);H.pos=0;H.cur=-1;H.out=-1;
+  H.tot={hit:0,fetch:0,evict:0};H.row={hit:0,fetch:0,evict:0};H.passes=[];H.log=[];H.shown='';
+  hoodLayout();hoodRender();
+}
+function hoodStep(){
+  const c=H.cfg,id=H.pos;let line,cls,ev=-1;
+  if(id<c.lock){line=`Read book ${id}. It is locked, so it is always on the shelf.`;cls='lock';H.row.hit++;H.tot.hit++}
+  else{
+    const hit=H.cache.access(id);
+    if(hit){line=`Read book ${id}. It is on the shelf, no SSD trip. It becomes the newest.`;cls='hit';H.row.hit++;H.tot.hit++}
+    else{
+      H.row.fetch++;H.tot.fetch++;ev=H.cache.evicted;
+      if(ev>=0){H.row.evict++;H.tot.evict++;line=`Read book ${id}. Not on the shelf, so fetch it from the SSD. The shelf is full, so book ${ev} (the ${c.policy==='oldest'?'oldest':'newest'}) is pushed out.`;cls='evict'}
+      else{line=`Read book ${id}. Not on the shelf, so fetch it from the SSD. There is a free slot, so nothing is pushed out.`;cls='fetch'}
+    }
+  }
+  H.log.unshift({line,cls});if(H.log.length>7)H.log.pop();
+  H.cur=id;H.out=ev;H.pos++;
+  if(H.pos>=H.N){H.pos=0;H.passes.push({...H.row});if(H.passes.length>5)H.passes.shift();H.row={hit:0,fetch:0,evict:0}}
+  hoodRender();
+}
+function hoodRender(){
+  const c=H.cfg,cap=c.slots-c.lock;
+  $$('#hTiles .tile').forEach((t,i)=>{t.className='tile'+(i<c.lock?' lk':H.cache.set.has(i)?' sh':'')+(i===H.cur?' cur':'')+(i===H.out?' gone':'')});
+  const boxes=$$('#hShelf .slotbox');let k=0;
+  for(let i=0;i<c.lock;i++){boxes[k].textContent=i;k++}
+  const ord=H.cache.order,full=cap>0&&ord.length>=cap,victim=full?(c.policy==='oldest'?0:ord.length-1):-1;
+  for(let i=0;i<cap;i++){
+    const b=boxes[k+i],v=i<ord.length?String(ord[i]):'';
+    const changed=b.textContent!==v;
+    b.className='slotbox'+(v!==''?' full':'')+(i===victim?' victim':'');
+    b.textContent=v;
+    if(changed&&v!==''){void b.offsetWidth;b.classList.add('pop')}
+  }
+  const out=$('#hOut');if(out){out.textContent='pushed out: '+(H.out>=0?H.out:'-');out.classList.toggle('on',H.out>=0)}
+  const lis=H.log.map(e=>`<li class="${e.cls}">${e.line}</li>`).join('')||'<li>Press Step to read book 0.</li>';
+  if(H.shown!==lis){$('#hLog').innerHTML=lis;H.shown=lis}
+  $('#cHit').textContent=H.tot.hit;$('#cFetch').textContent=H.tot.fetch;$('#cEvict').textContent=H.tot.evict;
+  const pt=`<table class="mini"><tr><th>Pass</th><th>Fetched</th><th>Pushed out</th><th>On shelf</th></tr>${H.passes.map((p,i)=>`<tr><td>#${i+1}</td><td>${p.fetch}</td><td class="ev">${p.evict}</td><td>${p.hit}</td></tr>`).join('')||'<tr><td colspan="4" class="note">Finish a pass of 10 books to see its row.</td></tr>'}</table>`;
+  if($('#hPasses').dataset.v!==pt){$('#hPasses').innerHTML=pt;$('#hPasses').dataset.v=pt}
+}
+function hoodPlay(on){
+  if(on&&!H.timer)H.timer=setInterval(()=>{if(H.vis)hoodStep()},650);
+  if(!on&&H.timer){clearInterval(H.timer);H.timer=null}
+  $('#hPlay').textContent=H.timer?'Pause':'Auto';
+}
+function hoodCfg(){
+  H.cfg.slots=+$('#hSlots').value;$('#hLock').max=Math.min(H.cfg.slots,H.N);
+  H.cfg.lock=Math.min(+$('#hLock').value,H.cfg.slots);$('#hLock').value=H.cfg.lock;
+  H.cfg.policy=$('#hPol').value;
+  $('#hSlotsV').textContent=H.cfg.slots;$('#hLockV').textContent=H.cfg.lock;hoodReset();
+}
+$('#hSlots').oninput=hoodCfg;$('#hLock').oninput=hoodCfg;$('#hPol').onchange=hoodCfg;
+$('#hStep').onclick=hoodStep;
+$('#hPass').onclick=()=>{const left=H.N-H.pos;for(let i=0;i<left;i++)hoodStep()};
+$('#hPlay').onclick=()=>hoodPlay(!H.timer);
+$('#hReset').onclick=()=>{hoodPlay(false);hoodReset()};
+$$('[data-pre]').forEach(b=>b.onclick=()=>{
+  const p={linux:[6,0,'oldest'],newest:[6,0,'newest'],lock:[6,4,'oldest'],fits:[10,0,'oldest']}[b.dataset.pre];
+  $('#hSlots').value=p[0];$('#hLock').value=p[1];$('#hPol').value=p[2];hoodPlay(false);hoodCfg()});
+new IntersectionObserver(es=>es.forEach(e=>{H.vis=e.isIntersecting;if(!H.vis)hoodPlay(false)})).observe($('#hood'));
+hoodCfg();
+
+// ---------- race ----------
+function Reader(host,title,lock0,pol0){
+  host.innerHTML=`<div style="margin-bottom:8px"><b style="font:600 20px var(--serif)">${title}</b></div>
+  <div class="ctl" style="margin:0 0 10px"><label>Locked <input type="range" min="0" max="80" value="${lock0}"><b>${lock0}</b></label>
+  <select><option value="oldest">oldest out (Linux)</option><option value="newest">newest out</option></select></div>
+  <canvas></canvas>
+  <div class="meters"><div><b>0</b><span>tokens written</span></div><div><b>-</b><span>fetched per token</span></div><div class="evb"><b>-</b><span>pushed out per token</span></div><div><b>-</b><span>time per token</span></div></div>`;
+  const s=new Shelf(host.querySelector('canvas'),{rate:90,ram:80,lock:lock0,policy:pol0});s.running=false;track(s);
+  const inp=host.querySelector('input'),b=host.querySelector('.ctl b'),sel=host.querySelector('select'),m=host.querySelectorAll('.meters b');
+  sel.value=pol0;
+  s.sync=()=>{inp.max=$('#ram').value;s.reset({ram:+$('#ram').value,lock:+inp.value,policy:sel.value},true);b.textContent=inp.value;s.draw();m[0].textContent='0';m[1].textContent='-';m[2].textContent='-';m[3].textContent='-'};
+  s.onframe=()=>{m[0].textContent=s.passes;if(s.lastMiss!=null){m[1].textContent=s.lastMiss;m[2].textContent=s.lastEvict;m[3].textContent=s.lastTime.toFixed(0)+' ticks'}};
+  inp.oninput=()=>s.sync();sel.onchange=()=>s.sync();
+  return s;
+}
+const RA=Reader($('#ra'),'Reader A',0,'oldest'),RB=Reader($('#rb'),'Reader B',60,'oldest');
+let racing=false;
+function syncAll(){$('#ramv').textContent=$('#ram').value;RA.sync();RB.sync()}
+$('#ram').oninput=syncAll;
+$('#spd').oninput=()=>[RA,RB].forEach(r=>r.rate=30+$('#spd').value*30);
+$('#play').onclick=e=>{racing=!racing;[RA,RB].forEach(r=>r.running=racing);e.target.textContent=racing?'Pause':'Resume'};
+$('#reset').onclick=()=>{racing=false;[RA,RB].forEach(r=>r.running=false);$('#play').textContent='Start the race';syncAll()};
+$('#spd').oninput();setTimeout(syncAll,0);
+
+// ---------- routing viz ----------
+const R={counts:new Array(64).fill(0),prev:new Set(),tokens:0,seen:new Set(),cells:[]};
+$('#rCore').innerHTML=Array.from({length:40},()=>'<i></i>').join('');
+$('#rExp').innerHTML=Array.from({length:64},()=>'<i></i>').join('');
+R.cells=$$('#rExp i');
+function skewVal(){return +$('#eskew').value/10}
+function pick8(skew){
+  const w=Array.from({length:64},(_,i)=>Math.pow(i+1,-skew)),chosen=new Set();
+  while(chosen.size<8){let s=0;for(let i=0;i<64;i++)if(!chosen.has(i))s+=w[i];let r=Math.random()*s;
+    for(let i=0;i<64;i++){if(chosen.has(i))continue;r-=w[i];if(r<=0){chosen.add(i);break}}}
+  return chosen}
+function roll(n){
+  let overlap=0;
+  for(let k=0;k<n;k++){const p=pick8(skewVal());overlap=[...p].filter(x=>R.prev.has(x)).length;
+    p.forEach(x=>{R.counts[x]++;R.seen.add(x)});R.prev=p;R.tokens++}
+  const mx=Math.max(1,...R.counts);
+  R.cells.forEach((c,i)=>{c.classList.toggle('on',R.prev.has(i));c.style.setProperty('--h',(R.counts[i]/mx).toFixed(2))});
+  $('#rText').innerHTML=`Token ${R.tokens}: <b>${overlap}</b> of its 8 experts were also used by the token before. The core, 40 of 40, was read again. Distinct experts seen so far: <b>${R.seen.size}</b> of 64.`;
+}
+$('#rRoll').onclick=()=>roll(1);$('#rRoll20').onclick=()=>roll(20);
+$('#rReset').onclick=()=>{R.counts.fill(0);R.prev=new Set();R.tokens=0;R.seen=new Set();R.cells.forEach(c=>{c.classList.remove('on');c.style.setProperty('--h',0)});$('#rText').textContent='Press Roll.'};
+
+// ---------- slot game ----------
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function expertMisses(ram,lockD,lockE,skew){
+  const D=40,E=64,K=8,w=[];for(let i=0;i<E;i++)w.push(Math.pow(i+1,-skew));
+  const rnd=mulberry(7),c=new Cache(Math.max(0,ram-lockD-lockE),'oldest');
+  let total=0,count=0;
+  for(let tok=0;tok<700;tok++){
+    let m=0;
+    for(let i=lockD;i<D;i++)if(!c.access(i))m++;
+    const chosen=new Set();
+    while(chosen.size<K){let s=0;for(let i=0;i<E;i++)if(!chosen.has(i))s+=w[i];let r=rnd()*s,pick=-1;
+      for(let i=0;i<E;i++){if(chosen.has(i))continue;r-=w[i];if(r<=0){pick=i;break}}
+      if(pick<0)pick=[...Array(E).keys()].find(i=>!chosen.has(i));chosen.add(pick)}
+    for(const e of chosen){if(e<lockE)continue;if(!c.access(100+e))m++}
+    if(tok>=150){total+=m;count++}
+  }
+  return total/count;
+}
+function slots(){
+  const ram=+$('#eram').value,n=Math.min(+$('#elock').value,ram),s=skewVal();
+  $('#eramv').textContent=ram;$('#elockv').textContent=n;
+  $('#eskewv').textContent=s===0?'not at all':s<0.6?'a little':s<1.1?'quite':'very';
+  const nd=Math.min(n,40),base=expertMisses(ram,0,0,s),onD=expertMisses(ram,nd,0,s),onE=expertMisses(ram,0,nd,s);
+  bars($('#slotbars'),[{l:'Nothing locked',v:base,c:GREY},{l:`${nd} locks on the core`,v:onD,c:BLUE},{l:`${nd} locks on experts`,v:onE,c:RED}],
+    {dec:1,unit:' /tok',max:Math.max(base,onD,onE,1)*1.05});
+  const gd=(base-onD)/Math.max(nd,1),ge=(base-onE)/Math.max(nd,1);
+  $('#slottext').innerHTML=nd===0?'Spend some locks to see the difference. Bars are SSD fetches per token.':
+    `Each lock on the core saves <b>${gd.toFixed(2)}</b> fetches per token. Each lock on an expert saves <b>${ge.toFixed(2)}</b>. `+
+    (onE>base*1.25?'Locking experts made it worse than locking nothing. ':'')+
+    (Math.abs(gd)<0.05&&ge<-0.05?'At this size the core already fits without help, so locking it gains nothing, and locking experts takes room it needs.':gd>ge*1.2?'The core wins, because every token reads it and an expert is only used now and then.':ge>gd*1.2?'With experts this predictable they win. Our real model was not like this.':'About even at this setting.');
+}
+['#eram','#elock','#eskew'].forEach(x=>$(x).oninput=()=>{slots();$('#eskewv').textContent=$('#eskewv').textContent});slots();
+
+// ---------- spread demo ----------
+function spread(){
+  const ma=3.2,mb=+$('#spB').value,sa=+$('#spSA').value,sb=+$('#spSB').value,lo=2,hi=5,pos=v=>100*(v-lo)/(hi-lo);
+  const set=(sel,m,s)=>{const e=$(sel);e.style.left=pos(m-s/2)+'%';e.style.width=Math.max(.6,100*s/(hi-lo))+'%'};
+  set('#barA',ma,sa);set('#barB',mb,sb);
+  $('#spBv').textContent=mb.toFixed(2);$('#spSAv').textContent=sa.toFixed(2);$('#spSBv').textContent=sb.toFixed(2);
+  const gap=Math.abs(mb-ma),need=Math.max(sa,sb);
+  $('#spVerdict').innerHTML=`Gap <b>${gap.toFixed(2)}</b> against the larger spread <b>${need.toFixed(2)}</b>: `+(gap>need?'<span class="ok">counts as a real difference.</span>':'<span class="no">inside the noise, we report no difference.</span>');
+}
+['#spB','#spSA','#spSB'].forEach(x=>$(x).oninput=spread);spread();
+
+// ---------- quiz ----------
+const QS=[
+ {q:'The shelf holds 80 of 100 books. The reader goes through all 100 in order, again and again, and pushes out the oldest when full. How many SSD fetches per pass?',o:['About 20','About 50','Almost all 100'],a:2,w:'Every book is pushed out just before it is needed. In the real runs stock Linux read about 2,116 MiB per token from a 2,382 MiB file. See scene 2.'},
+ {q:'Each time a book is fetched into a full shelf, how many books are pushed out?',o:['None','One','As many as the shelf holds'],a:1,w:'One. A shelf that is already full makes room for each newcomer by pushing out exactly one book. So fetches and pushes rise together. See the stepper.'},
+ {q:'Lock 60 of those 100 books. How many fetches per pass now?',o:['About 40','About 20','Still almost 100'],a:0,w:'Locked books are never pushed out and never fetched again. In the real runs, locking cut Qwen3-4B from about 2,116 to 1,205 MiB per token.'},
+ {q:'OLMoE: lock the core, then also lock 61 popular experts picked from other prompts. Faster or slower than locking only the core?',o:['Faster','The same','Slower'],a:2,w:'3.07 against 3.46 tokens per second. Each expert lock takes a slot that something read on every token needed.'},
+ {q:'Mid-run, the memory cap drops from 5 GB to 1.2 GB. A program that bypasses the kernel cache and keeps its own copy of the model:',o:['Slows down but finishes','Is killed','Is not affected'],a:1,w:'Killed in all three runs, within a second. The ordinary file-backed model finished, 5 times slower. Two bypass copies did not even load.'},
+ {q:'A Raspberry Pi 4 reads its model from a USB stick, about 75 MiB/s against roughly 1,300 on the laptop. Qwen3-4B, 70% cap: how much faster is locking than stock there?',o:['No faster: the stick is the limit either way','About 1.9 times, like the laptop','Almost 3 times'],a:2,w:'2.91 times: 0.022 against 0.063 tokens per second. A slow drive makes every saved read count more, and stock Linux reads in small pieces that the stick handles badly.'},
+ {q:'Bonus 1 makes Gemma-26B about 1.6 times faster. On 164 coding problems, each answer run against its own tests, how many pass with the bonus and fail without it, or the other way round?',o:['None','About 5','About 15'],a:0,w:'None. Both settings pass exactly the same 157 problems. On 300 maths questions they differ on 8: 3 lost, 5 gained.'},
+ {q:'Gemma-4-26B under 6 GiB. Make the router strongly prefer experts already in memory (bonus 4). Speed rises 2.3 times. What happens to maths accuracy, 92% without the bonus?',o:['Stays about 92%','Drops to about 85%','Drops to 55%'],a:2,w:'55 of 100. Each token changes only a little, but over a 250-token answer the changes add up. A gentle bonus of 1 kept 94 of 100 at 1.6 times the speed.'},
+ {q:'Gemma-4-E4B at a 70% cap: how much faster is locking than stock?',o:['About 1.8 times','About 1.3 times','No faster at all'],a:2,w:'12.27 against 12.33. At 70% the part every token reads already fits. At 50% of the file stock drops to 0.63 and locking is 1.7 times faster.'}];
+let right=0,answered=0;
+QS.forEach((x,i)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<b>${i+1}. ${x.q}</b><div class="opts"></div><div class="why">${x.w}</div>`;
+  x.o.forEach((t,j)=>{const b=document.createElement('button');b.textContent=t;
+    b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');answered++;
+      if(j===x.a){right++;b.classList.add('right')}else{b.classList.add('wrong');d.querySelectorAll('button')[x.a].classList.add('right')}
+      $('#score').textContent=`${right} of ${answered} right so far`};
+    d.querySelector('.opts').appendChild(b)});
+  $('#quiz').appendChild(d);
+});
+
+// ---------- results ----------
+const FILE_MIB=2381.6,CAP_MIB=1666,MEAS={0:2085,25:1917,50:1603,75:1205,85:1064};
+const TABS={
+ 'Experts':{text:'OLMoE at a 1,254 MiB cap, tokens per second. Blue helped, red made it worse, grey is stock or no real difference.',
+  rows:[{l:'Stock Linux',v:3.20,c:GREY},{l:'Lock the core (241 MiB)',v:3.46,c:BLUE},{l:'Core + 58 MiB live-picked experts',v:3.41,c:BLUE},{l:'Core + 61 experts from other prompts',v:3.07,c:RED},
+   {l:'Experts only, 300 MiB',v:2.79,c:RED},{l:'Experts only, 465 MiB',v:2.26,c:RED},{l:'Experts only, 930 MiB',v:1.70,c:RED},{l:'Same, with our kernel valve, 465',v:2.57,c:RED},{l:'Same, with the valve, 930',v:2.57,c:RED},{l:'Valve plus back-off, 465',v:3.18,c:GREY}],
+  max:3.8,after:'The valve moves the 930 case from 1.70 to 2.57, which is what it was built for. It stays below stock. 5 runs each. The +8% of the core lock over stock is small enough that it is marked unconfirmed until repeated.'},
+ 'Seven models':{text:'Speed against stock Linux with the cap at 70% of the file and 75% of the cap locked. 1.0 means no change.',
+  rows:[{l:'TinyLlama 1.1B',v:1.82,c:BLUE},{l:'Qwen3-1.7B',v:1.61,c:BLUE},{l:'Qwen3-4B',v:1.92,c:BLUE},{l:'Qwen3.5-4B (hybrid)',v:1.88,c:BLUE},{l:'Qwen3-8B',v:1.84,c:BLUE},{l:'Qwen3.5-9B (hybrid)',v:1.67,c:BLUE},{l:'Gemma-4-E4B',v:1.00,c:GREY}],
+  max:2.1,unit:'×',after:'Six models of three families land between 1.6 and 1.9. Gemma shows nothing at this cap, because what it reads on every token already fits.'},
+ 'Same logits':{html:`<p>Identical text could still hide small changes in the scores the model gives each possible next token. So we compared those scores (the logits) of stock and the lock over 2,048 tokens with llama.cpp's KL-divergence tool, under the same cap as the lock runs: 70% of the file, 75% of that locked.</p>
+  <div class="counts" style="margin:4px 0 16px"><div><b>0.000000</b><span>mean KL divergence, both models</span></div><div><b>100%</b><span>same top token</span></div><div><b>6 digits</b><span>perplexity equal to</span></div></div>
+  <table class="mini"><tr><th>Model</th><th>Locked</th><th>Perplexity, stock</th><th>Perplexity, lock</th><th>Mean KLD</th><th>Same top token</th></tr>
+  <tr><td>TinyLlama 1.1B</td><td>333 MiB</td><td>51.818904</td><td>51.818904</td><td class="ok">0.000000</td><td class="ok">100%</td></tr>
+  <tr><td>Qwen3-4B</td><td>1,252 MiB</td><td>47.607389</td><td>47.607389</td><td class="ok">0.000000</td><td class="ok">100%</td></tr></table>
+  <p class="note" style="margin-top:12px">The largest single-token KLD is 0.00006 on both. Stock compared with itself gives the same 0.00006, because llama.cpp saves the reference scores as 16-bit numbers. Every printed figure of the lock run equals that stock-against-stock control. Plan and predictions: <code>experiments/hardware-evaluation/plans/lock-logits.md</code>.</p>`},
+ 'Lock size':{text:'Speed against stock Linux, same session, cap at 70% of the file, for different shares of the cap locked. Dense models, 3 runs each.',
+  rows:[{l:'TinyLlama · lock 25%',v:1.03,c:GREY},{l:'TinyLlama · lock 50%',v:1.29,c:BLUE},{l:'TinyLlama · lock 75%',v:1.62,c:BLUE},{l:'TinyLlama · lock 85%',v:1.94,c:BLUE},
+   {l:'Qwen3-4B · lock 25%',v:1.12,c:GREY},{l:'Qwen3-4B · lock 50%',v:1.42,c:BLUE},{l:'Qwen3-4B · lock 75%',v:1.94,c:BLUE},{l:'Qwen3-4B · lock 85%',v:2.08,c:BLUE}],
+  max:2.3,unit:'×',after:'Locking more kept helping up to 85%. On Qwen3-4B 85% against 75% is inside the noise. The TinyLlama 75% figure includes one slow run (3.35 against 3.84 to 4.15 for the other eleven), which the written rules do not let us drop, so it understates that arm. Three other prompts gave 1.73 to 1.89× at 75%, and the same four prompts on the other four models 1.54 to 1.90×. We expected 85% to be no better than 75%, and on TinyLlama it was.'},
+ 'Evictions':{text:'The lock-size sweep, counted in data read from the SSD per token (MiB, mean of 3 runs). It is a separate session from the seven-model study, so its stock figure differs slightly (2,085 here, 2,116 there). Every fetch into a full cache pushes something else out, so this is also roughly how much is pushed out and fetched back each token.',
+  rows:[{l:'Qwen3-4B · stock',v:2085,c:GREY},{l:'Qwen3-4B · lock 25%',v:1917,c:BLUE},{l:'Qwen3-4B · lock 50%',v:1603,c:BLUE},{l:'Qwen3-4B · lock 75%',v:1205,c:BLUE},{l:'Qwen3-4B · lock 85%',v:1064,c:BLUE},
+   {l:'TinyLlama · stock',v:463,c:GREY},{l:'TinyLlama · lock 25%',v:462,c:GREY},{l:'TinyLlama · lock 50%',v:381,c:BLUE},{l:'TinyLlama · lock 75%',v:279,c:BLUE},{l:'TinyLlama · lock 85%',v:240,c:BLUE}],
+  max:2300,dec:0,unit:' MiB',after:'The files are 2,382 MiB (Qwen3-4B) and 638 MiB (TinyLlama). Page faults per token fall the same way: Qwen3-4B 13,802 to 6,487, TinyLlama 4,089 to 1,833. The other three prompts read the same at 75%: Qwen3-4B 1,204 to 1,206 MiB, TinyLlama 279.'},
+ 'Why it works':{html:`<p>A back-of-envelope rule, written for this page and not a thesis result: when the shelf is smaller than the part of the file that is not locked, every pass re-reads all of that part. So <b>reads per token ≈ the file minus the lock</b>. Qwen3‑4B: file 2,382 MiB, cap 1,666 MiB. The slider sets the lock share.</p>
+   <div class="ctl"><label>Locked share of the cap <input type="range" id="lcs" min="0" max="95" step="5" value="75"><b id="lcv">75%</b></label></div>
+   <div id="lcchart"></div><p id="lctext" style="margin:10px 0 0"></p><div id="lctab"></div>`,
+  init(){
+    const draw=()=>{
+      const sh=+$('#lcs').value,L=Math.floor(CAP_MIB*sh/100),U=FILE_MIB-L,room=CAP_MIB-L,pred=room>=U?0:U;
+      $('#lcv').textContent=sh+'%';
+      const rows=[{l:'The whole file',v:FILE_MIB,c:GREY},{l:`Locked (${L.toFixed(0)} MiB)`,v:L,c:BLUE},{l:'Predicted reads per token',v:pred,c:RED}];
+      if(MEAS[sh]!==undefined)rows.push({l:'Measured reads per token',v:MEAS[sh],c:'var(--good)'});
+      bars($('#lcchart'),rows,{max:2500,dec:0,unit:' MiB'});
+      $('#lctext').innerHTML=`Not locked: ${U.toFixed(0)} MiB. Room left on the shelf for it: ${room.toFixed(0)} MiB. `+(room>=U?'It fits, so the rule predicts nothing is fetched.':'It does not fit, so a scan re-reads all of it.')+(MEAS[sh]!==undefined?` Measured: ${MEAS[sh]} MiB, ${(100*(MEAS[sh]-pred)/pred).toFixed(0)}% off.`:' No run at this share.');
+    };
+    $('#lcs').oninput=draw;draw();
+    $('#lctab').innerHTML='<table class="mini" style="margin-top:14px"><tr><th>Locked share</th><th>Predicted</th><th>Measured</th><th>Off by</th></tr>'+
+      Object.keys(MEAS).map(k=>{const L=Math.floor(CAP_MIB*k/100),p=FILE_MIB-L,m=MEAS[k];return `<tr><td>${k}%</td><td>${p.toFixed(0)}</td><td>${m}</td><td>${(100*(m-p)/p).toFixed(0)}%</td></tr>`}).join('')+'</table><p class="note" style="margin-top:10px">Within 12% everywhere, and within 16% across six models (see <b>Try it</b>). Stock reads less than the rule says (about 88% of the file, not 100%) because Linux does keep some pages by luck.</p><p class="note" style="margin-top:10px">What is left, from a page-by-page replay of the six models: a perfect policy given the whole memory would read 41 to 51% less than the lock does. Given only the memory the lock already holds it would read 7 to 16% less. So most of the room that remains is in the unlocked quarter, which Linux wastes on a loop.</p>';
+  }},
+ 'Watcher':{text:'TinyLlama, 450 MiB cap, 381 MiB locked, tokens per second. A background process drops each tensor right after use and fetches the next one ahead of use, using only ordinary Linux calls.',
+  rows:[{l:'Stock Linux',v:2.42,c:GREY},{l:'Lock alone',v:4.19,c:BLUE},{l:'Watcher + lock, first result (withdrawn)',v:4.28,c:RED},{l:'Watcher + lock, counted properly',v:3.69,c:RED},{l:'Watcher alone',v:2.30,c:GREY}],
+  max:4.7,after:'Lock alone ran at 4.05 to 4.33 across ten runs, and 4.19 is the mean of the four same-day runs. Disk time per token is about ten times compute time, so there is almost nothing to hide reads behind: all six threads work on the same tensor and wait at a barrier for the same read. Fetching ahead did not remove faults (1.99 against 2.08 thousand per token) and the watcher added 40 MiB of its own reads per token. Lock alone closed 71% of the gap to a perfect policy, the watcher on top 59%. The first number came from a watcher running outside the memory cap, so part of what it fetched was not counted.'},
+ 'How sure':{html:`<p>Every claim on this page, sorted by how much weight it can carry.</p>
+  <table class="mini conf">
+   <tr><td><span class="pill s">Solid</span>The cliff</td><td>Losing 20% of the memory removes 94 to 95% of the speed, on two models of different sizes. Far outside the spread of the runs.</td></tr>
+   <tr><td><span class="pill s">Solid</span>The simple rule</td><td>Locking in order of use is 1.6 to 1.9 times faster on six models at a 70% cap, 5 runs each. A lower bound: locking more was faster still.</td></tr>
+   <tr><td><span class="pill s">Solid</span>Same output</td><td>No lock, pin, controller or valve changed the generated text, in 49 OLMoE runs and across all arms of six other models. On TinyLlama and Qwen3-4B the logits too: mean KLD 0, top token 100% the same.</td></tr>
+   <tr><td><span class="pill s">Solid</span>Second machine</td><td>Raspberry Pi 4, USB stick: stock falls to 1.4 to 1.9% of its uncapped speed, and the lock is 1.6 to 2.9 times stock on three models. On every model the slowest lock run beats the fastest stock run. 3 runs each.</td></tr>
+   <tr><td><span class="pill s">Solid</span>Lock + hint on 26B</td><td>Gemma-4-26B: 1.23 times stock at 6 GiB and 1.65 times at 4 GiB, output identical to stock.</td></tr>
+   <tr><td><span class="pill s">Solid</span>Four prompts each</td><td>All six dense models with a cliff, four prompts each, 3 runs: the lock beat stock on 24 of 24 pairs, 1.54 to 1.94 times.</td></tr>
+   <tr><td><span class="pill s">Solid</span>Bonus 1 keeps accuracy on Gemma</td><td>94.3 against 93.7% on 300 maths questions (p = 0.73, the range allows at most 1.2 points lost), and the same 157 of 164 coding problems passed. About 1.6 times the speed of no bonus.</td></tr>
+   <tr><td><span class="pill s">Solid</span>Second expert model</td><td>Qwen3-30B-A3B, same patch: lock and hint 1.23 times stock at 6 GiB and 1.44 at 4 GiB, output identical to stock. Bonus 1 1.74 and 2.11 times.</td></tr>
+   <tr><td><span class="pill s">Solid</span>A strong bonus costs accuracy</td><td>Bonus 2: 78% against 92% on GSM8K (p = 0.001). Bonus 4: 55% (p &lt; 0.001).</td></tr>
+   <tr><td><span class="pill s">Solid</span>The bypass</td><td>Killed in 3 of 3 runs when memory was taken away, and in 3 of 3 when two copies were loaded. One model, swap off.</td></tr>
+   <tr><td><span class="pill s">Solid</span>No spy leak</td><td>12.4% against 12.6% by chance at the main setting, 5 cold runs. One probe design, so it says nothing about a cleverer one.</td></tr>
+   <tr><td><span class="pill u">Unconfirmed</span>+8% on OLMoE</td><td>Locking the core: 3.46 against 3.20 tokens per second. Small, close to the run-to-run spread, and not yet repeated.</td></tr>
+   <tr><td><span class="pill u">Unconfirmed</span>Bonus 1 on Qwen</td><td>93.0 against 94.5% on 200 maths questions (p = 0.25). Within the bar, but all three questions that differ went against the bonus. 200 questions cannot rule out 3 points.</td></tr>
+   <tr><td><span class="pill u">Unconfirmed</span>Neighbour read gap</td><td>674 against 686 MiB/s, 2%.</td></tr>
+   <tr><td><span class="pill u">Unconfirmed</span>One slow run</td><td>A TinyLlama run at 3.35 tokens per second against 3.84 to 4.15 for the other eleven, with the same page faults. Kept in the mean, because the rules do not allow dropping a slow run.</td></tr>
+   <tr><td><span class="pill u">Unconfirmed</span>Two small spy gaps</td><td>About +2 points at two other caps, just outside the spread and not tracking faults. Read as no clear leak, not as proof of none.</td></tr>
+   <tr><td><span class="pill m">Missed</span>85% locked</td><td>Expected no better than 75%. It was better on TinyLlama (4.50 against 3.74).</td></tr>
+   <tr><td><span class="pill m">Missed</span>Repeat of the model study</td><td>Expected TinyLlama within 0.15 of 1.82. Got 1.62.</td></tr>
+   <tr><td><span class="pill m">Missed</span>The valve</td><td>Expected the best group arm to match the best static pin. It stayed below stock. The simulator expected 1.8 times stock's faults at 930 MiB, measured 1.33.</td></tr>
+   <tr><td><span class="pill m">Missed</span>Pi forecast for stock</td><td>Predicted from laptop reads and the stick's speed. Off by -40%, +58% and -40%, so 0 of 3 within 25%. The lock forecast hit 2 of 3 (-3%, +3%).</td></tr>
+   <tr><td><span class="pill m">Missed</span>Bonus 2 and 4 accuracy</td><td>Expected 3 to 8 and 5 to 15 points below no bonus. Measured 14 and 37.</td></tr>
+   <tr><td><span class="pill m">Missed</span>Coding score</td><td>Expected Gemma-26B to pass 75 to 92% of HumanEval. It passed 95.7%.</td></tr>
+   <tr><td><span class="pill m">Missed</span>Qwen caches worse</td><td>Expected Qwen3-30B to find fewer experts in memory than Gemma. It found about as many, and with lock and hint read less per token (142 against 174 MiB).</td></tr>
+   <tr><td><span class="pill m">Missed</span>Bonus 1 speed on Qwen</td><td>Bar: 1.5 times lock and hint in the speed test. Got 1.42 (1.88 while answering).</td></tr>
+   <tr><td><span class="pill m">Missed</span>Stock leaks</td><td>Expected stock to leak above chance at the main cap, and a looser cap to leak less. Neither held.</td></tr></table>
+  <p class="note" style="margin-top:12px">The full list is in <code>docs/report.md</code> (sections 10, 11 and 13) and the dated entries of <code>docs/research-log.md</code>.</p>`},
+ 'Gemma cliff':{text:'Gemma-4-E4B, tokens per second at three caps (share of the file).',
+  rows:[{l:'70% · stock',v:12.27,c:GREY},{l:'70% · locked',v:12.33,c:BLUE},{l:'50% · stock',v:0.63,c:GREY},{l:'50% · locked',v:1.10,c:BLUE},{l:'40% · stock',v:0.48,c:GREY},{l:'40% · locked',v:0.84,c:BLUE}],
+  max:13,after:'From 70% to 50% the cap shrinks by 29% and stock gets 19 times slower. Locking is 1.7 times faster at both 50% and 40%.'},
+ 'Memory taken away':{html:`<p>OLMoE, cap lowered from 5,022 to 1,253 MiB after about 50 tokens, three runs each. <b>Stock</b> is the normal file-backed model, <b>lock</b> adds the core lock, <b>bypass</b> reads the file with direct I/O into its own memory.</p>
+  <table class="mini"><tr><th></th><th>Stock</th><th>Lock</th><th>Bypass</th></tr>
+  <tr><td>Cap drops mid-run</td><td class="ok">survives, 5× slower</td><td class="ok">survives, 5× slower</td><td class="no">killed 3 of 3</td></tr>
+  <tr><td>Two copies at once</td><td class="ok">both finish, 4,356 MiB</td><td>not tested</td><td class="no">both killed loading</td></tr>
+  <tr><td>Restart after quitting</td><td class="ok">3.2 s cold, 0.6 s warm</td><td class="ok">3.2 s cold, 0.6 s warm</td><td class="no">5.0 s cold, 4.9 s warm</td></tr>
+  <tr><td>Speed, memory plentiful</td><td>52.5 tok/s</td><td>52.8</td><td>50.8</td></tr></table>
+  <p class="note" style="margin-top:14px">The file-backed way lets the kernel take memory back, share it between copies and keep it for the next start. The bypass gives up all three. One model, swap off, direct I/O as the only bypass.</p>`},
+ 'The spy test':{text:'Could a second program, running as an ordinary user, learn which experts the model used by timing reads of the model file? Score: of the 8 experts it names for a token, how many were really used. Chance is about 12.6%.',
+  rows:[{l:'Chance',v:12.6,c:GREY},{l:'First test (warm start)',v:19.7,c:RED},{l:'Repeat, cold start, 40 runs',v:12.4,c:BLUE}],max:22,unit:'%',dec:1,
+  after:'The first result had a warm start and nobody had checked. From a cold start stock Linux leaks nothing measurable at the main setting. Two other caps show about +2 points that do not follow the cap, so we do not read them as a leak.'},
+ 'Noisy neighbour':{text:'OLMoE, tokens per second, while a second program reads a 2.4 GB file in a loop on the same machine.',
+  rows:[{l:'Stock, alone',v:3.23,c:GREY},{l:'Stock, with neighbour',v:2.67,c:GREY},{l:'Lock the core, with neighbour',v:2.84,c:BLUE},{l:'Experts pinned (465), with neighbour',v:1.89,c:RED},{l:'Kernel valve (465), with neighbour',v:2.11,c:RED}],
+  max:3.6,after:'The neighbour costs the model 17%. The lock still wins beside it, and the neighbour reads at 674 against 686 MiB/s, a 2% difference. Pinning does not starve other programs, in this one test.'}
+};
+function showTab(name){
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.textContent===name));
+  const t=TABS[name],p=$('#panel');
+  p.innerHTML=(t.text?`<p>${t.text}</p>`:'')+(t.html||'')+(t.rows?'<div id="chart"></div>':'')+(t.after?`<p class="note" style="margin:14px 0 0">${t.after}</p>`:'');
+  if(t.rows)bars($('#chart'),t.rows,{max:t.max,unit:t.unit,dec:t.dec});
+  if(t.init)t.init();
+}
+Object.keys(TABS).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>showTab(n);$('#tabs').appendChild(b)});
+showTab('Experts');
+
+// ---------- why: eviction ages (real data, TinyLlama 322 MiB) ----------
+const AGE=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.1,0.2,0.3,0.1,0,0.1,0.4,0.7,1.6,11.6,22.3,50.7,110.4,76,39.9,37.3,4.2,0,0,0.1,0.1,0,0.1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,1.2,0.6,0.2,0.1,0.2,0.4,0.7,5.6,17.6,25.7,51,62.5,25.8,24.6,15,1.6,0.6,0.6,0.6,0.6,0.5,0.6,0.6,0.5,0.6,0.5,0.6,0.6,0.6,0.5,0.5,0.5,0.5,0.5,0.4,0.3,0.1,0,0,0,0.1,0,0,0,0,0,0,0,0,0,0,0.1,0,0,0,0,0,0,0,0,0,0,0.1];
+const AGE_OFF=AGE.map((_,i)=>{const x=i*4+2,s=7;return 600.6*4*Math.exp(-0.5*((x-276)/s)**2)/(s*Math.sqrt(2*Math.PI))});
+const HIST={mode:'on',cur:AGE.slice(),from:AGE.slice(),to:AGE.slice(),t0:0,raf:0};
+function histDraw(){
+  const cv=$('#histCv');if(!cv)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+  const dpr=devicePixelRatio||1;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+  const cs=getComputedStyle(document.documentElement),muted=cs.getPropertyValue('--muted').trim(),ink=cs.getPropertyValue('--ink').trim(),line=cs.getPropertyValue('--line').trim();
+  const L=48,R=14,T=22,B=40,pw=w-L-R,ph=h-T-B,YM=170,XM=600,X=a=>L+pw*a/XM,Y=v=>T+ph*(1-v/YM);
+  c.font='11px ui-monospace,monospace';c.textBaseline='middle';
+  c.strokeStyle=line;c.fillStyle=muted;c.lineWidth=1;c.textAlign='right';
+  [0,50,100,150].forEach(v=>{c.beginPath();c.moveTo(L,Y(v));c.lineTo(w-R,Y(v));c.stroke();c.fillText(v,L-6,Y(v))});
+  c.textAlign='center';[0,100,200,300,400,500,600].forEach(v=>c.fillText(v,X(v),h-B+14));
+  c.fillText('MiB read since the page was last used',L+pw/2,h-8);
+  c.save();c.translate(11,T+ph/2);c.rotate(-Math.PI/2);c.fillText('evicted, MiB per token',0,0);c.restore();
+  const bw=Math.max(1,pw*4/XM-1);
+  HIST.cur.forEach((v,i)=>{if(v<=.05)return;const grp=HIST.mode==='on'?(i*4<290?COL.locked:COL.evict):COL.now;c.fillStyle=grp;const y=Y(Math.min(v,YM));c.fillRect(X(i*4),y,bw,Y(0)-y)});
+  c.setLineDash([5,4]);c.strokeStyle=ink;c.globalAlpha=.7;c.beginPath();c.moveTo(X(279),T-4);c.lineTo(X(279),Y(0));c.stroke();c.setLineDash([]);c.globalAlpha=1;
+  c.fillStyle=ink;c.textAlign=HIST.mode==='on'?'center':'left';c.fillText('cache 279 MiB',HIST.mode==='on'?X(279):X(279)+8,T-10);
+  if(HIST.mode==='on'){c.textAlign='center';c.fillStyle=COL.locked;c.fillText('59% leave near 200',X(200),Y(118)-8);c.fillStyle=COL.evict;c.fillText('41% near 400',X(398),Y(70)-8)}
+  else{c.textAlign='left';c.fillStyle=COL.now;c.fillText('one spike, drawn at 276',X(276)+22,Y(120))}
+}
+function histSet(m){
+  HIST.mode=m;HIST.from=HIST.cur.slice();HIST.to=(m==='on'?AGE:AGE_OFF).slice();HIST.t0=performance.now();
+  $$('#histSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  $('#histNote').innerHTML=m==='on'
+   ?'<b>Two groups, and nothing in between.</b> 59% of evicted pages leave about 200 MiB after their last use and 41% about 400 MiB after. Textbook LRU would put every bar at the dashed line. The cache holds 279 MiB. All pages are in one memory zone, so the split is not about zones.'
+   :'<b>One spike at the size of the cache.</b> With the multi-generational LRU switched off for the whole run, the two groups merged into one spike at about 276 MiB, which is textbook LRU. Only that position was recorded, so this curve is drawn around it, not plotted from data.';
+  cancelAnimationFrame(HIST.raf);
+  if(REDUCE){HIST.cur=HIST.to.slice();histDraw();return}
+  (function step(t){const k=Math.min(1,(t-HIST.t0)/650),e=1-Math.pow(1-k,3);HIST.cur=HIST.from.map((v,i)=>v+(HIST.to[i]-v)*e);histDraw();if(k<1)HIST.raf=requestAnimationFrame(step)})(performance.now());
+}
+$$('#histSeg button').forEach(b=>b.onclick=()=>histSet(b.dataset.m));
+histSet('on');addEventListener('resize',histDraw);
+new IntersectionObserver(es=>{if(es[0].isIntersecting)histDraw()}).observe($('#histCv'));
+{const old=$('#theme').onclick;$('#theme').onclick=e=>{old(e);histDraw()}}
+bars($('#dipChart'),[
+ {l:'Nothing locked',v:454,c:GREY},{l:'Lock 45 MiB (10% of the cap)',v:554,c:RED},{l:'Lock 90 MiB (20%)',v:520,c:RED},{l:'Lock 113 MiB (25%)',v:492,c:RED},{l:'Lock 135 MiB (30%)',v:474,c:RED},
+ {l:'Lock 180 MiB (40%)',v:449,c:GREY},{l:'Lock 225 MiB (50%)',v:419,c:BLUE},{l:'Lock 338 MiB (75%)',v:309,c:BLUE}],{max:600,dec:0,unit:' MiB'});
+
+// ---------- recorder feed (token lines are real rows, page lines are samples of the format) ----------
+const TOK=[[2,16219,562,561,8.4],[3,16869,600,600,1.2],[4,16852,602,602,1],[5,16859,601,601,0.3],[6,17029,601,601,0.8],[7,16671,601,601,0.6],[8,16739,601,602,1.1],[9,16923,601,600,0.5],[10,16827,602,602,0.9],[11,16963,601,601,0.8],[12,16982,602,602,0.4],[13,16958,600,599,1.9],[14,16793,602,601,0.3],[15,16979,602,602,0],[16,17075,601,601,0.3],[17,16247,601,602,0.1],[18,16325,602,602,0.8],[19,16406,602,601,0.6],[20,16404,600,601,1.3],[21,16681,602,601,0.1],[22,16693,601,601,0.9],[23,16537,602,602,0.9],[24,17051,601,601,0.3],[25,16835,602,602,0.4]];
+const XR={i:0,play:true,vis:false,q:[],tokens:0,add:0,ev:0,off:0x1c40000,t:0};
+function xrFlash(p){const el=$(`#xray .probe[data-p="${p}"]`);if(!el)return;el.classList.add('fire');setTimeout(()=>el.classList.remove('fire'),240)}
+function xrPush(cls,html,p){
+  const t=$('#xterm'),d=document.createElement('div');d.className='ln '+cls;d.innerHTML=html;t.appendChild(d);
+  while(t.children.length>19)t.removeChild(t.children[1]);
+  if(p)xrFlash(p);
+}
+const hex=n=>'0x'+n.toString(16).padStart(8,'0');
+const rnd=(a,b)=>Math.floor(a+Math.random()*(b-a));
+function xrQueueToken(){
+  const [idx,fa,ad,ev,kept]=TOK[XR.i%TOK.length];XR.i++;
+  const q=XR.q;
+  q.push({c:'tk',p:'enter',h:`<em>uprobe    </em> llama_context::decode        enter  token ${idx}`});
+  const n=rnd(3,6);
+  for(let k=0;k<n;k++){
+    XR.off=(XR.off+0x20000*rnd(1,3))%0x26000000;
+    q.push({c:'fa',p:'fault',h:`<em>tracepoint</em> mm_filemap_fault              off=${hex(XR.off)}`});
+    q.push({c:'fa',p:'major',h:`<em>kprobe    </em> do_sync_mmap_readahead     major fault, read from SSD`});
+    q.push({c:'ad',p:'add',h:`<em>tracepoint</em> mm_filemap_add_to_page_cache   pfn=${rnd(900000,1500000)} len=128K`});
+    if(Math.random()<.8)q.push({c:'dl',p:'del',h:`<em>tracepoint</em> mm_filemap_delete_from_page_cache pfn=${rnd(900000,1500000)}`});
+  }
+  q.push({c:'ds',h:`  … ${(fa-n).toLocaleString('en-US')} more fault events this token, not shown`});
+  q.push({c:'tk',p:'exit',h:`<em>uretprobe </em> llama_context::decode        exit   token ${idx} · ${fa.toLocaleString('en-US')} events · +${ad} MiB · −${ev} MiB · kept ${kept}`,tok:1,ad,ev});
+}
+function xrTick(){
+  if(!XR.play||!XR.vis)return;
+  if(!XR.q.length)xrQueueToken();
+  const e=XR.q.shift();xrPush(e.c,e.h,e.p);
+  if(e.tok){XR.tokens++;XR.add+=e.ad;XR.ev+=e.ev;$('#xrTok').textContent=XR.tokens;$('#xrAdd').textContent=XR.add.toLocaleString('en-US');$('#xrEv').textContent=XR.ev.toLocaleString('en-US')}
+}
+if(REDUCE){XR.vis=true;for(let k=0;k<2;k++){xrQueueToken();while(XR.q.length)xrTick()}XR.vis=false}
+else setInterval(xrTick,260);
+new IntersectionObserver(es=>XR.vis=es[0].isIntersecting).observe($('#xray'));
+$('#xrPlay').onclick=()=>{XR.play=!XR.play;$('#xrPlay').textContent=XR.play?'Pause':'Play'};
+
+// ---------- calculator ----------
+const PRE=[{f:2.33,m:1.63,d:1300,s:14.8},{f:4.68,m:3.3,d:1300,s:8.4},{f:40,m:32,d:3000,s:1.6}];
+function calcDraw(){
+  const F=+$('#cf').value*1024,C=+$('#cm').value*1024,B=+$('#cd').value,S=+$('#cs').value;
+  $('#cfv').textContent=(F/1024).toFixed(1)+' GiB';$('#cmv').textContent=(C/1024).toFixed(1)+' GiB';$('#cdv').textContent=B.toLocaleString('en-US')+' MiB/s';$('#csv').textContent=S.toFixed(1)+' tok/s';
+  const spd=r=>1/(1/S+r/B),V=$('#cVerdict'),N=$('#cNote');
+  if(C>=F*1.02){
+    V.className='calcverdict good';V.textContent=`It fits. No cliff, expect about ${S.toFixed(1)} tokens per second.`;
+    bars($('#cBars'),[{l:'Everything in memory',v:S,c:'var(--good)'}],{max:Math.max(S,1),unit:' tok/s',dec:1});
+    N.textContent=`Memory is ${(C/F*100).toFixed(0)}% of the file. Nothing needs to be read again after the first pass, so locking has nothing to add.`;return;
+  }
+  const lock=.75*C,unl=F-lock,room=C-lock,rL=room>=unl?0:unl,sHi=spd(.6*F),sLo=spd(F),sL=spd(rL);
+  V.className='calcverdict bad';
+  V.textContent=`Over the cliff: stock Linux gives roughly ${sLo.toFixed(2)} to ${sHi.toFixed(2)} tokens per second, locking ${sL.toFixed(2)}.`;
+  const mx=Math.max(S,.001);
+  bars($('#cBars'),[{l:'Everything in memory',v:S,c:'var(--good)'},{l:'Stock, best case (reads 60% of the file)',v:sHi,c:GREY},{l:'Stock, worst case (reads all of it)',v:sLo,c:GREY},{l:'Lock 75% of the memory',v:sL,c:BLUE}],{max:mx,unit:' tok/s',dec:2});
+  const notes=[`Memory is ${(C/F*100).toFixed(0)}% of the file. Locking leaves ${(unl/1024).toFixed(2)} GiB to re-read per token and ${(room/1024).toFixed(2)} GiB of room for it, so about ${(rL/1024).toFixed(2)} GiB is read per token against ${(.6*F/1024).toFixed(2)} to ${(F/1024).toFixed(2)} GiB for stock.`];
+  if(rL===0)notes.push('The unlocked part fits in the room left, so the rule predicts no re-reading at all. Treat that as optimistic.');
+  if(C<F*.5)notes.push('Below half the file is outside what we tested on dense models.');
+  if(F/1024>9.5)notes.push('Larger than the biggest model we measured (about 5.4 GiB of file).');
+  N.textContent=notes.join(' ');
+}
+['cf','cm','cd','cs'].forEach(id=>$('#'+id).oninput=calcDraw);
+$$('.presets button').forEach(b=>b.onclick=()=>{const p=PRE[+b.dataset.pre];$('#cf').value=p.f;$('#cm').value=p.m;$('#cd').value=p.d;$('#cs').value=p.s;calcDraw()});
+{const p=PRE[0];$('#cf').value=p.f;$('#cm').value=p.m;$('#cd').value=p.d;$('#cs').value=p.s;calcDraw()}
+
+
+// ---------- Raspberry Pi: race and forecast ----------
+const PI={tinyllama:{n:'TinyLlama 1.1B',f:5.78,s:0.0960,k:0.2570,ps:0.161,pk:0.265},
+ q17:{n:'Qwen3-1.7B',f:3.43,s:0.0663,k:0.1051,ps:0.042,pk:0.071},
+ q4:{n:'Qwen3-4B',f:1.52,s:0.0217,k:0.0630,ps:0.036,pk:0.061}};
+const PI_TXT='The keeper climbed the tower stairs at dusk, as he had done every evening for thirty years, and saw a green bottle caught between the rocks below, its neck sealed with wax and a folded letter pressed against the glass.'.split(' ');
+const PR={m:'q4',t:0,run:false,last:0,speed:1};
+const fmtT=x=>{x=Math.round(x);const h=Math.floor(x/3600),m=Math.floor(x%3600/60),r=x%60;return h?`${h} h ${String(m).padStart(2,'0')} min`:m?`${m} min ${String(r).padStart(2,'0')} s`:`${r} s`};
+const piDone=()=>PR.t*PI[PR.m].s>=PI_TXT.length;
+function piBuild(){
+  const m=PI[PR.m],L=[['f','Enough memory','var(--good)'],['s','Stock Linux · 70% cap','var(--muted)'],['k','Lock · 70% cap','var(--accent)']];
+  $('#piLanes').innerHTML=L.map(([c,l,col])=>`<div class="lane2" data-c="${c}"><div class="lh"><span>${l}</span><b>${m[c].toFixed(m[c]<1?3:2)} tok/s</b></div><div class="txt"></div><div class="bar"><i style="background:${col}"></i></div><div class="lf"><span class="st"></span><span>${PI_TXT.length} words take ${fmtT(PI_TXT.length/m[c])} on the Pi</span></div></div>`).join('');
+  PR.speed=PI_TXT.length/(m.s*24);PR.t=0;
+  $('#piSpeed').textContent=`sped up ${Math.round(PR.speed)}×`;piDraw();
+}
+function piDraw(){
+  const m=PI[PR.m];
+  $$('#piLanes .lane2').forEach(el=>{const v=m[el.dataset.c],n=Math.min(PI_TXT.length,Math.floor(PR.t*v)),done=n>=PI_TXT.length;
+    el.querySelector('.txt').innerHTML=PI_TXT.slice(0,n).join(' ')+(done?'':' <span class="caret"></span>');
+    el.querySelector('.bar i').style.width=(100*n/PI_TXT.length)+'%';el.classList.toggle('done',done);
+    el.querySelector('.st').textContent=done?`done after ${fmtT(PI_TXT.length/v)}`:PR.t>0?`${n} of ${PI_TXT.length} words`:'ready'});
+  $('#piClock').textContent=fmtT(PR.t);
+}
+function piLoop(ts){
+  if(!PR.run)return;const dt=PR.last?Math.min(.1,(ts-PR.last)/1000):0;PR.last=ts;PR.t+=dt*PR.speed;
+  if(piDone()){PR.t=PI_TXT.length/PI[PR.m].s;PR.run=false;$('#piGo').textContent='Run again'}
+  piDraw();if(PR.run)requestAnimationFrame(piLoop);
+}
+$('#piGo').onclick=()=>{
+  if(PR.run){PR.run=false;$('#piGo').textContent='Resume';return}
+  if(piDone())PR.t=0;
+  if(REDUCE){PR.t=PI_TXT.length/PI[PR.m].s;piDraw();$('#piGo').textContent='Run again';return}
+  PR.run=true;PR.last=0;$('#piGo').textContent='Pause';requestAnimationFrame(piLoop);
+};
+$$('#piModels .chip').forEach(b=>b.onclick=()=>{PR.run=false;$('#piGo').textContent='Start';$$('#piModels .chip').forEach(x=>x.classList.toggle('on',x===b));PR.m=b.dataset.m;piBuild()});
+piBuild();
+new IntersectionObserver(es=>{if(!es[0].isIntersecting&&PR.run){PR.run=false;$('#piGo').textContent='Resume'}}).observe($('#pi'));
+
+function predBuild(){
+  $('#predRows').innerHTML=Object.values(PI).map(m=>{
+    const mx=Math.max(m.s,m.k,m.ps,m.pk)*1.2;
+    const row=(lab,p,v)=>{const e=(v-p)/p*100,ok=Math.abs(e)<=25;
+      return `<div class="prow"><span>${lab}</span><div class="ptrk"><span class="pline" data-a="${100*Math.min(p,v)/mx}" data-w="${100*Math.abs(v-p)/mx}" style="left:${100*p/mx}%"></span><i class="pp" style="left:${100*p/mx}%"></i><i class="pm ${ok?'ok':'no'}" data-m="${100*v/mx}" style="left:${100*p/mx}%"></i></div><span class="pe ${ok?'ok':'no'}">${e>0?'+':''}${e.toFixed(0)}%</span></div>`};
+    return `<div class="pmod"><h4>${m.n}</h4>${row('Stock',m.ps,m.s)}${row('Lock',m.pk,m.k)}<p class="prat">Lock against stock: forecast <b>${(m.pk/m.ps).toFixed(2)}×</b><span class="m">, measured <b>${(m.k/m.s).toFixed(2)}×</b></span></p></div>`}).join('');
+}
+function predShow(on){
+  $('#predRows').classList.toggle('rev',on);
+  $$('#predRows .pm').forEach(d=>{d.style.left=on?d.dataset.m+'%':d.previousElementSibling.style.left});
+  $$('#predRows .pline').forEach(l=>{if(on){l.style.left=l.dataset.a+'%';l.style.width=l.dataset.w+'%'}else{l.style.width='0'}});
+  $('#predGo').textContent=on?'Hide the results':'Show what happened';
+  $('#predNote').innerHTML=on?'Green: within 25% of the forecast. Red: missed. <b>The lock forecast hit on two of three models. Stock missed on all three</b>, and on two models it ran slower than forecast, so the lock helped more than we expected: 2.7 and 2.9 times where we said about 1.7. The Qwen3-1.7B forecasts used a one-off slow reading of the stick (42 MiB/s against 70 to 77 for every other measurement), found after the runs. Details in <b>What went wrong</b>.':'';
+}
+predBuild();$('#predGo').onclick=()=>predShow(!$('#predRows').classList.contains('rev'));
+
+// ---------- Gemma-4-26B: stack and dial ----------
+const MOE={6:[['Stock',3.30,0,1.00],['Lock',3.41,1,1.03],['Hint',3.51,1,1.06],['Lock + hint',4.05,1,1.23],['+ bonus 1',5.98,2,1.81],['+ bonus 2',7.50,2,2.27],['+ bonus 4',8.27,2,2.50]],
+ 4:[['Stock',1.60,0,1.00],['Lock',1.88,1,1.17],['Hint',2.25,1,1.40],['Lock + hint',2.64,1,1.65],['+ bonus 1',3.92,2,2.45],['+ bonus 2',4.97,2,3.11],['+ bonus 4',5.21,2,3.26]], // ratios as in results/summary.md (official rerun)
+ q6:[['Stock',3.49,0,1.00],['Lock + hint',4.28,1,1.23],['+ bonus 0.5',5.02,2,1.44],['+ bonus 1',6.07,2,1.74],['+ bonus 2',7.52,2,2.15],['+ bonus 4',8.07,2,2.31]],
+ q4:[['Stock',1.90,0,1.00],['Lock + hint',2.72,1,1.44],['+ bonus 0.5',3.30,2,1.74],['+ bonus 1',4.00,2,2.11],['+ bonus 2',5.61,2,2.96],['+ bonus 4',6.76,2,3.57]]}; // results/qwen3_30b/summary.md
+const MOE_NOTE={6:'Tokens per second (bars) and speed against stock (labels), 128 tokens, mean of 3 runs from a cold file. The drive reads 224 MiB per token with stock, 171 with lock and hint, 70 with bonus 1 and 24 with bonus 4.',
+ 4:'At 4 GiB everything is slower and every change helps more: lock and hint 1.65 times, bonus 4 3.26 times. Drive reads per token: 554 MiB stock, 392 with lock and hint, 174 with bonus 1. Mean of 2 runs.',
+ q6:'A second expert model from another family: Qwen3-30B-A3B, 48 layers of 128 experts, 8 used per token, an 18.6 GB file. The same patch, unchanged. Lock and hint 1.23 times stock with output identical to stock, bonus 1 1.74 times. Drive reads per token: 240 MiB stock, 142 with lock and hint, 61 with bonus 1. Mean of 3 runs.',
+ q4:'Qwen3-30B at 4 GiB: lock and hint 1.44 times, bonus 1 2.11, bonus 4 3.57. Drive reads per token: 528 MiB stock, 298 with lock and hint, 135 with bonus 1. Mean of 2 runs. Lock alone and hint alone were not run on this model.'};
+function moeShow(c){const d=MOE[c];
+  bars($('#moeBars'),d.map(([l,v,k,x])=>({l:`${l} · ${x.toFixed(2)}×`,v,c:[GREY,BLUE,'var(--accent2)'][k]})),{max:9});
+  $('#moeNote').textContent=MOE_NOTE[c]}
+$$('#moeCap .chip').forEach(b=>b.onclick=()=>{$$('#moeCap .chip').forEach(x=>x.classList.toggle('on',x===b));moeShow(b.dataset.c)});
+moeShow(6);
+
+const DIAL=[
+ {b:'0',a:92,lo:85.0,hi:95.9,v:1.00,ch:0,rd:174,hit:2,q:'1111111111111121111101111111111101111111101111111111111111011111111111111111110111111111121111011111',
+  t:'No bonus: the model picks its own experts. 92 of 100 right. Every other setting is compared with this one.',k:''},
+ {b:'0.5',a:94,lo:87.5,hi:97.2,v:1.28,ch:11,rd:100,hit:0,q:'1111111111111111111101111111111101111111101111111111111111011111111111111111110111111111101111111111',
+  t:'1.28 times faster, 94 right: none lost, 2 gained. Safe, but short of the 1.5 times we asked for before the runs.',k:'good'},
+ {b:'1',a:94,lo:87.5,hi:97.2,v:1.58,ch:20,rd:68,hit:2,q:'1111111111111111111101111111111101111111101111111111111111011111111211111111110111111111131111111111',
+  t:'1.58 times faster, 94 right: 1 lost, 3 gained (p = 0.63). Passes the test written down first. Then 200 more questions, a coding test and a second model: see the next card.',k:'good'},
+ {b:'2',a:78,lo:68.9,hi:85.0,v:2.09,ch:32,rd:40,hit:6,q:'1112111101111101101101111111111000112111101101111111100011001111211111201111110121111111121111111111',
+  t:'2.09 times faster, but 78 right: 15 lost, 1 gained. A real loss (p = 0.001).',k:'bad'},
+ {b:'4',a:55,lo:45.2,hi:64.4,v:2.27,ch:40,rd:26,hit:22,q:'1112001121111121101201021211121000322100222101011121120012201111211110011111100120210101120201111111',
+  t:'2.27 times faster, 55 right: 38 lost. 22 answers wandered until they ran out of tokens.',k:'bad'}];
+$('#qgrid').innerHTML='<i></i>'.repeat(100);
+function dialSvg(sel){
+  const W=520,H=330,L=50,R=18,T=20,B=44,X=v=>L+(W-L-R)*(v-0.8)/(2.45-0.8),Y=a=>T+(H-T-B)*(1-(a-40)/(100-40));
+  let g=`<rect x="${L}" y="${Y(DIAL[0].hi)}" width="${W-L-R}" height="${Y(DIAL[0].lo)-Y(DIAL[0].hi)}" style="fill:var(--good);opacity:.12"/>`+
+    `<text x="${W-R-6}" y="${Y(DIAL[0].lo)-7}" text-anchor="end">no-bonus 95% range</text>`;
+  [40,60,80,100].forEach(a=>g+=`<line x1="${L}" x2="${W-R}" y1="${Y(a)}" y2="${Y(a)}" style="stroke:var(--line)"/><text x="${L-8}" y="${Y(a)+4}" text-anchor="end">${a}%</text>`);
+  [1,1.5,2].forEach(v=>g+=`<text x="${X(v)}" y="${H-B+18}" text-anchor="middle">${v.toFixed(1)}×</text>`);
+  g+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">speed against no bonus, while answering</text>`;
+  g+=`<polyline points="${DIAL.map(d=>X(d.v)+','+Y(d.a)).join(' ')}" style="fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4"/>`;
+  DIAL.forEach((d,i)=>{const on=i===sel,c=d.a>=85?'var(--good)':'var(--bad)';
+    g+=`<line x1="${X(d.v)}" x2="${X(d.v)}" y1="${Y(d.hi)}" y2="${Y(d.lo)}" style="stroke:${c};stroke-width:2;opacity:${on?1:.45}"/>`+
+      (on?`<circle cx="${X(d.v)}" cy="${Y(d.a)}" r="17" style="fill:${c};opacity:.18"/>`:'')+
+      `<circle class="pt" cx="${X(d.v)}" cy="${Y(d.a)}" r="${on?9:6}" style="fill:${c};opacity:${on?1:.6};stroke:var(--bg2);stroke-width:2"/>`+
+      `<text x="${X(d.v)+(i<3?0:i===4?-16:14)}" y="${Y(d.a)+(i<3?-14:4)}" text-anchor="${i<3?'middle':i===4?'end':'start'}" style="fill:${on?'var(--ink)':'var(--muted)'};font-weight:${on?700:400}">bonus ${d.b}</text>`});
+  $('#dialSvg').innerHTML=g;
+}
+function dialShow(i){
+  const d=DIAL[i],base=DIAL[0];
+  $('#dSpeed').textContent=(d.v/base.v).toFixed(2)+'×';
+  $('#dAcc').textContent=d.a;$('#dAcc').style.color=d.a>=85?'var(--good)':'var(--bad)';
+  $('#dSwap').textContent=d.ch+'%';$('#dRead').textContent=d.rd+' MiB';
+  [...$('#qgrid').children].forEach((el,j)=>{const a=+d.q[j],k=+base.q[j],ar=a&1,kr=k&1;
+    el.className=(ar&&kr)?'':(!ar&&kr)?'l':(ar&&!kr)?'g':'w';if(a&2)el.classList.add('h');
+    el.title=`Question ${j+1}: ${ar?'right':'wrong'}${a&2?', ran out of tokens':''}`});
+  const v=$('#dVerdict');v.className='dverdict '+d.k;v.textContent=d.t;dialSvg(i);
+}
+$('#bias').oninput=e=>dialShow(+e.target.value);dialShow(2);
+
+const FOREST=[
+ {l:'Gemma-26B · maths · 300 questions',d:0.7,lo:-1.2,hi:2.5},
+ {l:'Gemma-26B · code · 164 problems',d:0.0,lo:0.0,hi:0.0},
+ {l:'Qwen3-30B · maths · 200 questions',d:-1.5,lo:-3.2,hi:0.2}];
+(function(){
+  const W=900,H=300,L=30,R=30,T=60,X=v=>L+(W-L-R)*(v+5)/10,svg=$('#forestSvg');
+  let g=`<rect x="${X(-2)}" y="${T}" width="${X(5)-X(-2)}" height="${H-T-56}" style="fill:var(--good);opacity:.08"/>`+
+    `<line x1="${X(-2)}" x2="${X(-2)}" y1="${T}" y2="${H-56}" style="stroke:var(--warn);stroke-dasharray:4 4"/>`+
+    `<text x="${X(-2)}" y="${T-12}" text-anchor="middle" style="fill:var(--warn)">bar set first: −2 points</text>`+
+    `<line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${H-56}" style="stroke:var(--line);stroke-width:2"/>`+
+    `<text x="${X(0)}" y="${T-12}" text-anchor="middle">no difference</text>`;
+  [-4,-2,0,2,4].forEach(v=>g+=`<text x="${X(v)}" y="${H-36}" text-anchor="middle">${v>0?'+':''}${v}</text>`);
+  g+=`<text x="${X(-5)}" y="${H-10}">← bonus worse (points)</text><text x="${X(5)}" y="${H-10}" text-anchor="end">bonus better →</text>`;
+  FOREST.forEach((f,i)=>{const y=T+44+i*66,c=f.lo>=-2?'var(--good)':'var(--warn)';
+    g+=`<text x="${L}" y="${y-16}" style="fill:var(--ink);font-weight:600">${f.l}</text>`+
+      `<line class="ci" pathLength="1" x1="${X(f.lo)}" x2="${X(f.hi)+(f.hi===f.lo?0.01:0)}" y1="${y}" y2="${y}" style="stroke:${c};stroke-width:7;stroke-linecap:round"/>`+
+      `<circle class="dot" cx="${X(f.d)}" cy="${y}" r="9" style="fill:${c};stroke:var(--bg2);stroke-width:2.5"/>`+
+      `<text class="dot" x="${X(Math.max(f.hi,f.d))+18}" y="${y+4}">${f.d>0?'+':''}${f.d.toFixed(1)}  (${f.lo>0?'+':''}${f.lo.toFixed(1)} to ${f.hi>0?'+':''}${f.hi.toFixed(1)})</text>`});
+  svg.innerHTML=g;
+  if(REDUCE||!('IntersectionObserver' in window)){svg.classList.add('go');return}
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){svg.classList.add('go');o.disconnect()}}),{threshold:.4}).observe(svg);
+})();
+</script>
+</body>
+</html>

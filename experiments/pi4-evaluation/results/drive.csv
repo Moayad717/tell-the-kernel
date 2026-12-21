@@ -1,0 +1,7 @@
+model,threads,mib_per_s
+tinyllama,1,77.4
+tinyllama,4,69.8
+qwen3_1_7b,1,42.4
+qwen3_1_7b,4,73.5
+qwen3_4b,1,77.1
+qwen3_4b,4,73.0

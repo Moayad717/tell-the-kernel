@@ -1,0 +1,18 @@
+run_id: 20261219_015215_qwen30_S0_cap6144_p02_r1
+arm: S0
+flags:
+cap_mib: 6144
+prompt_id: p02
+rep: 1
+trace: 0
+n_tokens: 128
+exit_code: 0
+tok_per_s: 2.61
+prompt_tok_per_s: 3.81
+major_faults: 358082
+model_cached_before_mib: 0
+disk_read_mib: 0
+moe_line: none
+kernel: 7.0.0-48-generic
+llama_bin: /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/llama-completion
+date: 2026-12-19T01:53:29+02:00

@@ -1,0 +1,12 @@
+model: Qwen3.5-4B-Q4_K_M.gguf
+gguf version: 3
+architecture: qwen35
+block_count: 32
+embedding_length: 2560
+feed_forward_length: 9216
+tensors: 426
+data starts at byte: 10968224
+file size: 2740937888 bytes (2,614.0 MiB)
+header bytes fetched: 12582912 (12.0 MiB)
+tensor data: 2,603.5 MiB
+problems: none

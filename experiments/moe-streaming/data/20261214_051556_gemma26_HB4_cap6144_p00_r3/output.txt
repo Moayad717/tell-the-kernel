@@ -1,0 +1,9 @@
+user
+Write a detailed history of the printing press and its effects on European society.
+model
+<|channel>thought
+<channel|>The history of the printing press is not merely a story of a machine; it is the story of the democratization of knowledge. Before the mid-15th century, information was controlled by a tiny elite—the clergy and the nobility—who held the keys to literacy. The invention of the movable type printing press by Johannes Gutenberg was the "software update" that installed the Renaissance, the Reformation, and the Scientific Revolution.
+
+### I. The Pre-Gutenberg Era: The Scribal Age
+Before the printing press, Europe was a "scribal culture." Books were luxury items, hand-copied by monks in script
+
