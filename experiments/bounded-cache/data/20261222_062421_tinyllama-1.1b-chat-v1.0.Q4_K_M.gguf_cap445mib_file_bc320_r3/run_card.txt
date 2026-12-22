@@ -1,0 +1,43 @@
+# Recorder fields below (docs/data-format.md section 5). Machine, kernel,
+# model, flags, cap, policy etc. are the caller's job to add separately.
+format_version:  1
+recorder:        db2134a
+t0_ns:           137900750000000
+model_inode:     8819914
+model_dev:       271581190
+page_size:       4096
+trace_kinds:     none
+warmup_calls:    1
+timestamp_ns:    start
+dropped_events:  0
+machine: moayad-Dell-G15-5515
+kernel: 7.0.0-48-generic
+llama.cpp version: version: 0.6.0-dev (build 11532, commit 6184e92c5)
+model: /home/moayad/models/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf
+mode: file
+cap_mib: 445
+prompt: Write a detailed history of the printing press and its effects on European society.
+prompt_id: p00
+exit_code: 0
+read_mib: 34398
+n_tokens: 120
+tok_per_s: 6.33
+major_faults: 164
+memory_peak_mib: 420
+oom_kill: 0
+run_suffix: bc320
+extra_args: --bc-list /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_tinyllama_K.csv --bc-resident-mib 320 --bc-threads 8 --bc-chunk-kib 1024
+mglru_enabled: 0x0007
+pin_mib: none
+pin_list: none
+pin_ahead_mib: none
+gup_device: 0
+expert_log: 0
+arm: none
+budget_mib: none
+model_file_cached_before_mib: 0
+controller_cgroup_colocated: NA
+probe: 0
+neighbour: 0
+kernel_log_marker: lost
+kernel_log_release_lines: NA

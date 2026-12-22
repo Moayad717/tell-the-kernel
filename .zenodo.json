@@ -1,7 +1,7 @@
 {
   "title": "Tell the Kernel, Don't Bypass It: code and data",
   "upload_type": "software",
-  "description": "Code, run scripts, raw run data and analysis for the paper 'Tell the Kernel, Don't Bypass It: The Memory Cliff of Memory-Mapped LLM Inference'. It contains the llama.cpp patches, the eBPF recorder, the controller and kernel module, the run plans with their pre-written expected outcomes, and every run card and per-token counter behind the paper's numbers.",
+  "description": "Code, run scripts, raw run data and analysis for the paper 'Tell the Kernel, Don't Bypass It: The Memory Cliff of Memory-Mapped LLM Inference'. It contains the llama.cpp patches, the eBPF recorder, the controller and kernel module, the run plans with their pre-written expected outcomes, and every run card and per-token counter behind the paper's numbers. Version 1.1 adds the bounded-cache bypass, the read-ahead hint and next-and-done (KD) arms to the llama.cpp patch, with their run plan, 118 runs, the two-process sharing test and the analysis script.",
   "creators": [
     {
       "name": "Salloum, Moayad K.",
@@ -28,5 +28,5 @@
     "memory locking"
   ],
   "license": "MIT",
-  "version": "1.0"
+  "version": "1.1"
 }

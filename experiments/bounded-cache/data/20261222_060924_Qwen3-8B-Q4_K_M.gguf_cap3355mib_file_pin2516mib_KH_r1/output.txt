@@ -1,0 +1,29 @@
+0.00.003.644 I llama_completion: llama backend init
+0.00.005.452 I llama_completion: load the model and apply lora adapter, if any
+0.00.327.839 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.05.615.624 W cmn  common_pin_f: pin: locked 255 ranges, 2524.3 MiB (requested 2516.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_qwen3_K.csv
+0.05.619.301 W cmn         setup: dh: 143 unlocked tensors, 1931.0 MiB, WILLNEED hints 64.0 MiB ahead in 128 KiB pieces on 8 threads
+0.05.711.103 I cmn          init: llama threadpool init, n_threads = 6
+0.07.141.565 I 
+0.07.143.496 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.07.143.498 I 
+0.07.144.459 I sampler seed: 4294967295
+0.07.144.594 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.07.144.601 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.07.144.602 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 40, n_keep = 0
+0.07.144.602 I 
+Write a detailed history of the printing press and its effects on European society. The history should include the invention of the printing press, its spread across Europe, the impact on the spread of knowledge, the role of the printing press in the Reformation, and the long-term effects
+
+0.59.464.643 I common_perf_print:    sampling time =     205.34 ms
+0.59.464.646 I common_perf_print:    samplers time =      70.77 ms /    55 tokens
+0.59.465.248 I common_perf_print:        load time =    6855.08 ms
+0.59.465.250 I common_perf_print: prompt eval time =    1710.13 ms /    15 tokens (  114.01 ms per token,     8.77 tokens per second)
+0.59.465.251 I common_perf_print:        eval time =   50211.46 ms /    39 runs   ( 1287.47 ms per token,     0.78 tokens per second)
+0.59.465.252 I common_perf_print:       total time =   52323.86 ms /    54 tokens
+0.59.465.252 I common_perf_print: unaccounted time =     196.92 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)
+0.59.465.253 I common_perf_print:    graphs reused =         38
+dh: unlocked_mib 1931.0 ahead_mib 64.0 passes 40 hinted_mib 79275.7 hinted_mib_per_pass 1981.9 splits 5863 madvise_errors 0

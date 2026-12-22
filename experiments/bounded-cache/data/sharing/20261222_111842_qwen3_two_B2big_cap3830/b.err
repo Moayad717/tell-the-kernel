@@ -1,0 +1,3 @@
+0.00.002.789 I llama_completion: llama backend init
+0.00.004.255 I llama_completion: load the model and apply lora adapter, if any
+0.00.364.257 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden

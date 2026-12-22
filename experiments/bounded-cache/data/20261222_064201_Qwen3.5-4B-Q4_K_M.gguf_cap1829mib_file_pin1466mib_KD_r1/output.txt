@@ -1,0 +1,35 @@
+0.00.003.101 I llama_completion: llama backend init
+0.00.005.307 I llama_completion: load the model and apply lora adapter, if any
+0.03.898.198 W cmn  common_pin_f: pin: locked 194 ranges, 1466.3 MiB (requested 1466.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/bounded-cache/lists/pin_list_qwen35_4b_O.csv
+0.03.901.668 W cmn         setup: kd: 18 layers streamed through the page cache, depth 1, 128 KiB hints on 8 threads
+0.03.965.898 I cmn          init: llama threadpool init, n_threads = 6
+0.04.616.722 I 
+0.04.616.819 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.04.616.822 I 
+0.04.617.324 I sampler seed: 4294967295
+0.04.617.334 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.04.617.341 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.04.617.342 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 60, n_keep = 0
+0.04.617.342 I 
+Write a detailed history of the printing press and its effects on European society.
+
+<think>
+
+</think>
+
+The invention of the printing press is widely regarded as one of the most significant technological breakthroughs in human history. While the concept of movable type existed in China as early as the 11th century (perfected by Bi Sheng) and was used in Korea by the
+
+0.42.038.169 I common_perf_print:    sampling time =      28.14 ms
+0.42.038.212 I common_perf_print:    samplers time =       9.01 ms /    75 tokens
+0.42.038.247 I common_perf_print:        load time =    4060.67 ms
+0.42.038.277 I common_perf_print: prompt eval time =     707.37 ms /    15 tokens (   47.16 ms per token,    21.21 tokens per second)
+0.42.038.315 I common_perf_print:        eval time =   36680.99 ms /    59 runs   (  621.71 ms per token,     1.61 tokens per second)
+0.42.038.348 I common_perf_print:       total time =   37421.53 ms /    74 tokens
+0.42.038.380 I common_perf_print: unaccounted time =       5.04 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.42.038.409 I common_perf_print:    graphs reused =         58
+kd: drop DONTNEED+FADV_DONTNEED
+kd: streamed_layers 18 streamed_mib 1137.2 depth 1 switches 1098 hinted_mib 69912.2 dropped_mib 69299.5 hint_errors 0 drop_errors 0

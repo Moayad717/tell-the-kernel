@@ -1,0 +1,33 @@
+0.00.002.801 I llama_completion: llama backend init
+0.00.004.733 I llama_completion: load the model and apply lora adapter, if any
+0.01.571.513 W cmn         setup: bc: resident 1460.7 MiB (193 tensors), 18 layers streamed, slot 70.3 MiB x2, 1142.9 MiB streamed per pass, token_embd resident, 8 threads, 1024 KiB reads
+0.01.613.996 I cmn          init: llama threadpool init, n_threads = 6
+0.02.379.372 I 
+0.02.379.460 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.02.379.461 I 
+0.02.379.667 I sampler seed: 4294967295
+0.02.379.677 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.02.379.682 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.02.379.682 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 60, n_keep = 0
+0.02.379.683 I 
+Write a detailed history of the printing press and its effects on European society.
+
+<think>
+
+</think>
+
+The invention of the printing press is widely regarded as one of the most significant technological breakthroughs in human history. While the concept of movable type existed in China as early as the 11th century (perfected by Bi Sheng) and was used in Korea by the
+
+0.39.882.836 I common_perf_print:    sampling time =      17.84 ms
+0.39.882.863 I common_perf_print:    samplers time =       7.05 ms /    75 tokens
+0.39.882.868 I common_perf_print:        load time =    1832.67 ms
+0.39.882.869 I common_perf_print: prompt eval time =     891.38 ms /    15 tokens (   59.43 ms per token,    16.83 tokens per second)
+0.39.882.870 I common_perf_print:        eval time =   36588.72 ms /    59 runs   (  620.15 ms per token,     1.61 tokens per second)
+0.39.882.871 I common_perf_print:       total time =   37503.50 ms /    74 tokens
+0.39.882.871 I common_perf_print: unaccounted time =       5.56 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.39.882.871 I common_perf_print:    graphs reused =         58
+bc: resident_mib 1460.7 stream_units 18 slot_mib 70.3 unit_loads 1099 sync_loads 1 stream_mib 69741.9 rows_mib 0.00 decode_graphs 0 decode_stream_mib_per_token 0.0 decode_wait_ms_per_token 0.0 io_errors 0 short_reads 0

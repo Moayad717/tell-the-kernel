@@ -1,0 +1,1 @@
+qwen35_9b cap 3791 peak_R0 1269 resident_R0 796 slot 136 runtime 201 rule_resident 3294 B_text_same yes KD_text_same yes

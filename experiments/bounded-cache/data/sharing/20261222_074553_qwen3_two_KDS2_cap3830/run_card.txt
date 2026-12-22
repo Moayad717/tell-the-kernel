@@ -1,0 +1,16 @@
+run_id: 20261222_074553_qwen3_two_KDS2_cap3830
+arm: KDS2
+cap_mib: 3830
+model: /home/moayad/models/Qwen3-8B-Q4_K_M.gguf
+kernel: 7.0.0-48-generic
+model_file_cached_before_mib: 0
+args: --pin-list /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/bounded-cache/lists/pin_list_qwen3_O.csv --pin-mib 2880 --kd --kd-pageout --kd-depth 1 --hint-threads 8 --hint-kib 128
+a_exit: 0
+b_exit: 0
+a_tok_per_s: 0.44
+b_tok_per_s: 0.44
+a_read_mib: 63470
+b_read_mib: 65287
+memory_peak_mib: 3830
+oom_kill: 0
+texts_equal: yes

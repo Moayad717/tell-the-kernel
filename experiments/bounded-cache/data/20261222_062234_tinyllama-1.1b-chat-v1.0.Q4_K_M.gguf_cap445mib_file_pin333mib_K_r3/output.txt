@@ -1,0 +1,26 @@
+0.00.002.843 I llama_completion: llama backend init
+0.00.004.542 I llama_completion: load the model and apply lora adapter, if any
+0.00.625.920 W cmn  common_pin_f: pin: locked 122 ranges, 333.2 MiB (requested 333.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_tinyllama_K.csv
+0.00.646.172 I cmn          init: llama threadpool init, n_threads = 6
+0.01.045.918 I 
+0.01.047.803 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.047.805 I 
+0.01.048.991 I sampler seed: 4294967295
+0.01.049.129 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.01.049.136 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.01.049.137 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 120, n_keep = 1
+0.01.049.138 I 
+ Write a detailed history of the printing press and its effects on European society. Include information about the invention, the early uses, the development of printing techniques, the rise of printing as a commercial enterprise, and the impact of printing on literature, art, and society. Use a formal writing style and provide examples and evidence to support your arguments. Use proper citation and referencing practices to ensure your work is properly credited. Your essay should be at least 1000 words in length and include at least 10 sources. Use APA or MLA formatting for your citations. Your essay should be well-organized and easy to
+
+0.31.074.272 I common_perf_print:    sampling time =     223.06 ms
+0.31.074.274 I common_perf_print:    samplers time =      63.92 ms /   136 tokens
+0.31.074.732 I common_perf_print:        load time =     969.34 ms
+0.31.074.735 I common_perf_print: prompt eval time =     302.60 ms /    16 tokens (   18.91 ms per token,    52.87 tokens per second)
+0.31.074.736 I common_perf_print:        eval time =   29416.80 ms /   119 runs   (  247.20 ms per token,     4.05 tokens per second)
+0.31.074.736 I common_perf_print:       total time =   30028.98 ms /   135 tokens
+0.31.074.737 I common_perf_print: unaccounted time =      86.52 ms /   0.3 %      (total - sampling - prompt eval - eval) / (total)
+0.31.074.737 I common_perf_print:    graphs reused =        118

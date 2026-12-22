@@ -218,6 +218,8 @@ fi
 # find, not a bare glob test, so zero or more than one existing match
 # are both handled the same way (count, don't rely on glob semantics).
 [ -n "$ARM" ] && pin_suffix="_arm${ARM}${BUDGET_MIB}"
+# RUN_SUFFIX: a label for arms that are not a pin list (experiments/bounded-cache: bc320)
+pin_suffix="${pin_suffix}${RUN_SUFFIX:+_$RUN_SUFFIX}"
 rep=1
 while [ -n "$(find "$DATA_DIR" -maxdepth 1 -type d \
     -name "*_${MODEL_NAME}_cap${CAP_MIB}mib_file${pin_suffix}_r${rep}" 2>/dev/null)" ]; do
@@ -434,9 +436,13 @@ fi
 # read_mib: /proc/<pid>/io disappears the instant the process exits, so
 # it is polled and snapshotted rather than read once at the end. Same
 # approach as pilot_cap_sweep.sh.
+# The scope's memory.peak and oom_kill vanish with it too, so they are snapshotted the same way.
+MODEL_CG="/sys/fs/cgroup$(sed -n 's/^0:://p' "/proc/$MODEL_PID/cgroup" 2>/dev/null)"
 (
   while [ -r "/proc/$MODEL_PID/io" ]; do
     cat "/proc/$MODEL_PID/io" > "$IO_SNAPSHOT" 2>/dev/null
+    cat "$MODEL_CG/memory.peak" > "$OUT_DIR/.peak_snapshot" 2>/dev/null
+    grep '^oom_kill ' "$MODEL_CG/memory.events" > "$OUT_DIR/.oom_snapshot" 2>/dev/null
     sleep 0.2
   done
 ) &
@@ -528,6 +534,10 @@ major_faults="$(grep 'Major (requiring I/O) page faults' "$TIME_FILE" \
   echo "n_tokens: $N_TOKENS"
   echo "tok_per_s: $tok_per_s"
   echo "major_faults: $major_faults"
+  if [ -s "$OUT_DIR/.peak_snapshot" ]; then echo "memory_peak_mib: $(( $(cat "$OUT_DIR/.peak_snapshot") / 1048576 ))"; fi
+  if [ -s "$OUT_DIR/.oom_snapshot" ]; then echo "oom_kill: $(awk '{print $2}' "$OUT_DIR/.oom_snapshot")"; fi
+  echo "run_suffix: ${RUN_SUFFIX:-none}"
+  echo "extra_args: ${EXTRA_ARGS:-none}"
   echo "mglru_enabled: $(cat /sys/kernel/mm/lru_gen/enabled 2>/dev/null || echo unavailable)"
   echo "pin_mib: ${PIN_MIB:-none}"
   echo "pin_list: ${PIN_LIST:-none}"

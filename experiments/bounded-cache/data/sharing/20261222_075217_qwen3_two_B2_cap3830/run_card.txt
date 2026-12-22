@@ -1,0 +1,16 @@
+run_id: 20261222_075217_qwen3_two_B2_cap3830
+arm: B2
+cap_mib: 3830
+model: /home/moayad/models/Qwen3-8B-Q4_K_M.gguf
+kernel: 7.0.0-48-generic
+model_file_cached_before_mib: 0
+args: --bc-list /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_qwen3_K.csv --bc-resident-mib 1450 --bc-threads 8 --bc-chunk-kib 1024
+a_exit: 0
+b_exit: 0
+a_tok_per_s: 0.36
+b_tok_per_s: 0.36
+a_read_mib: 125468
+b_read_mib: 125468
+memory_peak_mib: 3763
+oom_kill: 0
+texts_equal: yes

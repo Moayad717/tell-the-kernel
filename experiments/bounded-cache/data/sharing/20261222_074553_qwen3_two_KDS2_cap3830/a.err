@@ -1,0 +1,28 @@
+0.00.002.719 I llama_completion: llama backend init
+0.00.004.236 I llama_completion: load the model and apply lora adapter, if any
+0.00.375.190 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.05.724.330 W cmn  common_pin_f: pin: locked 244 ranges, 2898.6 MiB (requested 2880.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/bounded-cache/lists/pin_list_qwen3_O.csv
+0.05.728.105 W cmn         setup: kd: 14 layers streamed through the page cache, depth 1, 128 KiB hints on 8 threads
+0.05.830.424 I cmn          init: llama threadpool init, n_threads = 3
+0.08.224.675 I 
+0.08.226.154 I system_info: n_threads = 3 (n_threads_batch = 3) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.08.226.156 I 
+0.08.226.975 I sampler seed: 4294967295
+0.08.227.106 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.08.227.113 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.08.227.113 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 40, n_keep = 0
+0.08.227.113 I 
+1.39.637.637 I common_perf_print:    sampling time =      83.04 ms
+1.39.637.640 I common_perf_print:    samplers time =      19.70 ms /    55 tokens
+1.39.638.467 I common_perf_print:        load time =    7908.50 ms
+1.39.638.469 I common_perf_print: prompt eval time =    2752.81 ms /    15 tokens (  183.52 ms per token,     5.45 tokens per second)
+1.39.638.470 I common_perf_print:        eval time =   88538.42 ms /    39 runs   ( 2270.22 ms per token,     0.44 tokens per second)
+1.39.638.471 I common_perf_print:       total time =   91413.96 ms /    54 tokens
+1.39.638.471 I common_perf_print: unaccounted time =      39.69 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+1.39.638.472 I common_perf_print:    graphs reused =         38
+kd: drop PAGEOUT
+kd: streamed_layers 14 streamed_mib 1556.7 depth 1 switches 574 hinted_mib 64324.5 dropped_mib 63705.6 hint_errors 0 drop_errors 0

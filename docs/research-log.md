@@ -2506,3 +2506,82 @@ missed at 95% (no gap to close). E1 missed: we expected less than half speed alr
 during decoding, so "missing" from the October peaks (12 and 183 MiB) overstates the shortfall there.
 One TinyLlama K run (95%, rep 3) lost its read counter (`read_mib: NA`, the known exit race in
 `record_run.sh`); its speed counts, its read is left out of the read-per-token mean.
+
+## 2026-12-22: the lock against a bounded-cache bypass, and telling the kernel next and done (118 runs, normal kernel)
+
+`./runner/sweep_bounded_cache.sh all`, plan `experiments/bounded-cache/plan.md` (predictions written before
+each arm's code or runs), `python3 analysis/analyze_bounded_cache.py` → `experiments/bounded-cache/results/bounded_cache.md`
+and `bounded_cache.csv`. Kernel 7.0.0-48, cap 70% of the file, 3 reps, reps outer, cold file, run overnight
+on AC power with nothing else running (the Zenodo upload had finished). 108 of 108 single-process runs
+counted, plus 10 two-process runs.
+
+Arms, all built in llama.cpp (`--bc-*`, `--hint-*`, `--kd*`, no kernel change):
+- **S** stock mmap; **K** the lock (75% of the cap, order of use, as in the six-model study);
+- **B** bounded-cache bypass: a resident private set read once with `O_DIRECT`, the other layers streamed
+  with 8-thread `O_DIRECT` reads into two private layer buffers, one layer ahead;
+- **KH** the lock plus `MADV_WILLNEED` read-ahead hints ahead of the compute;
+- **KD** lock more of the cap, then per layer: announce the next layer (`MADV_WILLNEED`, 128 KiB pieces on
+  8 threads) and drop the finished one (`MADV_DONTNEED` + `POSIX_FADV_DONTNEED`). Weights stay in the
+  shared page cache, no private copy;
+- **KDS** KD with the share-safe drop (`MADV_PAGEOUT`).
+
+Tokens per second, mean of 3 (first prompt):
+
+| Model | S | K | KD | B | KD / K | KD / B | KD / S |
+|---|---|---|---|---|---|---|---|
+| TinyLlama | 2.32 | 4.06 | 6.46 | 6.32 | 1.59 | 1.02 | 2.79 |
+| Qwen3-1.7B | 1.17 | 1.84 | 3.19 | 3.37 | 1.73 | 0.95 | 2.74 |
+| Qwen3-4B | 0.58 | 1.13 | 1.76 | 1.82 | 1.56 | 0.97 | 3.02 |
+| Qwen3.5-4B | 0.52 | 0.99 | 1.61 | 1.63 | 1.62 | 0.99 | 3.10 |
+| Qwen3-8B | 0.42 | 0.76 | 1.12 | 1.21 | 1.47 | 0.93 | 2.70 |
+| Qwen3.5-9B | 0.40 | 0.72 | 1.21 | 1.19 | 1.69 | 1.02 | 3.03 |
+
+- **KD is 1.47 to 1.73 times the lock and 2.70 to 3.10 times stock on all six models**, beyond the spread
+  everywhere. On the four models added in plan 9.2 the lock size came from the rule in 9.1, no search.
+- **KD matches the bypass**: a tie by the spread rule on four of six models, B ahead by 5% (Qwen3-1.7B) and
+  7% (Qwen3-8B) on the other two. Both read about the same bytes per decode token (KD within 3% of B on
+  TinyLlama and Qwen3-8B), so the lock's gap to B was read speed, and announcing the next layer while
+  dropping the finished one recovers it inside the page cache.
+- **B** is 1.56 (TinyLlama) and 1.59 (Qwen3-8B) times K and 2.7 to 2.9 times S. It reads 284 MiB per
+  decode token on TinyLlama (K 268) and 1,595 on Qwen3-8B (K 1,931): B's larger resident set (2,880 against
+  the lock's 2,516 MiB) saves bytes on Qwen3-8B.
+- **KH (hints only) does nothing**: 0.98 and 1.03 times K. Untouched read-ahead pages are the first the
+  kernel reclaims under a full cap, so announced pages are reclaimed before use (Qwen3-8B reads +13%).
+  Announcing helps only when the finished layer is dropped first (KD).
+- **KDS (share-safe drop) costs 9% (TinyLlama) and 20% (Qwen3-8B)** against KD: `MADV_PAGEOUT` leaves
+  some finished pages in place, and the kernel reclaims again (Qwen3-8B reads 1,942 MiB per token against
+  KD's 1,632).
+- **Second prompt (q1)**: KD / K 1.58 (TinyLlama) and 1.49 (Qwen3-8B), against 1.59 and 1.47 on p00.
+- **Text**: every run of every arm, on both prompts, generated exactly the stock text of its model.
+- **Two copies of Qwen3-8B, one cgroup of 3,830 MiB** (3 threads each), summed speed: KD2 1.51,
+  KDS2 0.88, B2 0.72 (B at R = 1,450 each, the rule for two private copies). KD2 is 2.1 times B2, and
+  more than one KD copy alone at the single cap (1.12). B2-big (R = 2,880 in each copy) was OOM-killed in
+  both copies at load. All other two-copy runs exited 0, no OOM kill, both copies' texts equal.
+
+Predictions: 18 of 25 held: Y1, Y2, Y3, Y5, Y6, Z1, Z3, Z5, D1, D4, F1, F3, F4, P1, P2, P3, Q1 and Q2.
+Missed (7):
+- **Y4** (B's reads): TinyLlama 284 MiB per token, under the predicted 300 to 380 (still above K);
+  Qwen3-8B 17% below K, outside "within 15%".
+- **Z2** (KH on Qwen3-8B 1.1 to 1.4 times K): 1.03. **Z4** (KH reads within 10% of K): +13%.
+- **D2** (KD / K 1.2 to 1.5 on TinyLlama): 1.59, above the range. Qwen3-8B (1.47) was inside its range.
+- **D3** (KD / B 0.75 to 1.0): TinyLlama 1.02, above the range. Qwen3-8B (0.93) was inside.
+- **F2** (KD / K 1.3 to 1.7 on the four models): Qwen3-1.7B 1.73, above the range; the other three inside,
+  all beyond the spread.
+- **P4** (KDS2 at least KD2 when two copies share): 0.58. The share-safe drop was slower with two copies, not
+  faster: plain KD's drop already skips pages another process maps and never changes output, and the cost
+  of KDS's slower drop is larger than what it keeps for the other copy. KDS is not recommended.
+D2, D3 and F2 missed by being faster than predicted.
+
+Calibration (plan sections 6 to 8, dev runs) used the first prompt and TinyLlama and Qwen3-8B; the
+second prompt and the four rule-sized models were not tuned on.
+
+Recording issues, none changing a counted number:
+- The first B2-big run left a wrong card (exit NA, peak 0, `texts_equal: yes` over two empty outputs):
+  systemd's default `OOMPolicy=stop` stopped the scope, wrapper included, at the first OOM kill. The kernel
+  log (saved in the run folder) showed both copies killed. `runner/sharing_test.sh` now sets
+  `OOMPolicy=continue` and reports `texts_equal: NA` unless both copies exit 0. The rerun
+  (`20261222_111842`) recorded exits 137/137, 2 OOM kills, peak 3,830 MiB; `sharing_done.txt` points to it.
+- Two KH runs lost their `read_mib` (the known exit race in `record_run.sh`); their speed counts.
+- B's own `decode_stream_mib_per_token` is 0 on the four models where `token_embd` is resident (it marks a
+  decode graph from the embedding row read). The analysis uses stream per full pass instead, which agrees
+  with the code's decode figure within 0.2% where both exist.

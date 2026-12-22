@@ -25,6 +25,7 @@ Everything that produced a number in the hardware results, pinned down. Written 
 | Compilers | clang 21.1.8 (kernel and module), gcc 15.2.0 (tools and tests) |
 | Python | 3.14.4, standard library only for the analysis scripts |
 | llama.cpp | commit `6184e92c5` (2026-10-09) plus `controller/pin-mlock.patch` (sha256 `e69dfc67483711bd...`) and `controller/expert-log.patch` (sha256 `f77ac6067b478d7c...`). Applied to the working tree: 3 files, 680 lines. Rebuilt after the flush fix of 2026-12-05 |
+| llama.cpp for the bounded-cache experiment | commit `6184e92c5` plus `controller/llama-pinwheel.patch` (sha256 `76f46d0d8de8b508...`, all the project's llama.cpp changes in one diff: lock, expert hint and bonus, and the `--bc-*`, `--hint-*` and `--kd*` arms). Apply with `git apply` on a clean checkout of the commit in `controller/llama-pinwheel.commit` |
 | Recorder | `recorder/` (Rust, aya), commit `e85a7ba`. Tracepoints, a kprobe and a uprobe. Runs as root |
 | Module as measured in and the model study | `rust_pinwheel_pin.ko`, sha256 prefix `0d146714fa4d0a07`, built from the module source at commit `aab5fef` |
 | Module with access checks | built from the commit that adds `docs/security-threat-model.md`. Not used in any hardware measurement |
@@ -66,6 +67,7 @@ Normal kernel:
 | Seven-model study at cap 70% | `./runner/sweep_models.sh sweep` | `experiments/hardware-evaluation/plans/model-study.md` |
 | Gemma at 50% and 40% | `CAP_PCT=50 MODELS=gemma4_e4b ./runner/sweep_models.sh sweep` and the same with `CAP_PCT=40` | same, section 6 |
 | Output identity | `experiments/hardware-evaluation/results/` identity check, entry 2026-12-07 in `docs/research-log.md` | |
+| Bounded-cache bypass, hints, next and done, second prompt, two copies (kernel 7.0.0-48) | `experiments/bounded-cache/probe_runtime.sh` (resident sizes), then `./runner/sweep_bounded_cache.sh all`, then `python3 analysis/analyze_bounded_cache.py` | `experiments/bounded-cache/plan.md` |
 
 More repetitions (the official matrix wants 5 or more per setting): run the same sweep command with `REPS=5`. The scripts skip what is already listed in their done file and run only the missing ones.
 
@@ -77,6 +79,7 @@ python3 analysis/analyze_models.py
 python3 analysis/analyze_models.py --cap-pct 50
 python3 analysis/analyze_security.py
 python3 analysis/analyze_neighbour.py
+python3 analysis/analyze_bounded_cache.py
 ```
 
 VM rehearsals (no hardware, on the real kernel image): `runner/vm/rehearse.sh`, `runner/vm/rehearse_dense.sh`, `runner/vm/security_test.sh`. A rehearsal predicted the speed ratios of the hardware runs within 0.02 (OLMoE) and 0.08 (dense models). Only comparisons inside one session carry over, never absolute speeds.

@@ -1,0 +1,29 @@
+0.00.002.829 I llama_completion: llama backend init
+0.00.004.576 I llama_completion: load the model and apply lora adapter, if any
+0.00.622.480 W cmn  common_pin_f: pin: locked 100 ranges, 322.9 MiB (requested 320.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/bounded-cache/lists/pin_list_tinyllama_O.csv
+0.00.623.495 W cmn         setup: kd: 12 layers streamed through the page cache, depth 1, 128 KiB hints on 8 threads
+0.00.641.128 I cmn          init: llama threadpool init, n_threads = 6
+0.00.811.913 I 
+0.00.812.239 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.812.241 I 
+0.00.812.895 I sampler seed: 4294967295
+0.00.812.904 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.00.812.911 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.00.812.912 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 120, n_keep = 1
+0.00.812.912 I 
+ Explain how a hash table works and give a small example in Python. 5. Explain the difference between a hash table and a linked list in terms of memory usage and performance. 6. Discuss the advantages and disadvantages of using a hash table over a linked list in terms of performance and scalability. 7. Provide a real-world example of when a hash table would be more appropriate than a linked list. 8. Discuss the potential limitations of using a hash table in terms of scalability and performance. 9. Explain how to implement a hash table in Python using a dictionary or a list. 10.
+
+0.19.459.758 I common_perf_print:    sampling time =       6.73 ms
+0.19.459.759 I common_perf_print:    samplers time =       3.36 ms /   138 tokens
+0.19.459.763 I common_perf_print:        load time =     738.14 ms
+0.19.459.764 I common_perf_print: prompt eval time =     251.98 ms /    18 tokens (   14.00 ms per token,    71.44 tokens per second)
+0.19.459.765 I common_perf_print:        eval time =   18382.00 ms /   119 runs   (  154.47 ms per token,     6.47 tokens per second)
+0.19.459.766 I common_perf_print:       total time =   18647.85 ms /   137 tokens
+0.19.459.766 I common_perf_print: unaccounted time =       7.15 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.19.459.767 I common_perf_print:    graphs reused =        118
+kd: drop DONTNEED+FADV_DONTNEED
+kd: streamed_layers 12 streamed_mib 278.1 depth 1 switches 1452 hinted_mib 33916.4 dropped_mib 33620.0 hint_errors 0 drop_errors 0

@@ -18,9 +18,10 @@ This is the single report for the project. Each section names the experiment fol
 10. [Lock size and other prompts](#10-lock-size-and-other-prompts)
 11. [Security and a noisy neighbour](#11-security-and-a-noisy-neighbour)
 12. [What a bypass system gives up](#12-what-a-bypass-system-gives-up)
-13. [Negative and unconfirmed results](#13-negative-and-unconfirmed-results)
-14. [Limitations](#14-limitations)
-15. [Where things are](#15-where-things-are)
+13. [A bounded-cache bypass, and telling the kernel next and done](#13-a-bounded-cache-bypass-and-telling-the-kernel-next-and-done)
+14. [Negative and unconfirmed results](#14-negative-and-unconfirmed-results)
+15. [Limitations](#15-limitations)
+16. [Where things are](#16-where-things-are)
 
 ## 1. Summary
 
@@ -39,6 +40,9 @@ When a memory-mapped model is larger than the memory it may use, Linux evicts th
 | Mixture-of-experts (OLMoE): locking the dense weights | about 8% faster; locking experts, or handing locks back through a kernel shrinker, did not help | 8 |
 | Page-cache timing probe, cold cache, five repetitions | no leak above chance at the main setting (12.4% against 12.6%) | 11 |
 | A bypass system (direct I/O) under a memory squeeze | killed in 3 of 3 runs where the mmap path survives | 12 |
+| A bounded-cache bypass with parallel direct I/O, six models | 1.56 to 1.59 times the lock (TinyLlama, Qwen3-8B): the lock's gap is read speed | 13 |
+| Lock, then at each layer announce the next and drop the finished one (KD), six models | 1.47 to 1.73 times the lock, 2.70 to 3.10 times stock, within 7% of the bypass, weights in the page cache, same output | 13 |
+| Two copies of Qwen3-8B on one file, one cap | KD 2.1 times the bypass; the bypass with its single-copy cache is killed | 13 |
 
 ## 2. Problem and setting
 
@@ -199,7 +203,7 @@ Experiment folders: `experiments/page-traces/` (routing, experts), `experiments/
 | D930 | 1.70 | 0.53 | 3,268 | |
 | G930 | 2.57 | 0.80 | 2,835 | 15.1 |
 
-* Locking the dense (always-read) tensors is the only arm that beats stock, by about 8%, and that gain is small, close to the run-to-run spread, and has not been repeated (section 13).
+* Locking the dense (always-read) tensors is the only arm that beats stock, by about 8%, and that gain is small, close to the run-to-run spread, and has not been repeated (section 14).
 * Locking experts hurts. A locked expert is reused on some tokens, a dense tensor on every token. The more is locked, the slower: 930 MiB of plain pins (D930) runs at 0.53 of stock.
 * **The release valve works as designed and helps relative to plain pins at large budgets** (G930 0.80 against D930 0.53; G465 0.80 against D465 0.71): the shrinker hands back about 15 experts per token. It does not beat doing nothing. The expectation that the best group arm would at least match the best static pin did not hold.
 * The explanation for "dense is worth locking, experts are not" is a reading consistent with the data, not a direct test.
@@ -298,9 +302,45 @@ Experiment folder: `experiments/bypass-comparison/` (plan `plan.md`). A system t
 
 The kernel path lets a model give memory back, share it between processes and restart fast from a warm cache. The bypass gives up all three and has no speed edge when memory is plentiful. All six written expectations held. Not covered: one model and prompt, swap off (a private-memory system that could swap would survive the shrink, slowly), and direct I/O as the only bypass design. Operational note: lowering `memory.max` through systemd can leave a running model alive above the new limit until its next allocation, so the runner writes `memory.max` directly and counts a run as finished only if llama.cpp printed its closing report.
 
-## 13. Negative and unconfirmed results
+## 13. A bounded-cache bypass, and telling the kernel next and done
 
-* A userspace watcher does not beat locking (section 7), and its first, better-looking result was retracted for an accounting error.
+Experiment folder: `experiments/bounded-cache/` (plan `plan.md`, predictions written before each arm's code and runs; results `results/bounded_cache.md` from `analysis/analyze_bounded_cache.py`). Normal kernel 7.0.0-48, cap 70% of the file, 3 repetitions, 118 runs plus one rerun. Section 12 tested the simplest bypass, a whole model in private memory. Real bypass systems keep a bounded private cache and stream the rest with large parallel direct reads, and attribute most of their speed to that read path. All arms are in the llama.cpp patch (`controller/llama-pinwheel.patch`, flags `--bc-*`, `--hint-*`, `--kd*`), no kernel change.
+
+Arms:
+* **S** stock mmap; **K** the lock (75% of the cap, as in section 9).
+* **B**, bounded-cache bypass: a resident set (the tensors outside the layers, then the K list) read once with `O_DIRECT` into private memory; every other layer streamed per token with `O_DIRECT` (8 threads, 1 MiB reads) into two private layer buffers, one layer ahead; embedding rows read only for the batch. Resident size = cap - runtime - 2 x largest streamed layer - 24 MiB (searched on TinyLlama and Qwen3-8B, within 3% of the rule; the rule alone on the other four).
+* **KH**, the lock plus `MADV_WILLNEED` hints over a window ahead of the compute.
+* **KD**, lock (same list and size as B's resident set), then when the compute enters layer L: drop layer L-1's unlocked pages (`MADV_DONTNEED` + `POSIX_FADV_DONTNEED`), then announce layer L+1 (`MADV_WILLNEED`, 128 KiB pieces, 8 helper threads). Weights stay in the shared page cache.
+* **KDS**, KD with the share-safe drop `MADV_PAGEOUT`.
+
+Tokens per second, mean of 3, first prompt; read per decode token in MiB:
+
+| Model | S | K | KD | B | KD / K | KD / B | Read K / KD / B |
+|---|---|---|---|---|---|---|---|
+| TinyLlama | 2.32 | 4.06 | 6.46 | 6.32 | 1.59 | 1.02 | 268 / 277 / 284 |
+| Qwen3-1.7B | 1.17 | 1.84 | 3.19 | 3.37 | 1.73 | 0.95 | 527 / 562 / 569 |
+| Qwen3-4B | 0.58 | 1.13 | 1.76 | 1.82 | 1.56 | 0.97 | 1,123 / 1,056 / 1,069 |
+| Qwen3.5-4B | 0.52 | 0.99 | 1.61 | 1.63 | 1.62 | 0.99 | 1,220 / 1,136 / 1,142 |
+| Qwen3-8B | 0.42 | 0.76 | 1.12 | 1.21 | 1.47 | 0.93 | 1,931 / 1,632 / 1,595 |
+| Qwen3.5-9B | 0.40 | 0.72 | 1.21 | 1.19 | 1.69 | 1.02 | 1,985 / 1,572 / 1,588 |
+
+* The lock's gap to the bypass is read speed: on TinyLlama B reads slightly more per token than K and is 1.56 times faster, reading the drive at about 1,800 MiB/s against 1,090.
+* Hints alone do nothing (KH 0.98 and 1.03 times K; Qwen3-8B reads 13% more). Under a full cap, untouched read-ahead pages are reclaimed first, so announced pages are reclaimed before use, as with the watcher of section 7.
+* KD is 1.47 to 1.73 times K and 2.70 to 3.10 times S on all six models, beyond the spread. Against B: within the spread on four, 5% (Qwen3-1.7B) and 7% (Qwen3-8B) slower on two. KD and B read within 3% of the same bytes. KD locks less than K on TinyLlama and Qwen3-1.7B and gains most there, so the gain is not a larger lock.
+* Second prompt: KD 1.58 and 1.49 times K (first prompt 1.59 and 1.47). Every run of every arm printed the stock text.
+* Depth 2 (announcing two layers ahead) was slower in calibration: two layers ahead do not fit in the space left.
+* KDS is 9% (TinyLlama) and 20% (Qwen3-8B) slower than KD: `MADV_PAGEOUT` left some finished pages in place.
+
+Two copies of Qwen3-8B on one file in one cgroup of 3,830 MiB, 3 cores each, 40 tokens, summed speed: KD2 1.51 tok/s, KDS2 0.88, B2 0.72 (B with 1,450 MiB resident each, the rule for two private copies). One KD copy alone at the single cap: 1.12. B2-big (2,880 MiB resident in each copy, what one copy uses alone) was OOM-killed in both copies while loading. All other runs exited 0, both copies' texts equal.
+
+18 of 25 predictions held. Missed: KD faster than predicted against K (TinyLlama 1.59, Qwen3-1.7B 1.73) and against B (TinyLlama 1.02); KH on Qwen3-8B (1.03 against 1.1 to 1.4) and its reads (+13% against within 10%); B's reads on TinyLlama (284 against 300 to 380) and Qwen3-8B (17% below K, against within 15%); KDS2 against KD2 (0.58, predicted at least 1). Details and the recording issues (the first B2-big card, two KH read counters) in the research log, 2026-12-22.
+
+Not run on the Raspberry Pi 4: KD's gain is read speed from many reads in flight, and the Pi's USB drive gives 74 MiB/s to four readers against 77 to one, while the lock already reads it at 72 to 84 MiB/s.
+
+## 14. Negative and unconfirmed results
+
+* A userspace watcher does not beat locking (section 7), and its first, better-looking result was retracted for an accounting error. Drop behind and fetch ahead do pay inside the process at the layer boundary, with room for two layers (section 13).
+* Read-ahead hints alone (KH) and the share-safe drop (KDS) do not help (section 13).
 * A small lock can be worse than none (section 6).
 * On OLMoE, locking experts or handing locks back through the shrinker does not beat locking only the dense weights (section 8).
 * The timing probe found no leak above chance in the main setting, and an earlier warm-cache hint of one did not repeat (section 11).
@@ -308,23 +348,24 @@ The kernel path lets a model give memory back, share it between processes and re
 * **Unconfirmed:** the 8% gain of locking the dense weights on OLMoE (3.46 against 3.20 tok/s) and the 2% neighbour-read gap. Both are small and have not been repeated. The large effects (1.6 to 1.9 times, the factor-of-three gaps between OLMoE arms) are well outside the spread of the runs.
 * **One outlier:** a TinyLlama K75 run at 3.35 tok/s against 3.84 to 4.15 for the other eleven (section 10). Unexplained, kept in the mean.
 
-## 14. Limitations
+## 15. Limitations
 
 * One laptop, one SSD, one kernel family. Absolute speeds depend on the day; only ratios inside a session are compared. Kernel builds differ in speed, so sessions on the stock kernel and the custom kernel are not compared with each other.
 * Four prompts of similar length for every dense model with a cliff (section 10); long contexts are not tested. Section 8 adds other prompts for OLMoE (where the pinned experts were chosen from other prompts).
 * Dense models were tested at a few caps (mainly 70 to 80% of the file); the lock share was tested up to 85% only.
 * The security and neighbour results are for one probe design and one kind of neighbour (sequential reads).
-* The hardened kernel module (section 15, F1 and F2 fixed) was tested in a virtual machine, not re-measured on hardware. All hardware numbers come from the module as first built.
+* The hardened kernel module (section 16, F1 and F2 fixed) was tested in a virtual machine, not re-measured on hardware. All hardware numbers come from the module as first built.
 * No review of the module by someone outside the project (`security-threat-model.md`).
+* The bounded-cache bypass of section 13 is our own build in its simplest form, not FlexInfer or PowerInfer-2, and was not cut mid-run. KD was measured on the NVMe laptop only, and streams whole layers, so it is for dense models.
 * The simulator omits readahead waste, so it reads 7 to 22% too little with locking. In the lock grid it uses LRU with read-around in place of Linux's multi-gen LRU, and the 2 to 13% that hardware reads above the rule is not modeled.
 
-## 15. Where things are
+## 16. Where things are
 
 | What | Where |
 |---|---|
 | Raw run folders and run cards | `experiments/<experiment>/data/` |
 | Run tables and result files | `experiments/<experiment>/results/` |
-| Run plans with expectations written before the runs | `experiments/hardware-evaluation/plans/`, `experiments/bypass-comparison/plan.md` |
+| Run plans with expectations written before the runs | `experiments/hardware-evaluation/plans/`, `experiments/bypass-comparison/plan.md`, `experiments/bounded-cache/plan.md` |
 | Dated decisions, corrections, retractions | [research-log.md](research-log.md) |
 | Exact machine, versions, hashes, commands | [reproducibility.md](reproducibility.md) |
 | Build steps | [setup.md](setup.md) |
@@ -350,3 +391,4 @@ Experiment folders:
 | `watcher-accounting` | Drop behind and fetch ahead, accounting, replay prediction | 7 |
 | `hardware-evaluation` | OLMoE arms, seven models, lock size, security, neighbour, module tests | 8 to 11 |
 | `bypass-comparison` | Direct I/O against the kernel path | 12 |
+| `bounded-cache` | Bounded-cache bypass, hints, next and done, two copies on one file | 13 |

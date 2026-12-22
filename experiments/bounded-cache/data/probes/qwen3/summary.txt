@@ -1,0 +1,1 @@
+qwen3 cap 3355 peak_R0 928 resident_R0 487 slot 117 runtime 207 rule_resident 2890 B_text_same yes KD_text_same yes

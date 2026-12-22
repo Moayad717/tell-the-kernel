@@ -1,0 +1,29 @@
+0.00.002.786 I llama_completion: llama backend init
+0.00.004.536 I llama_completion: load the model and apply lora adapter, if any
+0.00.306.223 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.580.388 W cmn         setup: bc: resident 481.3 MiB (98 tensors), 20 layers streamed, slot 30.6 MiB x2, 569.2 MiB streamed per pass, token_embd resident, 8 threads, 1024 KiB reads
+0.00.633.972 I cmn          init: llama threadpool init, n_threads = 6
+0.01.020.162 I 
+0.01.020.247 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.020.249 I 
+0.01.020.441 I sampler seed: 4294967295
+0.01.020.450 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.01.020.456 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.01.020.456 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 120, n_keep = 0
+0.01.020.456 I 
+Write a detailed history of the printing press and its effects on European society. The history should include the invention of the printing press, the key figures involved, the impact on the spread of knowledge, the role of the Church, and the effects on the development of the modern world. The response should be in a formal tone, with clear and concise paragraphs, and avoid any markdown formatting.
+The invention of the printing press is often credited to Johannes Gutenberg, a German blacksmith, inventor, and goldsmith who lived in the 15th century. He is believed to have developed the first movable type printing press in the mid-15th century, which revolutionized the
+
+0.37.041.008 I common_perf_print:    sampling time =      26.82 ms
+0.37.041.037 I common_perf_print:    samplers time =      10.50 ms /   135 tokens
+0.37.041.070 I common_perf_print:        load time =     755.93 ms
+0.37.041.106 I common_perf_print: prompt eval time =     513.53 ms /    15 tokens (   34.24 ms per token,    29.21 tokens per second)
+0.37.041.147 I common_perf_print:        eval time =   35469.14 ms /   119 runs   (  298.06 ms per token,     3.36 tokens per second)
+0.37.041.189 I common_perf_print:       total time =   36020.91 ms /   134 tokens
+0.37.041.224 I common_perf_print: unaccounted time =      11.42 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.37.041.261 I common_perf_print:    graphs reused =        118
+bc: resident_mib 481.3 stream_units 20 slot_mib 30.6 unit_loads 2421 sync_loads 1 stream_mib 68899.8 rows_mib 0.00 decode_graphs 0 decode_stream_mib_per_token 0.0 decode_wait_ms_per_token 0.0 io_errors 0 short_reads 0

@@ -18,6 +18,7 @@ When a memory-mapped model is larger than the memory it may use, Linux evicts th
 | What did not help | A userspace drop-behind and fetch-ahead watcher; locking experts on a mixture-of-experts model; handing locks back through a kernel shrinker. |
 | Security | A page-cache timing probe found no leak above chance at the main setting, and the kernel mechanism adds none. |
 | Bypassing the kernel cache | Direct I/O is killed when memory is taken away mid-run and cannot share a model between processes. |
+| Bypass speed in the page cache | A bounded-cache bypass with parallel direct I/O runs at 1.6 times the lock. Locking, then at each layer announcing the next layer and dropping the finished one, gives 1.47 to 1.73 times the lock and 2.7 to 3.1 times stock on six models, within 7% of the bypass, with the weights in the shared page cache and the output unchanged. Two copies of a model under one cap run 2.1 times faster than two bypass copies. |
 | Large expert models | On Gemma-4-26B-A4B and Qwen3-30B-A3B in 6 GiB, locking the dense weights and hinting the router's picks to the kernel gives 1.23 to 1.65 times stock speed with unchanged output. A small router bonus toward cached experts gives 1.74 to 2.45 times, with accuracy tested on GSM8K and HumanEval. |
 | Second platform | On a Raspberry Pi 4 with a USB flash drive, the lock gives 1.6 to 2.9 times stock speed. |
 
@@ -35,6 +36,7 @@ experiments/            one folder per experiment: data/ (raw run folders), resu
   hardware-evaluation/      OLMoE arms, seven models, lock size, security, neighbour
                             (plans/ holds the run plans written before the runs)
   bypass-comparison/        direct I/O against the kernel path
+  bounded-cache/            bounded-cache bypass, read-ahead hints, next and done (KD), two copies on one file
   moe-streaming/            Gemma-4-26B-A4B and Qwen3-30B-A3B: lock, hint, router bonus, accuracy
   pi4-evaluation/           the lock result repeated on a Raspberry Pi 4
 docs/
@@ -58,7 +60,7 @@ shared/                 prompts and a template for local model paths
 ## Requirements
 
 * Linux with cgroup v2, root for the recorder and cgroup setup. The kernel module needs a kernel built with Rust support (`docs/setup.md`, `controller/build_for_real_kernel.sh`).
-* llama.cpp at the commit in `docs/reproducibility.md`, with `controller/pin-mlock.patch` and `controller/expert-log.patch` applied.
+* llama.cpp at the commit in `controller/llama-pinwheel.commit`, with `controller/llama-pinwheel.patch` applied (all the project's llama.cpp changes in one diff). The earlier experiments used `controller/pin-mlock.patch` and `controller/expert-log.patch`, whose code it contains (`docs/reproducibility.md`).
 * Rust (recorder), a C compiler (watcher and tests), Python 3 (analysis; the scripts use the standard library, the notebooks need `analysis/requirements.txt`, and `olmoe_routing.py` needs `analysis/requirements-moe.txt` (PyTorch)).
 * The GGUF models listed in `docs/reproducibility.md`. They are not in the repository.
 

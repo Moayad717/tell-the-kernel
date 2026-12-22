@@ -1,0 +1,7 @@
+Run card fields a_exit, b_exit, memory_peak_mib, oom_kill and texts_equal in this run are wrong.
+Both copies were OOM-killed by the memory cgroup at 07:54:18 during model load (kernel log in
+oom_kernel_log.txt: two "Memory cgroup out of memory: Killed process" lines, anon-rss about 1.9 GB each,
+constraint CONSTRAINT_MEMCG). systemd's default OOMPolicy=stop then stopped the scope, so the wrapper
+never wrote exit codes, peak or oom_kill; texts_equal "yes" compared two empty outputs.
+runner/sharing_test.sh now sets OOMPolicy=continue and reports texts_equal NA unless both copies exit 0.
+Superseded by 20261222_111842_qwen3_two_B2big_cap3830 (rerun with the fixed script, same result: both copies killed).

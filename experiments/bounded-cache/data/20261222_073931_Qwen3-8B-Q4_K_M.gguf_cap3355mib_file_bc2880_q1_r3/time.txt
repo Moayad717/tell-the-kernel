@@ -1,0 +1,23 @@
+	Command being timed: "systemd-run --user --scope --quiet -p MemoryMax=3355M -p MemorySwapMax=0 -- taskset -c 0,2,4,6,8,10 /home/moayad/Documents/VSCode-Projects/Clones/llama.cpp/build/bin/llama-completion -m /home/moayad/models/Qwen3-8B-Q4_K_M.gguf -p Explain how a hash table works and give a small example in Python. -n 40 --ignore-eos -no-cnv -t 6 -tb 6 -c 1024 --temp 0 --seed 1 --no-repack --bc-list /home/moayad/Documents/VSCode-Projects/pinwheel-llm/controller/pin_list_qwen3_K.csv --bc-resident-mib 2880 --bc-threads 8 --bc-chunk-kib 1024"
+	User time (seconds): 55.50
+	System time (seconds): 5.90
+	Percent of CPU this job got: 168%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:36.43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3390496
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 177
+	Minor (reclaiming a frame) page faults: 849191
+	Voluntary context switches: 80857
+	Involuntary context switches: 5662
+	Swaps: 0
+	File system inputs: 140001976
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

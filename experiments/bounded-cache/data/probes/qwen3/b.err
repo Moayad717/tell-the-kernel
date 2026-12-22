@@ -1,0 +1,27 @@
+0.00.000.763 I llama_completion: llama backend init
+0.00.001.940 I llama_completion: load the model and apply lora adapter, if any
+0.00.308.362 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.365.316 W cmn         setup: bc: the tensors outside the layers alone take 486.9 MiB, more than --bc-resident-mib
+0.00.790.000 W cmn         setup: bc: resident 486.9 MiB (2 tensors), 36 layers streamed, slot 116.9 MiB x2, 3968.6 MiB streamed per pass, token_embd by rows, 8 threads, 1024 KiB reads
+0.00.860.151 I cmn          init: llama threadpool init, n_threads = 6
+0.02.906.451 I 
+0.02.906.540 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.02.906.542 I 
+0.02.906.701 I sampler seed: 4294967295
+0.02.906.710 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.02.906.715 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.02.906.716 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 20, n_keep = 0
+0.02.906.716 I 
+0.42.553.615 I common_perf_print:    sampling time =       4.03 ms
+0.42.553.644 I common_perf_print:    samplers time =       1.70 ms /    35 tokens
+0.42.553.674 I common_perf_print:        load time =    2648.77 ms
+0.42.553.817 I common_perf_print: prompt eval time =    2360.30 ms /    15 tokens (  157.35 ms per token,     6.36 tokens per second)
+0.42.553.842 I common_perf_print:        eval time =   37281.14 ms /    19 runs   ( 1962.17 ms per token,     0.51 tokens per second)
+0.42.553.868 I common_perf_print:       total time =   39647.23 ms /    34 tokens
+0.42.553.892 I common_perf_print: unaccounted time =       1.76 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.42.553.915 I common_perf_print:    graphs reused =         18
+bc: resident_mib 486.9 stream_units 36 slot_mib 116.9 unit_loads 757 sync_loads 1 stream_mib 83457.8 rows_mib 0.20 decode_graphs 19 decode_stream_mib_per_token 3968.6 decode_wait_ms_per_token 1765.0 io_errors 0 short_reads 0

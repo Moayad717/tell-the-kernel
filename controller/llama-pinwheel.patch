@@ -1,8 +1,8 @@
 diff --git a/common/arg.cpp b/common/arg.cpp
-index bd5afbdfe..3a4687012 100644
+index bd5afbdfe..cc8f88e0e 100644
 --- a/common/arg.cpp
 +++ b/common/arg.cpp
-@@ -2436,6 +2436,83 @@ common_params_context common_params_parser_init(common_params & params, llama_ex
+@@ -2436,6 +2436,144 @@ common_params_context common_params_parser_init(common_params & params, llama_ex
              params.no_host = true;
          }
      ).set_env("LLAMA_ARG_NO_HOST"));
@@ -50,6 +50,67 @@ index bd5afbdfe..3a4687012 100644
 +        }
 +    ));
 +    add_opt(common_arg(
++        {"--bc-list"}, "FNAME",
++        "bounded-cache bypass: a pin list giving the order in which the resident set is filled "
++        "(experiments/bounded-cache, B arm; default: disabled)",
++        [](common_params & params, const std::string & value) { params.bc_list = value; }
++    ));
++    add_opt(common_arg(
++        {"--bc-resident-mib"}, "N",
++        "bounded-cache bypass: MiB of weights kept in private memory, the output layer first (default: 0)",
++        [](common_params & params, const std::string & value) { params.bc_resident_mib = std::stof(value); }
++    ));
++    add_opt(common_arg(
++        {"--bc-threads"}, "N",
++        "bounded-cache bypass: O_DIRECT reader threads (default: 8)",
++        [](common_params & params, int value) { params.bc_threads = value; }
++    ));
++    add_opt(common_arg(
++        {"--bc-chunk-kib"}, "N",
++        "bounded-cache bypass: size of one O_DIRECT read in KiB, a multiple of 4 (default: 1024)",
++        [](common_params & params, int value) { params.bc_chunk_kib = value; }
++    ));
++    add_opt(common_arg(
++        {"--hint-ahead-mib"}, "N",
++        "with --pin-list: announce the next N MiB of the unlocked part of the list ahead of the compute "
++        "(madvise WILLNEED; experiments/bounded-cache, KH arm; default: 0, off)",
++        [](common_params & params, const std::string & value) { params.hint_ahead_mib = std::stof(value); }
++    ));
++    add_opt(common_arg(
++        {"--hint-threads"}, "N",
++        "threads that issue the read-ahead hints (default: 8)",
++        [](common_params & params, int value) { params.hint_threads = value; }
++    ));
++    add_opt(common_arg(
++        {"--kd"},
++        "with --pin-list/--pin-mib: stream the unlocked layers through the page cache, announcing the next "
++        "layer (MADV_WILLNEED) and dropping the finished one (MADV_DONTNEED + POSIX_FADV_DONTNEED); "
++        "experiments/bounded-cache, KD arm",
++        [](common_params & params) { params.kd = true; }
++    ));
++    add_opt(common_arg(
++        {"--kd-pageout"},
++        "with --kd: drop the finished layer with madvise(MADV_PAGEOUT), which spares pages that other "
++        "processes map (share-safe), instead of MADV_DONTNEED + POSIX_FADV_DONTNEED",
++        [](common_params & params) { params.kd_pageout = true; }
++    ));
++    add_opt(common_arg(
++        {"--kd-depth"}, "N",
++        "with --kd: how many layers ahead to announce (default: 1)",
++        [](common_params & params, int value) { params.kd_depth = value; }
++    ));
++    add_opt(common_arg(
++        {"--hint-populate"},
++        "read-ahead hints with madvise(MADV_POPULATE_READ) instead of MADV_WILLNEED: the pages are read and "
++        "mapped, so the kernel sees them as used, not as read-ahead",
++        [](common_params & params) { params.hint_populate = true; }
++    ));
++    add_opt(common_arg(
++        {"--hint-kib"}, "N",
++        "size of one read-ahead hint in KiB (default: 128, the device readahead size)",
++        [](common_params & params, int value) { params.hint_kib = value; }
++    ));
++    add_opt(common_arg(
 +        {"--pin-list"}, "FNAME",
 +        "path to an ordered pin list from controller/make_pin_list.py (pinwheel-llm 3.S1)",
 +        [](common_params & params, const std::string & value) {
@@ -87,7 +148,7 @@ index bd5afbdfe..3a4687012 100644
          {"-ctk", "--cache-type-k"}, "TYPE",
          string_format(
 diff --git a/common/common.cpp b/common/common.cpp
-index 48caa80c1..28ca95d3c 100644
+index 48caa80c1..fb2b28318 100644
 --- a/common/common.cpp
 +++ b/common/common.cpp
 @@ -15,6 +15,7 @@
@@ -98,7 +159,7 @@ index 48caa80c1..28ca95d3c 100644
  #include <cinttypes>
  #include <climits>
  #include <cmath>
-@@ -26,10 +27,15 @@
+@@ -26,11 +27,17 @@
  #include <fstream>
  #include <iostream>
  #include <iterator>
@@ -112,20 +173,23 @@ index 48caa80c1..28ca95d3c 100644
 +#include <condition_variable>
 +#include <unordered_map>
  #include <unordered_set>
++#include <map>
  #include <vector>
  
-@@ -51,6 +57,10 @@
+ #if defined(__APPLE__) && defined(__MACH__)
+@@ -51,6 +58,11 @@
  #else
  #include <sys/ioctl.h>
  #include <unistd.h>
 +#include <sys/mman.h>
++#include <sys/stat.h>
 +#include <fcntl.h>
 +#include <cerrno>
 +#include <cstdint>
  #endif
  
  #if !defined(_WIN32)
-@@ -1230,6 +1240,479 @@ common_decision_type common_get_decision_type(const std::string & fname) {
+@@ -1230,6 +1242,1246 @@ common_decision_type common_get_decision_type(const std::string & fname) {
      return common_decision_type_from_string(gguf_get_val_str(gguf_ctx.get(), type_id));
  }
  
@@ -602,10 +666,789 @@ index 48caa80c1..28ca95d3c 100644
 +            st->cand, st->rlog ? params.router_log_path.c_str() : "off");
 +}
 +
++// ---------------------------------------------------------------------------------------------
++// pinwheel-llm bounded-cache bypass (experiments/bounded-cache/plan.md), the B arm.
++// The weights never go through the page cache. A resident set is read once with O_DIRECT into
++// private memory; every other layer is read with O_DIRECT into one of two private layer buffers,
++// one layer ahead of the compute, by a small pool of reader threads; token_embd rows are read only
++// for the tokens in the batch. The layer switch rides on the scheduler's eval callback:
++// ask(first node that uses a weight of layer L) waits for L and points L's tensors at its buffer;
++// observe(that node) means layer L-1 is fully computed, so its buffer is free and L+1 is started.
++// The model is still mmap()ed by the loader (that is how the tensors get their file offsets), but
++// with no prefetch and with every weight pointed elsewhere, the mapping is never touched.
++// ---------------------------------------------------------------------------------------------
++#if !defined(_WIN32)
++const std::vector<std::pair<std::string, ggml_tensor *>> & llama_internal_get_tensor_map(const llama_model * model);
++
++namespace bc {
++
++static constexpr unsigned long long ALIGN = 4096;
++static inline unsigned long long down(unsigned long long x) { return x & ~(ALIGN - 1); }
++static inline unsigned long long up(unsigned long long x)   { return (x + ALIGN - 1) & ~(ALIGN - 1); }
++static long long now_ns() { struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); return ts.tv_sec * 1000000000LL + ts.tv_nsec; }
++
++struct piece { unsigned long long off; size_t len; char * dst; };
++
++// one job at a time: the pieces of one layer (or the resident set, or a few embedding rows)
++struct pool {
++    int                     fd = -1;
++    unsigned long long      fsize = 0;
++    std::mutex              m;
++    std::condition_variable cv_work, cv_done;
++    std::vector<piece>      pieces;
++    size_t                  next = 0, remaining = 0;
++    std::atomic<long long>  errors{0}, short_reads{0};
++
++    void worker() {
++        std::unique_lock<std::mutex> lk(m);
++        for (;;) {
++            cv_work.wait(lk, [&] { return next < pieces.size(); });
++            const piece p = pieces[next++];
++            lk.unlock();
++            size_t done = 0;
++            while (done < p.len) {
++                const ssize_t r = pread(fd, p.dst + done, p.len - done, (off_t) (p.off + done));
++                if (r < 0) {
++                    if (errno == EINTR) { continue; }
++                    if (errors++ < 5) {
++                        fprintf(stderr, "bc: pread(off %llu, len %zu, dst %p) failed: %s\n", p.off + done, p.len - done, (void *) (p.dst + done), strerror(errno));
++                    }
++                    break;
++                }
++                if (r == 0 || p.off + done + (size_t) r >= fsize) {
++                    break; // the last envelope ends past the end of the file: nothing more to read
++                }
++                if ((size_t) r < p.len - done) { short_reads++; } // short read inside the file: read the rest
++                done += (size_t) r;
++            }
++            lk.lock();
++            if (--remaining == 0) { cv_done.notify_all(); }
++        }
++    }
++    void start(int n) { for (int i = 0; i < n; i++) { std::thread(&pool::worker, this).detach(); } }
++    void submit(std::vector<piece> && ps) {
++        std::lock_guard<std::mutex> lk(m);
++        GGML_ASSERT(remaining == 0);
++        pieces    = std::move(ps);
++        next      = 0;
++        remaining = pieces.size();
++        cv_work.notify_all();
++    }
++    void wait() { std::unique_lock<std::mutex> lk(m); cv_done.wait(lk, [&] { return remaining == 0; }); }
++};
++
++enum kind_t { RESIDENT = 0, STREAMED = 1, ROWS = 2 };
++
++struct tinfo {
++    ggml_tensor *      t;
++    std::string        name;
++    unsigned long long off, len;   // in the file
++    kind_t             kind;
++    int                unit;       // STREAMED: index into units
++    size_t             buf_off;    // offset of the tensor's first byte in its buffer
++};
++
++struct run { unsigned long long beg, end; size_t buf_off; }; // aligned file range and where it lands
++
++struct layout { std::vector<int> tensors; std::vector<run> runs; size_t bytes = 0; int layer = -1; };
++
++struct state {
++    pool                                     io;
++    size_t                                   chunk = 1 << 20;
++    std::vector<tinfo>                       ts;
++    std::unordered_map<const ggml_tensor *, int> idx;
++    layout                                   resident;
++    char *                                   resident_buf = nullptr;
++    std::vector<layout>                      units;
++    char *                                   slot[2]      = {nullptr, nullptr};
++    size_t                                   slot_bytes   = 0;
++    int                                      slot_unit[2] = {-1, -1};
++    int                                      active_slot  = -1, active_unit = -1;
++    int                                      inflight     = -1; // unit being read, -1 when idle
++    bool                                     start_next   = false;
++    int                                      embd         = -1; // ts index of token_embd when read by rows
++    char *                                   embd_region  = nullptr;
++    size_t                                   embd_region_len = 0;
++    unsigned long long                       embd_env_beg = 0;
++    bool                                     cur_decode   = false;
++    // counters
++    long long stream_bytes = 0, rows_bytes = 0, decode_stream_bytes = 0, decode_graphs = 0;
++    long long sync_loads = 0, waits = 0, wait_ns = 0, decode_wait_ns = 0, unit_loads = 0;
++};
++
++static state * g = nullptr;
++
++// merge the aligned envelopes of the given tensors (sorted by file offset) into runs and give
++// every tensor its place in a buffer that starts at an aligned address
++static void make_layout(state & st, layout & L) {
++    std::sort(L.tensors.begin(), L.tensors.end(), [&](int a, int b) { return st.ts[a].off < st.ts[b].off; });
++    for (int i : L.tensors) {
++        const unsigned long long b = down(st.ts[i].off), e = up(st.ts[i].off + st.ts[i].len);
++        if (L.runs.empty() || b > L.runs.back().end) {
++            L.runs.push_back({b, e, 0});
++        } else if (e > L.runs.back().end) {
++            L.runs.back().end = e;
++        }
++    }
++    size_t pos = 0;
++    for (auto & r : L.runs) { r.buf_off = pos; pos += r.end - r.beg; }
++    L.bytes = pos;
++    size_t ri = 0;
++    for (int i : L.tensors) {
++        while (st.ts[i].off >= L.runs[ri].end) { ri++; }
++        st.ts[i].buf_off = L.runs[ri].buf_off + (st.ts[i].off - L.runs[ri].beg);
++    }
++}
++
++static std::vector<piece> pieces_of(const state & st, const layout & L, char * buf) {
++    std::vector<piece> ps;
++    for (const auto & r : L.runs) {
++        for (unsigned long long o = r.beg; o < r.end; o += st.chunk) {
++            const size_t len = (size_t) std::min<unsigned long long>(st.chunk, r.end - o);
++            ps.push_back({o, len, buf + r.buf_off + (o - r.beg)});
++        }
++    }
++    return ps;
++}
++
++static void point(state & st, const layout & L, char * buf) {
++    for (int i : L.tensors) { st.ts[i].t->data = buf + st.ts[i].buf_off; }
++}
++
++static void start_unit(state & st, int u, int s) {
++    st.slot_unit[s] = u;
++    st.inflight     = u;
++    st.unit_loads++;
++    st.stream_bytes += (long long) st.units[u].bytes;
++    if (st.cur_decode) { st.decode_stream_bytes += (long long) st.units[u].bytes; }
++    st.io.submit(pieces_of(st, st.units[u], st.slot[s]));
++}
++
++static void finish_inflight(state & st) {
++    if (st.inflight < 0) { return; }
++    const long long t0 = now_ns();
++    st.io.wait();
++    const long long dt = now_ns() - t0;
++    st.waits++;
++    st.wait_ns += dt;
++    if (st.cur_decode) { st.decode_wait_ns += dt; }
++    st.inflight = -1;
++}
++
++// make unit u current: its tensors point into a slot that holds it, fully read
++static void ensure_unit(state & st, int u) {
++    int s = -1;
++    for (int k = 0; k < 2; k++) { if (st.slot_unit[k] == u) { s = k; } }
++    if (s >= 0 && st.inflight == u) {
++        finish_inflight(st);
++    } else if (s < 0 || st.inflight >= 0) {
++        // not prefetched (first graph, or a guess that missed): read it now into the slot that
++        // the nodes still waiting to run (the previous layer's) do not use
++        finish_inflight(st);
++        s = st.active_slot == 0 ? 1 : 0;
++        st.sync_loads++;
++        start_unit(st, u, s);
++        finish_inflight(st);
++    }
++    point(st, st.units[u], st.slot[s]);
++    st.active_slot = s;
++    st.active_unit = u;
++}
++
++static void read_rows(state & st, const ggml_tensor * ids) {
++    GGML_ASSERT(ids->type == GGML_TYPE_I32);
++    const tinfo & E   = st.ts[st.embd];
++    const int64_t n   = ggml_nelements(ids);
++    const size_t  row = E.t->nb[1];
++    st.cur_decode = n == 1;
++    if (st.cur_decode) { st.decode_graphs++; }
++    if (getenv("BC_DEBUG")) {
++        fprintf(stderr, "bc-debug: ids %s type %d n %lld buf %p usage %d data %p first %d view_src %s\n", ids->name, (int) ids->type, (long long) n,
++            (void *) ids->buffer, ids->buffer ? (int) ggml_backend_buffer_get_usage(ids->buffer) : -1, ids->data,
++            ids->data ? ((const int32_t *) ids->data)[0] : -1, ids->view_src ? ids->view_src->name : "-");
++    }
++    finish_inflight(st); // usually the next graph's first layer, started at the end of the last one
++    madvise(st.embd_region, st.embd_region_len, MADV_DONTNEED); // drop the rows of the last batch
++    std::vector<unsigned long long> pages;
++    for (int64_t i = 0; i < n; i++) {
++        const int32_t id = ((const int32_t *) ids->data)[i];
++        const unsigned long long b = down(E.off + (unsigned long long) id * row), e = up(E.off + (unsigned long long) (id + 1) * row);
++        for (unsigned long long p = b; p < e; p += ALIGN) { pages.push_back(p); }
++    }
++    std::sort(pages.begin(), pages.end());
++    pages.erase(std::unique(pages.begin(), pages.end()), pages.end());
++    std::vector<piece> ps;
++    for (size_t i = 0; i < pages.size();) {
++        size_t j = i + 1;
++        while (j < pages.size() && pages[j] == pages[j - 1] + ALIGN) { j++; }
++        const size_t len = (size_t) (pages[j - 1] + ALIGN - pages[i]);
++        ps.push_back({pages[i], len, st.embd_region + (pages[i] - st.embd_env_beg)});
++        st.rows_bytes += (long long) len;
++        i = j;
++    }
++    if (!ps.empty()) {
++        st.io.submit(std::move(ps));
++        st.io.wait();
++    }
++}
++
++static bool eval_cb(struct ggml_tensor * t, bool ask, void * user_data) {
++    state & st = *(state *) user_data;
++    if (!ask) {
++        if (st.start_next) { // the previous layer is done: its slot is free for the next one
++            st.start_next = false;
++            const int nu = (st.active_unit + 1) % (int) st.units.size();
++            const int fs = st.active_slot == 0 ? 1 : 0;
++            if (st.slot_unit[fs] != nu && st.inflight < 0) { start_unit(st, nu, fs); }
++        }
++        return true;
++    }
++    if ((t->flags & GGML_TENSOR_FLAG_COMPUTE) == 0) {
++        return false; // a branch the graph carries but will not run (ggml_build_forward_select)
++    }
++    int need = -1;
++    for (int k = 0; k < GGML_MAX_SRC; k++) {
++        ggml_tensor * s = t->src[k];
++        if (!s) { continue; }
++        ggml_tensor * w = s->view_src ? s->view_src : s;
++        auto it = st.idx.find(w);
++        if (it == st.idx.end()) { continue; }
++        const tinfo & I = st.ts[it->second];
++        if (I.kind == ROWS && t->op == GGML_OP_GET_ROWS && k == 0) { read_rows(st, t->src[1]); }
++        if (I.kind == STREAMED && I.unit != st.active_unit) { need = I.unit; }
++    }
++    if (need >= 0 && st.units.size() > 0) {
++        ensure_unit(st, need);
++        st.start_next = true;
++    }
++    // views of weights got their data pointer when the graph was built: follow the weight
++    for (int k = 0; k < GGML_MAX_SRC; k++) {
++        ggml_tensor * s = t->src[k];
++        if (s && s->view_src && st.idx.count(s->view_src)) { s->data = (char *) s->view_src->data + s->view_offs; }
++    }
++    if (t->view_src && st.idx.count(t->view_src)) { t->data = (char *) t->view_src->data + t->view_offs; }
++    return need >= 0;
++}
++
++static void report() {
++    if (!g) { return; }
++    state & st = *g;
++    const double MiB = 1048576.0;
++    fprintf(stderr,
++        "bc: resident_mib %.1f stream_units %zu slot_mib %.1f unit_loads %lld sync_loads %lld "
++        "stream_mib %.1f rows_mib %.2f decode_graphs %lld decode_stream_mib_per_token %.1f "
++        "decode_wait_ms_per_token %.1f io_errors %lld short_reads %lld\n",
++        st.resident.bytes / MiB, st.units.size(), st.slot_bytes / MiB, st.unit_loads, st.sync_loads,
++        st.stream_bytes / MiB, st.rows_bytes / MiB, st.decode_graphs,
++        st.decode_graphs ? st.decode_stream_bytes / MiB / st.decode_graphs : 0.0,
++        st.decode_graphs ? st.decode_wait_ns / 1e6 / st.decode_graphs : 0.0,
++        st.io.errors.load(), st.io.short_reads.load());
++}
++
++static char * alloc(size_t n, bool noreserve) {
++    if (n == 0) { return nullptr; }
++    void * p = mmap(nullptr, n, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | (noreserve ? MAP_NORESERVE : 0), -1, 0);
++    if (p == MAP_FAILED) { throw std::runtime_error(std::string("bc: mmap failed: ") + strerror(errno)); }
++    return (char *) p;
++}
++
++static int layer_of(const std::string & name) {
++    if (name.compare(0, 4, "blk.") != 0) { return -1; }
++    return std::atoi(name.c_str() + 4);
++}
++
++static void setup(common_params & params, llama_model * model, llama_context_params * cparams) {
++    if (params.bc_list.empty()) { return; }
++    if (!cparams) { COM_WRN("%s", "bc: no context, bounded cache not set up\n"); return; }
++    if (params.bc_chunk_kib < 4 || params.bc_chunk_kib % 4) { throw std::runtime_error("bc: --bc-chunk-kib must be a multiple of 4"); }
++
++    char resolved[4096];
++    if (!realpath(params.model.path.c_str(), resolved)) { throw std::runtime_error("bc: cannot resolve the model path"); }
++    // where file byte 0 is mapped (the loader maps the whole file from offset 0)
++    uintptr_t base = 0;
++    {
++        std::ifstream maps("/proc/self/maps");
++        std::string line;
++        while (std::getline(maps, line)) {
++            if (line.substr(line.find_last_of(' ') + 1) != resolved) { continue; }
++            const auto dash = line.find('-');
++            const auto sp1 = line.find(' ', dash), sp2 = line.find(' ', sp1 + 1), sp3 = line.find(' ', sp2 + 1);
++            base = (uintptr_t) (std::stoull(line.substr(0, dash), nullptr, 16) - std::stoull(line.substr(sp2 + 1, sp3 - sp2 - 1), nullptr, 16));
++            break;
++        }
++    }
++    if (!base) { throw std::runtime_error("bc: the model file is not mapped (needs the default mmap load mode)"); }
++
++    auto * st = new state();
++    st->chunk = (size_t) params.bc_chunk_kib * 1024;
++    struct stat sb;
++    if (stat(resolved, &sb) != 0) { throw std::runtime_error("bc: stat failed"); }
++    const unsigned long long fsize = (unsigned long long) sb.st_size;
++
++    bool has_output = false;
++    for (const auto & [name, t] : llama_internal_get_tensor_map(model)) {
++        const unsigned long long off = (unsigned long long) ((uintptr_t) t->data - base);
++        if ((uintptr_t) t->data < base || off + ggml_nbytes(t) > fsize) {
++            throw std::runtime_error("bc: tensor " + name + " is not inside the mapped file");
++        }
++        st->idx[t] = (int) st->ts.size();
++        st->ts.push_back({t, name, off, (unsigned long long) ggml_nbytes(t), STREAMED, -1, 0});
++        if (name == "output.weight") { has_output = true; }
++    }
++    std::unordered_map<std::string, int> by_name;
++    for (size_t i = 0; i < st->ts.size(); i++) { by_name[st->ts[i].name] = (int) i; }
++
++    // resident set: everything outside the layers (output layer, final norm, ...) except a
++    // token_embd that is read by rows, then the list in its order, stopping at the first tensor
++    // that does not fit
++    const unsigned long long budget = (unsigned long long) ((double) params.bc_resident_mib * 1048576.0);
++    unsigned long long used = 0;
++    std::vector<char> is_res(st->ts.size(), 0);
++    for (size_t i = 0; i < st->ts.size(); i++) {
++        auto & I = st->ts[i];
++        if (layer_of(I.name) >= 0) { continue; }
++        if (I.name == "token_embd.weight" && has_output) { I.kind = ROWS; st->embd = (int) i; continue; }
++        is_res[i] = 1;
++        used += I.len;
++    }
++    if (used > budget) { COM_WRN("bc: the tensors outside the layers alone take %.1f MiB, more than --bc-resident-mib\n", used / 1048576.0); }
++    {
++        std::ifstream list(params.bc_list);
++        if (!list) { throw std::runtime_error("bc: cannot open " + params.bc_list); }
++        std::string line;
++        std::getline(list, line); // header
++        while (std::getline(list, line)) {
++            const std::string name = line.substr(0, line.find(','));
++            auto it = by_name.find(name);
++            if (it == by_name.end() || is_res[it->second] || st->ts[it->second].kind == ROWS) { continue; }
++            if (used + st->ts[it->second].len > budget) { break; }
++            is_res[it->second] = 1;
++            used += st->ts[it->second].len;
++        }
++    }
++    std::map<int, int> unit_of_layer;
++    for (size_t i = 0; i < st->ts.size(); i++) {
++        auto & I = st->ts[i];
++        if (I.kind == ROWS) { continue; }
++        if (is_res[i]) { I.kind = RESIDENT; st->resident.tensors.push_back((int) i); continue; }
++        const int l = layer_of(I.name);
++        if (!unit_of_layer.count(l)) { unit_of_layer[l] = 0; }
++    }
++    for (auto & [l, u] : unit_of_layer) { u = (int) st->units.size(); st->units.emplace_back(); st->units.back().layer = l; }
++    for (size_t i = 0; i < st->ts.size(); i++) {
++        auto & I = st->ts[i];
++        if (I.kind != STREAMED) { continue; }
++        I.unit = unit_of_layer[layer_of(I.name)];
++        st->units[I.unit].tensors.push_back((int) i);
++    }
++
++    make_layout(*st, st->resident);
++    for (auto & L : st->units) { make_layout(*st, L); st->slot_bytes = std::max(st->slot_bytes, L.bytes); }
++
++    st->io.fsize = fsize;
++    st->io.fd = open(resolved, O_RDONLY | O_DIRECT);
++    if (st->io.fd < 0) { throw std::runtime_error(std::string("bc: open O_DIRECT failed: ") + strerror(errno)); }
++    st->io.start(std::max(1, params.bc_threads));
++
++    // the resident set, read once
++    st->resident_buf = alloc(st->resident.bytes, false);
++    if (st->resident.bytes) {
++        st->io.submit(pieces_of(*st, st->resident, st->resident_buf));
++        st->io.wait();
++        point(*st, st->resident, st->resident_buf);
++    }
++    st->slot[0] = alloc(st->slot_bytes, false);
++    st->slot[1] = alloc(st->slot_bytes, false);
++    if (st->embd >= 0) {
++        const tinfo & E = st->ts[st->embd];
++        st->embd_env_beg    = down(E.off);
++        st->embd_region_len = (size_t) (up(E.off + E.len) - st->embd_env_beg);
++        st->embd_region     = alloc(st->embd_region_len, true);
++        E.t->data           = st->embd_region + (E.off - st->embd_env_beg);
++    }
++    if (st->io.errors.load()) { throw std::runtime_error("bc: read errors while loading the resident set"); }
++
++    // whatever the loader read through the page cache (the header) is not needed any more
++    {
++        const int fd = open(resolved, O_RDONLY);
++        if (fd >= 0) { posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED); close(fd); }
++    }
++
++    if (cparams->cb_eval) { COM_WRN("%s", "bc: replacing an eval callback that was already set\n"); }
++    g = st;
++    cparams->cb_eval           = eval_cb;
++    cparams->cb_eval_user_data = st;
++    atexit(report);
++    COM_WRN("bc: resident %.1f MiB (%zu tensors), %zu layers streamed, slot %.1f MiB x2, %.1f MiB streamed per pass, "
++            "token_embd %s, %d threads, %d KiB reads\n",
++            st->resident.bytes / 1048576.0, st->resident.tensors.size(), st->units.size(), st->slot_bytes / 1048576.0,
++            [&] { double s = 0; for (auto & L : st->units) { s += L.bytes; } return s / 1048576.0; }(),
++            st->embd >= 0 ? "by rows" : "resident", params.bc_threads, params.bc_chunk_kib);
++}
++
++} // namespace bc
++#endif
++
++// ---------------------------------------------------------------------------------------------
++// pinwheel-llm read-ahead hints for the lock (experiments/bounded-cache/plan.md section 7), arm KH.
++// The weights stay in the page cache. Along the use-order list, over the part that is not locked,
++// a window of hint_ahead_mib ahead of the compute is announced with madvise(MADV_WILLNEED) in
++// hint_kib pieces by hint_threads helper threads, so many reads are in flight before the compute
++// gets there. The position is the last unlocked tensor the compute has reached, seen through the
++// scheduler's eval callback (ask: split the graph at the first node that uses a new tensor;
++// observe: that node is computed). The window wraps into the next token. Output unchanged.
++// ---------------------------------------------------------------------------------------------
++#if !defined(_WIN32)
++namespace dh {
++
++struct entry { char * addr; size_t len; double cum0, cum1; }; // cum over the unlocked entries, bytes
++
++struct state {
++    std::vector<entry>                           U;
++    double                                       total = 0;
++    std::unordered_map<const ggml_tensor *, int> idx;
++    double                                       ahead = 0;
++    size_t                                       piece = 128 * 1024;
++    bool                                         populate = false; // MADV_POPULATE_READ instead of MADV_WILLNEED
++    int                                          cur_j = -1, pending_j = -1;
++    long long                                    pass  = 0;
++    double                                       hinted_v = 0;
++    ggml_backend_sched_eval_callback             prev_cb = nullptr;
++    void *                                       prev_ud = nullptr;
++    std::mutex                                   m;
++    std::condition_variable                      cv;
++    std::deque<std::pair<char *, size_t>>        q;
++    std::atomic<long long>                       hinted_bytes{0}, errors{0};
++    long long                                    passes = 0, splits = 0;
++};
++
++static state * g = nullptr;
++
++static void worker(state * st) {
++    for (;;) {
++        std::pair<char *, size_t> h;
++        {
++            std::unique_lock<std::mutex> lk(st->m);
++            st->cv.wait(lk, [&] { return !st->q.empty(); });
++            h = st->q.front();
++            st->q.pop_front();
++        }
++        if (madvise(h.first, h.second, st->populate ? MADV_POPULATE_READ : MADV_WILLNEED) != 0) { st->errors++; }
++        st->hinted_bytes += (long long) h.second;
++    }
++}
++
++// announce the virtual byte range [a, b) of the cyclic unlocked list
++static void announce(state & st, double a, double b) {
++    const size_t page = 4096;
++    std::vector<std::pair<char *, size_t>> hs;
++    while (a < b) {
++        const double base = std::floor(a / st.total) * st.total;
++        const double off  = a - base;
++        // entry holding off
++        int j = (int) (std::upper_bound(st.U.begin(), st.U.end(), off, [](double v, const entry & e) { return v < e.cum1; }) - st.U.begin());
++        if (j >= (int) st.U.size()) { j = (int) st.U.size() - 1; }
++        const entry & e = st.U[j];
++        const double in_beg = off - e.cum0;
++        const double in_end = std::min<double>((double) e.len, in_beg + (b - a));
++        uintptr_t p0 = (uintptr_t) (e.addr + (size_t) in_beg) & ~(uintptr_t) (page - 1);
++        const uintptr_t p1 = (uintptr_t) (e.addr + (size_t) in_end);
++        for (; p0 < p1; p0 += st.piece) {
++            hs.push_back({(char *) p0, (size_t) std::min<uintptr_t>(st.piece, ((p1 - p0) + page - 1) & ~(uintptr_t) (page - 1))});
++        }
++        a = base + e.cum0 + in_end;
++        if (in_end >= (double) e.len) { a = base + e.cum1; }
++    }
++    if (hs.empty()) { return; }
++    {
++        std::lock_guard<std::mutex> lk(st.m);
++        for (auto & h : hs) { st.q.push_back(h); }
++    }
++    st.cv.notify_all();
++}
++
++static bool eval_cb(struct ggml_tensor * t, bool ask, void * user_data) {
++    state & st = *(state *) user_data;
++    const bool prev = st.prev_cb ? st.prev_cb(t, ask, st.prev_ud) : false;
++    if (ask) {
++        if ((t->flags & GGML_TENSOR_FLAG_COMPUTE) == 0) { return prev; }
++        st.pending_j = -1;
++        for (int k = 0; k < GGML_MAX_SRC; k++) {
++            const ggml_tensor * s = t->src[k];
++            if (!s) { continue; }
++            auto it = st.idx.find(s->view_src ? s->view_src : s);
++            if (it != st.idx.end() && it->second != st.cur_j) { st.pending_j = it->second; }
++        }
++        if (st.pending_j >= 0) { st.splits++; }
++        return prev || st.pending_j >= 0;
++    }
++    const int j = st.pending_j;
++    st.pending_j = -1;
++    if (j >= 0) {
++        // a new token: the compute went back to the start of the list
++        if (st.cur_j >= 0 && j < st.cur_j && st.U[st.cur_j].cum1 - st.U[j].cum0 > st.total / 2) { st.pass++; st.passes++; }
++        st.cur_j = j;
++        const double here = st.pass * st.total + st.U[j].cum0;
++        if (st.hinted_v < here) { st.hinted_v = here; } // fell behind: skip what is already being read
++        const double target = st.pass * st.total + st.U[j].cum1 + st.ahead;
++        if (target > st.hinted_v) {
++            announce(st, st.hinted_v, target);
++            st.hinted_v = target;
++        }
++    }
++    return prev || true;
++}
++
++static void report() {
++    if (!g) { return; }
++    fprintf(stderr, "dh: unlocked_mib %.1f ahead_mib %.1f passes %lld hinted_mib %.1f hinted_mib_per_pass %.1f splits %lld madvise_errors %lld\n",
++        g->total / 1048576.0, g->ahead / 1048576.0, g->passes, g->hinted_bytes.load() / 1048576.0,
++        g->passes ? g->hinted_bytes.load() / 1048576.0 / g->passes : 0.0, g->splits, g->errors.load());
++}
++
++static void setup(common_params & params, llama_model * model, llama_context_params * cparams) {
++    if (params.hint_ahead_mib <= 0.0f) { return; }
++    if (!cparams) { return; }
++    const std::string list_path = params.pin_list;
++    if (list_path.empty()) { throw std::runtime_error("dh: --hint-ahead-mib needs --pin-list (the use order)"); }
++    std::unordered_map<std::string, ggml_tensor *> by_name;
++    for (const auto & [name, t] : llama_internal_get_tensor_map(model)) { by_name[name] = t; }
++
++    auto * st = new state();
++    st->ahead = (double) params.hint_ahead_mib * 1048576.0;
++    st->piece = (size_t) params.hint_kib * 1024;
++    st->populate = params.hint_populate;
++    std::ifstream list(list_path);
++    if (!list) { throw std::runtime_error("dh: cannot open " + list_path); }
++    std::string line;
++    std::getline(list, line);
++    // same rule as the pin code: lock entries while the locked total is under pin_mib
++    const double budget = (double) params.pin_mib * 1048576.0;
++    double locked = 0;
++    while (std::getline(list, line)) {
++        const auto c1 = line.find(','), c2 = line.find(',', c1 + 1), c3 = line.find(',', c2 + 1);
++        if (c1 == std::string::npos || c3 == std::string::npos) { continue; }
++        const std::string name = line.substr(0, c1);
++        const double len = std::stod(line.substr(c2 + 1, c3 - c2 - 1));
++        if (locked < budget) { locked += len; continue; }
++        auto it = by_name.find(name);
++        if (it == by_name.end()) { continue; }
++        st->idx[it->second] = (int) st->U.size();
++        st->U.push_back({(char *) it->second->data, (size_t) len, st->total, st->total + len});
++        st->total += len;
++    }
++    if (st->U.empty()) { COM_WRN("%s", "dh: nothing outside the lock, no hints\n"); return; }
++    for (int i = 0; i < std::max(1, params.hint_threads); i++) { std::thread(worker, st).detach(); }
++    st->prev_cb = cparams->cb_eval;
++    st->prev_ud = cparams->cb_eval_user_data;
++    cparams->cb_eval           = eval_cb;
++    cparams->cb_eval_user_data = st;
++    g = st;
++    atexit(report);
++    COM_WRN("dh: %zu unlocked tensors, %.1f MiB, %s hints %.1f MiB ahead in %d KiB pieces on %d threads\n",
++        st->U.size(), st->total / 1048576.0, st->populate ? "POPULATE_READ" : "WILLNEED",
++        (double) params.hint_ahead_mib, params.hint_kib, params.hint_threads);
++}
++
++} // namespace dh
++#endif
++
++// ---------------------------------------------------------------------------------------------
++// pinwheel-llm lock + next + done (experiments/bounded-cache/plan.md section 8), arm KD.
++// The lock as in --pin-list/--pin-mib. The unlocked tensors are streamed by layer through the page
++// cache: when the compute reaches the first node of layer L (eval callback), layer L-1 is finished
++// and is dropped (MADV_DONTNEED on this mapping, then POSIX_FADV_DONTNEED on the file), and the next
++// kd_depth layers are announced with MADV_WILLNEED in hint_kib pieces, by hint_threads helpers. The
++// kernel never has to pick a victim to make room for what was announced. Output unchanged.
++// ---------------------------------------------------------------------------------------------
++#if !defined(_WIN32)
++namespace kd {
++
++struct run  { char * addr; unsigned long long foff, len; };
++struct unit { int layer; std::vector<run> runs; double bytes = 0; };
++struct task { bool drop; run r; };
++
++struct state {
++    std::vector<unit>                            units;
++    std::unordered_map<const ggml_tensor *, int> unit_of;
++    int                                          fd = -1, depth = 1;
++    bool                                         pageout = false;
++    size_t                                       piece = 128 * 1024;
++    int                                          active = -1, pending = -1;
++    ggml_backend_sched_eval_callback             prev_cb = nullptr;
++    void *                                       prev_ud = nullptr;
++    std::mutex                                   m;
++    std::condition_variable                      cv;
++    std::deque<task>                             q;
++    std::atomic<long long>                       hinted{0}, dropped{0}, hint_err{0}, drop_err{0};
++    long long                                    switches = 0;
++};
++
++static state * g = nullptr;
++static constexpr uintptr_t PG = 4096;
++
++static void worker(state * st) {
++    for (;;) {
++        task tk;
++        {
++            std::unique_lock<std::mutex> lk(st->m);
++            st->cv.wait(lk, [&] { return !st->q.empty(); });
++            tk = st->q.front();
++            st->q.pop_front();
++        }
++        const uintptr_t a = (uintptr_t) tk.r.addr, e = a + tk.r.len;
++        if (tk.drop) {
++            // whole pages inside the run only: a page shared with a locked neighbour stays
++            const uintptr_t b = (a + PG - 1) & ~(PG - 1), f = e & ~(PG - 1);
++            if (f <= b) { continue; }
++            const unsigned long long fb = tk.r.foff + (b - a);
++            if (st->pageout) {
++                // share-safe: the kernel evicts only pages that no other process maps
++                if (madvise((void *) b, f - b, MADV_PAGEOUT) != 0) { st->drop_err++; }
++            } else {
++                if (madvise((void *) b, f - b, MADV_DONTNEED) != 0) { st->drop_err++; }
++                if (posix_fadvise(st->fd, (off_t) fb, (off_t) (f - b), POSIX_FADV_DONTNEED) != 0) { st->drop_err++; }
++            }
++            st->dropped += (long long) (f - b);
++        } else {
++            for (uintptr_t p = a & ~(PG - 1); p < e; p += st->piece) {
++                const size_t len = (size_t) std::min<uintptr_t>(st->piece, ((e - p) + PG - 1) & ~(PG - 1));
++                if (madvise((void *) p, len, MADV_WILLNEED) != 0) { st->hint_err++; }
++                st->hinted += (long long) len;
++            }
++        }
++    }
++}
++
++static void enqueue(state & st, int u, bool drop) {
++    {
++        std::lock_guard<std::mutex> lk(st.m);
++        for (const auto & r : st.units[u].runs) {
++            if (drop) {
++                st.q.push_back({true, r});
++            } else { // split so several helpers announce one layer at once
++                for (unsigned long long o = 0; o < r.len; o += 4 * st.piece) {
++                    st.q.push_back({false, {r.addr + o, r.foff + o, std::min<unsigned long long>(4 * st.piece, r.len - o)}});
++                }
++            }
++        }
++    }
++    st.cv.notify_all();
++}
++
++static bool eval_cb(struct ggml_tensor * t, bool ask, void * user_data) {
++    state & st = *(state *) user_data;
++    const bool prev = st.prev_cb ? st.prev_cb(t, ask, st.prev_ud) : false;
++    if (ask) {
++        if ((t->flags & GGML_TENSOR_FLAG_COMPUTE) == 0) { return prev; }
++        st.pending = -1;
++        for (int k = 0; k < GGML_MAX_SRC; k++) {
++            const ggml_tensor * s = t->src[k];
++            if (!s) { continue; }
++            auto it = st.unit_of.find(s->view_src ? s->view_src : s);
++            if (it != st.unit_of.end() && it->second != st.active) { st.pending = it->second; }
++        }
++        return prev || st.pending >= 0;
++    }
++    if (st.pending >= 0) {
++        const int u = st.pending, done = st.active;
++        st.pending = -1;
++        st.active  = u;
++        st.switches++;
++        if (done >= 0 && done != u) { enqueue(st, done, true); }
++        const int n = (int) st.units.size();
++        for (int d = 1; d <= st.depth && d < n; d++) { enqueue(st, (u + d) % n, false); }
++    }
++    return true;
++}
++
++static void report() {
++    if (!g) { return; }
++    double s = 0;
++    for (auto & u : g->units) { s += u.bytes; }
++    fprintf(stderr, "kd: drop %s\n", g->pageout ? "PAGEOUT" : "DONTNEED+FADV_DONTNEED");
++    fprintf(stderr, "kd: streamed_layers %zu streamed_mib %.1f depth %d switches %lld hinted_mib %.1f dropped_mib %.1f hint_errors %lld drop_errors %lld\n",
++        g->units.size(), s / 1048576.0, g->depth, g->switches, g->hinted.load() / 1048576.0, g->dropped.load() / 1048576.0,
++        g->hint_err.load(), g->drop_err.load());
++}
++
++static void setup(common_params & params, llama_model * model, llama_context_params * cparams) {
++    if (!params.kd || !cparams) { return; }
++    if (params.pin_list.empty()) { throw std::runtime_error("kd: --kd needs --pin-list and --pin-mib"); }
++    std::unordered_map<std::string, ggml_tensor *> by_name;
++    for (const auto & [name, t] : llama_internal_get_tensor_map(model)) { by_name[name] = t; }
++    auto * st  = new state();
++    st->depth  = std::max(1, params.kd_depth);
++    st->pageout = params.kd_pageout;
++    st->piece  = (size_t) params.hint_kib * 1024;
++    st->fd     = open(params.model.path.c_str(), O_RDONLY);
++    if (st->fd < 0) { throw std::runtime_error("kd: cannot open the model file"); }
++
++    std::ifstream list(params.pin_list);
++    if (!list) { throw std::runtime_error("kd: cannot open " + params.pin_list); }
++    std::string line;
++    std::getline(list, line);
++    const double budget = (double) params.pin_mib * 1048576.0; // the pin code's rule
++    double locked = 0;
++    struct item { ggml_tensor * t; unsigned long long off, len; };
++    std::map<int, std::vector<item>> by_layer;
++    while (std::getline(list, line)) {
++        const auto c1 = line.find(','), c2 = line.find(',', c1 + 1), c3 = line.find(',', c2 + 1);
++        if (c1 == std::string::npos || c3 == std::string::npos) { continue; }
++        const std::string name = line.substr(0, c1);
++        const unsigned long long off = std::stoull(line.substr(c1 + 1, c2 - c1 - 1));
++        const unsigned long long len = std::stoull(line.substr(c2 + 1, c3 - c2 - 1));
++        if (locked < budget) { locked += (double) len; continue; }
++        auto it = by_name.find(name);
++        if (it == by_name.end() || name.compare(0, 4, "blk.") != 0) { continue; }
++        by_layer[std::atoi(name.c_str() + 4)].push_back({it->second, off, len});
++    }
++    for (auto & [layer, items] : by_layer) {
++        std::sort(items.begin(), items.end(), [](const item & a, const item & b) { return a.off < b.off; });
++        unit u;
++        u.layer = layer;
++        for (const auto & it : items) {
++            if (!u.runs.empty() && u.runs.back().foff + u.runs.back().len == it.off) {
++                u.runs.back().len += it.len;
++            } else {
++                u.runs.push_back({(char *) it.t->data, it.off, it.len});
++            }
++            u.bytes += (double) it.len;
++            st->unit_of[it.t] = (int) st->units.size();
++        }
++        st->units.push_back(u);
++    }
++    if (st->units.empty()) { COM_WRN("%s", "kd: nothing outside the lock\n"); return; }
++    for (int i = 0; i < std::max(1, params.hint_threads); i++) { std::thread(worker, st).detach(); }
++    st->prev_cb = cparams->cb_eval;
++    st->prev_ud = cparams->cb_eval_user_data;
++    cparams->cb_eval           = eval_cb;
++    cparams->cb_eval_user_data = st;
++    g = st;
++    atexit(report);
++    COM_WRN("kd: %zu layers streamed through the page cache, depth %d, %d KiB hints on %d threads\n",
++        st->units.size(), st->depth, params.hint_kib, params.hint_threads);
++}
++
++} // namespace kd
++#endif
++
  common_init_result::common_init_result(common_params & params, bool model_only) :
      pimpl(new impl{}) {
      auto mparams = common_model_params_to_llama(params);
-@@ -1276,6 +1759,14 @@ common_init_result::common_init_result(common_params & params, bool model_only)
+@@ -1269,6 +2521,11 @@ common_init_result::common_init_result(common_params & params, bool model_only)
+             params.verbosity >= LOG_LEVEL_DEBUG ? GGML_LOG_LEVEL_DEBUG : GGML_LOG_LEVEL_ERROR);
+     }
+ 
++#if !defined(_WIN32)
++    if (!params.bc_list.empty()) {
++        setenv("PINWHEEL_NO_PREFETCH", "1", 1); // bounded-cache bypass: the weights are read with O_DIRECT
++    }
++#endif
+     llama_model * model = llama_model_load_from_file(params.model.path.c_str(), mparams);
+     if (model == NULL) {
+         return;
+@@ -1276,6 +2533,19 @@ common_init_result::common_init_result(common_params & params, bool model_only)
  
      pimpl->model.reset(model);
  
@@ -616,11 +1459,16 @@ index 48caa80c1..28ca95d3c 100644
 +    common_pin_from_use_order(params, model_only ? nullptr : &cparams);
 +    common_expert_log_setup(params, model_only ? nullptr : &cparams);
 +    common_moe_setup(params, model_only ? nullptr : &cparams);
++#if !defined(_WIN32)
++    bc::setup(params, model, model_only ? nullptr : &cparams);
++    dh::setup(params, model, model_only ? nullptr : &cparams);
++    kd::setup(params, model, model_only ? nullptr : &cparams);
++#endif
 +
      if (model_only) {
          return;
      }
-@@ -1400,6 +1891,462 @@ std::vector<llama_adapter_lora_ptr> & common_init_result::lora() {
+@@ -1400,6 +2670,462 @@ std::vector<llama_adapter_lora_ptr> & common_init_result::lora() {
      return pimpl->lora;
  }
  
@@ -1083,7 +1931,7 @@ index 48caa80c1..28ca95d3c 100644
  common_init_result_ptr common_init_from_params(common_params & params, bool model_only) {
      common_init_result_ptr res(new common_init_result(params, model_only));
  
-@@ -1475,6 +2422,7 @@ common_init_result_ptr common_init_from_params(common_params & params, bool mode
+@@ -1475,6 +3201,7 @@ common_init_result_ptr common_init_from_params(common_params & params, bool mode
          common_set_adapter_lora(lctx, params.lora_adapters);
      }
  
@@ -1091,7 +1939,7 @@ index 48caa80c1..28ca95d3c 100644
      if (params.warmup) {
          COM_TRC("%s", "warming up the model with an empty run - please wait ... (--no-warmup to disable)\n");
  
-@@ -1515,6 +2463,7 @@ common_init_result_ptr common_init_from_params(common_params & params, bool mode
+@@ -1515,6 +3242,7 @@ common_init_result_ptr common_init_from_params(common_params & params, bool mode
          // reset samplers to reset RNG state after warmup to the seeded state
          res->reset_samplers();
      }
@@ -1100,10 +1948,10 @@ index 48caa80c1..28ca95d3c 100644
      return res;
  }
 diff --git a/common/common.h b/common/common.h
-index 557518e36..9a5c39934 100644
+index 557518e36..21189b3a2 100644
 --- a/common/common.h
 +++ b/common/common.h
-@@ -588,6 +588,52 @@ struct common_params {
+@@ -588,6 +588,76 @@ struct common_params {
      bool no_host           = false; // bypass host buffer allowing extra buffers to be used
      bool load_mtp          = false; // load MTP/NextN layers
  
@@ -1153,9 +2001,48 @@ index 557518e36..9a5c39934 100644
 +    // module loaded, which a normal kernel does not have.
 +    bool pin_use_gup_device = false; // use /dev/pinwheel-pin instead of mlock()/munlock()
 +
++    // pinwheel-llm bounded-cache bypass (experiments/bounded-cache), the B arm: no page cache for
++    // the weights at all. A resident set (the output layer, then bc_list in order up to
++    // bc_resident_mib) is read once with O_DIRECT into private memory; every other layer streams
++    // into two private layer buffers with O_DIRECT, one layer read ahead, on bc_threads threads;
++    // token_embd rows are read only for the tokens in the batch. Dense models only. Off when
++    // bc_list is empty. Output unchanged.
++    std::string bc_list         = "";
++    float       bc_resident_mib = 0.0f;
++    int         bc_threads      = 8;
++    int         bc_chunk_kib    = 1024;
++
++    // pinwheel-llm read-ahead hints for the lock (experiments/bounded-cache, KH arm): announce the
++    // next hint_ahead_mib of the unlocked part of --pin-list, ahead of the compute, with
++    // madvise(MADV_WILLNEED) in hint_kib pieces on hint_threads threads. 0 disables it. Output unchanged.
++    float hint_ahead_mib = 0.0f;
++    int   hint_threads   = 8;
++    int   hint_kib       = 128;
++    // pinwheel-llm KD arm (experiments/bounded-cache): with --pin-list/--pin-mib, stream the unlocked
++    // layers through the page cache: announce the next kd_depth layers, drop the finished one.
++    bool  kd             = false;
++    int   kd_depth       = 1;
++    bool  kd_pageout     = false; // drop with MADV_PAGEOUT (spares pages other processes map)
++    bool  hint_populate  = false; // MADV_POPULATE_READ (pages read and mapped, seen as used) instead of MADV_WILLNEED
++
      bool single_turn       = false; // single turn chat conversation
  
      ggml_type cache_type_k = GGML_TYPE_F16; // KV cache data type for the K
+diff --git a/src/llama-model.cpp b/src/llama-model.cpp
+index b3a0cf5d5..0adcbfb89 100644
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -1837,7 +1837,9 @@ bool llama_model_base::load_tensors(llama_model_loader & ml) {
+     // per-tensor activation precision policy
+     prec_policy.load(ml, *this);
+ 
+-    ml.init_mappings(true, use_mlock ? &pimpl->mlock_mmaps : nullptr);
++    // pinwheel-llm bounded-cache bypass: no whole-file WILLNEED/MAP_POPULATE when the weights are
++    // read with O_DIRECT instead (common.cpp sets PINWHEEL_NO_PREFETCH for --bc-list)
++    ml.init_mappings(getenv("PINWHEEL_NO_PREFETCH") == nullptr, use_mlock ? &pimpl->mlock_mmaps : nullptr);
+     pimpl->mappings.reserve(ml.mappings.size());
+ 
+     // create the backend buffers
 diff --git a/tools/perplexity/perplexity.cpp b/tools/perplexity/perplexity.cpp
 index 601361acd..95c28c504 100644
 --- a/tools/perplexity/perplexity.cpp

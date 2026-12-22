@@ -1,0 +1,30 @@
+0.00.002.930 I llama_completion: llama backend init
+0.00.004.798 I llama_completion: load the model and apply lora adapter, if any
+0.00.336.825 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.03.258.184 W cmn  common_pin_f: pin: locked 199 ranges, 1320.0 MiB (requested 1314.0 MiB) from /home/moayad/Documents/VSCode-Projects/pinwheel-llm/experiments/bounded-cache/lists/pin_list_qwen3_4b_O.csv
+0.03.262.459 W cmn         setup: kd: 19 layers streamed through the page cache, depth 1, 128 KiB hints on 8 threads
+0.03.357.782 I cmn          init: llama threadpool init, n_threads = 6
+0.04.256.600 I 
+0.04.256.684 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.04.256.686 I 
+0.04.257.326 I sampler seed: 4294967295
+0.04.257.335 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.04.257.341 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.04.257.342 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 60, n_keep = 0
+0.04.257.342 I 
+Write a detailed history of the printing press and its effects on European society. The essay should be at least 500 words. The essay should be in formal academic style, with a clear introduction, body, and conclusion. The essay should include at least three sources, and the sources should be cited in the text with proper in-text citations. The essay should also include
+
+0.37.525.656 I common_perf_print:    sampling time =      16.31 ms
+0.37.525.686 I common_perf_print:    samplers time =       6.96 ms /    75 tokens
+0.37.525.726 I common_perf_print:        load time =    3974.50 ms
+0.37.525.763 I common_perf_print: prompt eval time =     854.08 ms /    15 tokens (   56.94 ms per token,    17.56 tokens per second)
+0.37.525.795 I common_perf_print:        eval time =   32390.16 ms /    59 runs   (  548.99 ms per token,     1.82 tokens per second)
+0.37.525.831 I common_perf_print:       total time =   33269.13 ms /    74 tokens
+0.37.525.864 I common_perf_print: unaccounted time =       8.58 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.37.525.895 I common_perf_print:    graphs reused =         58
+kd: drop DONTNEED+FADV_DONTNEED
+kd: streamed_layers 19 streamed_mib 1055.9 depth 1 switches 1159 hinted_mib 64916.9 dropped_mib 64346.5 hint_errors 0 drop_errors 0
