@@ -41,7 +41,7 @@ When a memory-mapped model is larger than the memory it may use, Linux evicts th
 | Page-cache timing probe, cold cache, five repetitions | no leak above chance at the main setting (12.4% against 12.6%) | 11 |
 | A bypass system (direct I/O) under a memory squeeze | killed in 3 of 3 runs where the mmap path survives | 12 |
 | A bounded-cache bypass with parallel direct I/O, six models | 1.56 to 1.59 times the lock (TinyLlama, Qwen3-8B): the lock's gap is read speed | 13 |
-| Lock, then at each layer announce the next and drop the finished one (KD), six models | 1.47 to 1.73 times the lock, 2.70 to 3.10 times stock, within 7% of the bypass, weights in the page cache, same output | 13 |
+| Lock, then at each layer announce the next and drop the finished one (KD), six models | 1.47 to 1.73 times the lock, 2.69 to 3.10 times stock, within 7% of the bypass, weights in the page cache, same output | 13 |
 | Two copies of Qwen3-8B on one file, one cap | KD 2.1 times the bypass; the bypass with its single-copy cache is killed | 13 |
 
 ## 2. Problem and setting
@@ -326,7 +326,7 @@ Tokens per second, mean of 3, first prompt; read per decode token in MiB:
 
 * The lock's gap to the bypass is read speed: on TinyLlama B reads slightly more per token than K and is 1.56 times faster, reading the drive at about 1,800 MiB/s against 1,090.
 * Hints alone do nothing (KH 0.98 and 1.03 times K; Qwen3-8B reads 13% more). Under a full cap, untouched read-ahead pages are reclaimed first, so announced pages are reclaimed before use, as with the watcher of section 7.
-* KD is 1.47 to 1.73 times K and 2.70 to 3.10 times S on all six models, beyond the spread. Against B: within the spread on four, 5% (Qwen3-1.7B) and 7% (Qwen3-8B) slower on two. KD and B read within 3% of the same bytes. KD locks less than K on TinyLlama and Qwen3-1.7B and gains most there, so the gain is not a larger lock.
+* KD is 1.47 to 1.73 times K and 2.69 to 3.10 times S on all six models, beyond the spread. Against B: within the spread on four, 5% (Qwen3-1.7B) and 7% (Qwen3-8B) slower on two. KD and B read within 3% of the same bytes. KD locks less than K on TinyLlama and Qwen3-1.7B and still gains 1.59 and 1.73 times there, so the gain is not a larger lock.
 * Second prompt: KD 1.58 and 1.49 times K (first prompt 1.59 and 1.47). Every run of every arm printed the stock text.
 * Depth 2 (announcing two layers ahead) was slower in calibration: two layers ahead do not fit in the space left.
 * KDS is 9% (TinyLlama) and 20% (Qwen3-8B) slower than KD: `MADV_PAGEOUT` left some finished pages in place.

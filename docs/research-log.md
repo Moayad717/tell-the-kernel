@@ -2536,7 +2536,7 @@ Tokens per second, mean of 3 (first prompt):
 | Qwen3-8B | 0.42 | 0.76 | 1.12 | 1.21 | 1.47 | 0.93 | 2.70 |
 | Qwen3.5-9B | 0.40 | 0.72 | 1.21 | 1.19 | 1.69 | 1.02 | 3.03 |
 
-- **KD is 1.47 to 1.73 times the lock and 2.70 to 3.10 times stock on all six models**, beyond the spread
+- **KD is 1.47 to 1.73 times the lock and 2.69 to 3.10 times stock on all six models**, beyond the spread
   everywhere. On the four models added in plan 9.2 the lock size came from the rule in 9.1, no search.
 - **KD matches the bypass**: a tie by the spread rule on four of six models, B ahead by 5% (Qwen3-1.7B) and
   7% (Qwen3-8B) on the other two. Both read about the same bytes per decode token (KD within 3% of B on
