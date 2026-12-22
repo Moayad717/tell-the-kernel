@@ -1,6 +1,6 @@
 # Tell the Kernel, Don't Bypass It
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25504175.svg)](https://doi.org/10.5281/zenodo.25504175)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25504174.svg)](https://doi.org/10.5281/zenodo.25504174)
 
 Code and data for the paper *Tell the Kernel, Don't Bypass It: The Memory Cliff of Memory-Mapped LLM Inference* (Moayad K. Salloum, Yousef R. Younis, Abdel-Mehsen Ahmad; Lebanese International University; submitted to the Journal of Systems Architecture).
 
@@ -105,4 +105,4 @@ Code is under the MIT License (`LICENSE`), except the Linux kernel module `contr
 
 ## Citation
 
-If you use this code or data, please cite the paper. `CITATION.cff` has the details. Version 1.0 is archived on Zenodo: https://doi.org/10.5281/zenodo.25504175
+If you use this code or data, please cite the paper. `CITATION.cff` has the details. The code and run data are archived on Zenodo: https://doi.org/10.5281/zenodo.25504174 (all versions; version 1.1, used by the paper: https://doi.org/10.5281/zenodo.25522278). The raw page traces (7 GiB, 12 runs) are a separate dataset: https://doi.org/10.5281/zenodo.25505330
